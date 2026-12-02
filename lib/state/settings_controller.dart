@@ -14,6 +14,7 @@ class SettingsController extends ChangeNotifier {
   static const String keyReduceMotion = 'reduceMotion';
   static const String keyHaptics = 'hapticsEnabled';
   static const String keyKeepScreenOn = 'keepScreenOn';
+  static const String keyVoiceControl = 'voiceControl';
   static const String keyWebImportConsent = 'webImportConsent';
   static const String keyProductLookupConsent = 'productLookupConsent';
   static const String keyOnlineSearchConsent = 'onlineSearchConsent';
@@ -27,6 +28,7 @@ class SettingsController extends ChangeNotifier {
   bool _reduceMotion = false;
   bool _hapticsEnabled = true;
   bool _keepScreenOn = true;
+  bool _voiceControl = false;
   bool _webImportConsent = false;
   bool _productLookupConsent = false;
   bool _onlineSearchConsent = false;
@@ -48,6 +50,9 @@ class SettingsController extends ChangeNotifier {
 
   /// Bildschirm im Kochmodus anlassen.
   bool get keepScreenOn => _keepScreenOn;
+
+  /// Im Kochmodus auf Zurufe hören.
+  bool get voiceControl => _voiceControl;
 
   /// Der Benutzer hat dauerhaft zugestimmt, dass beim Weblink-Import eine
   /// Webseite geladen wird ("Nicht mehr fragen"). Ohne Zustimmung erscheint
@@ -82,6 +87,7 @@ class SettingsController extends ChangeNotifier {
     _reduceMotion = values[keyReduceMotion] as bool? ?? false;
     _hapticsEnabled = values[keyHaptics] as bool? ?? true;
     _keepScreenOn = values[keyKeepScreenOn] as bool? ?? true;
+    _voiceControl = values[keyVoiceControl] as bool? ?? false;
     _webImportConsent = values[keyWebImportConsent] as bool? ?? false;
     _productLookupConsent = values[keyProductLookupConsent] as bool? ?? false;
     _onlineSearchConsent = values[keyOnlineSearchConsent] as bool? ?? false;
@@ -126,6 +132,12 @@ class SettingsController extends ChangeNotifier {
     _keepScreenOn = value;
     notifyListeners();
     await _repository.set(keyKeepScreenOn, value);
+  }
+
+  Future<void> setVoiceControl(bool value) async {
+    _voiceControl = value;
+    notifyListeners();
+    await _repository.set(keyVoiceControl, value);
   }
 
   Future<void> setWebImportConsent(bool value) async {

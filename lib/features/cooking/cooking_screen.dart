@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../app/app_services.dart';
 import '../../data/services/screen_awake.dart';
+import '../../data/services/voice_input.dart';
 import '../../domain/models/recipe.dart';
 import '../../domain/planning/pantry_consumer.dart';
 import '../../shared/error_messages.dart';
@@ -20,6 +21,7 @@ import 'cooking_dialogs.dart';
 import 'cooking_haptics.dart';
 import 'cooking_header.dart';
 import 'cooking_utils.dart';
+import 'cooking_voice.dart';
 import 'finished_view.dart';
 import 'pause_overlay.dart';
 import 'servings_sheet.dart';
@@ -126,6 +128,7 @@ class _CookingViewState extends State<_CookingView>
   late final SettingsController _settings;
   late final ScreenAwake _screenAwake;
   late final CookingHaptics _haptics;
+  late final CookingVoice _voice;
   late final PageController _pages;
   StreamSubscription<int>? _finishedSub;
   Timer? _nudgeTimer;
@@ -145,6 +148,18 @@ class _CookingViewState extends State<_CookingView>
     _screenAwake = context.read<AppServices>().screenAwake;
     _haptics = CookingHaptics(enabled: () => _settings.hapticsEnabled);
     _pages = PageController(initialPage: _cooking.stepIndex);
+    _voice = CookingVoice(
+      input: context.read<AppServices>().voice,
+      cooking: _cooking,
+      onCommand: () => unawaited(_haptics.tap()),
+      onProblem: _onVoiceProblem,
+    )..addListener(_onVoiceChanged);
+    // Zuletzt eingeschaltet: wieder zuhören.
+    if (_settings.voiceControl) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_enableVoice());
+      });
+    }
     WidgetsBinding.instance.addObserver(this);
     _enterImmersive();
     if (_settings.keepScreenOn) {
@@ -169,6 +184,7 @@ class _CookingViewState extends State<_CookingView>
     unawaited(_finishedSub?.cancel());
     _cooking.removeListener(_onControllerChanged);
     _cooking.detachView();
+    _voice.dispose();
     _haptics.dispose();
     _pages.dispose();
     if (_wakelockOn) unawaited(_screenAwake.disable());
@@ -178,7 +194,42 @@ class _CookingViewState extends State<_CookingView>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _enterImmersive();
+    if (state == AppLifecycleState.resumed) {
+      _enterImmersive();
+      unawaited(_voice.resume());
+    } else if (state == AppLifecycleState.paused) {
+      unawaited(_voice.suspend());
+    }
+  }
+
+  // --- Sprachsteuerung ---------------------------------------------------
+
+  void _onVoiceChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _enableVoice() async {
+    final problem = await _voice.enable(context.languageCode);
+    if (problem != null) _onVoiceProblem(problem);
+  }
+
+  /// Erklärt das Hindernis und merkt sich "aus", damit beim nächsten Kochen
+  /// nichts von selbst nachfragt.
+  void _onVoiceProblem(VoiceProblem problem) {
+    if (!mounted) return;
+    showSnack(context, voiceProblemText(context.l10n, problem));
+    unawaited(_settings.setVoiceControl(false));
+  }
+
+  Future<void> _toggleVoice() async {
+    final on = !_voice.active;
+    if (on) {
+      await _enableVoice();
+    } else {
+      await _voice.disable();
+    }
+    // Gemerkt wird, was wirklich läuft.
+    await _settings.setVoiceControl(_voice.active);
   }
 
   // --- System-UI ---------------------------------------------------------
@@ -292,6 +343,7 @@ class _CookingViewState extends State<_CookingView>
   Future<void> _finish() async {
     final name = _cooking.recipe?.name ?? '';
     final shopping = context.read<ShoppingController>()..clearLastUsage();
+    unawaited(_voice.disable());
     setState(() => _finishedName = name);
     try {
       await _cooking.finish();
@@ -403,7 +455,10 @@ class _CookingViewState extends State<_CookingView>
                   paused: cooking.isPaused,
                   onMinimize: () => Navigator.of(context).maybePop(),
                   onMenuAction: (action) => unawaited(_onMenu(action)),
+                  voiceActive: _voice.active,
+                  onToggleVoice: () => unawaited(_toggleVoice()),
                 ),
+                VoiceBanner(voice: _voice),
                 Expanded(
                   child: Stack(
                     children: <Widget>[

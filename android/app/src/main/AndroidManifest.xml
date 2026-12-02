@@ -13,6 +13,10 @@
          services scanner: those SDKs send diagnostics to Google, which the app promises not to
          do). -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Only for the voice commands in cooking mode, asked for when the user switches them on.
+         Android's on-device recognizer is used exclusively; no audio leaves the phone. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
 
     <application
         android:label="neXart cook"
@@ -83,6 +87,10 @@
         <intent>
             <action android:name="android.intent.action.SEND"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Speech recognition service (voice commands in cooking mode). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
         <!-- Open https links in the browser (source URL of imported recipes). -->
         <intent>

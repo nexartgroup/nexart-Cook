@@ -17,6 +17,8 @@ class CookingHeader extends StatelessWidget {
     required this.paused,
     required this.onMinimize,
     required this.onMenuAction,
+    required this.voiceActive,
+    required this.onToggleVoice,
   });
 
   final String recipeName;
@@ -26,6 +28,8 @@ class CookingHeader extends StatelessWidget {
   final bool paused;
   final VoidCallback onMinimize;
   final ValueChanged<CookingMenuAction> onMenuAction;
+  final bool voiceActive;
+  final VoidCallback onToggleVoice;
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +101,17 @@ class CookingHeader extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              IconButton(
+                key: const ValueKey<String>('cooking-voice'),
+                tooltip: voiceActive
+                    ? l10n.cookingVoiceOff
+                    : l10n.cookingVoiceOn,
+                isSelected: voiceActive,
+                style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: onToggleVoice,
+                icon: const Icon(Icons.mic_off_outlined),
+                selectedIcon: Icon(Icons.mic, color: scheme.secondary),
               ),
               PopupMenuButton<CookingMenuAction>(
                 key: const ValueKey<String>('cooking-menu'),

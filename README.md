@@ -22,7 +22,7 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 | Wochenplan | Wochen ab Montag, mehrere Rezepte pro Mahlzeit, beim Einplanen Frage nach der Menge (vorbelegt passend zum Rezept: Portionen und Stück je Person, sonst ein Ansatz; Schnellwahl), Mengen und Personen je Eintrag, Verschieben per Drag & Drop oder Menü, Woche kopieren, Hinweise zu Bestand ("aus Vorrat", "neu einkaufen"); die Rezeptauswahl nennt zuerst Gerichte, die laut Plan und Vorrat noch ganz machbar sind, dann teilweise machbare mit dem Hinweis, was fehlt |
 | Haushalt | Haushalt, Personen mit Tags, Ernährungsformen und Einschränkungen, aktiv/inaktiv |
 | Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen in der Reihenfolge des eigenen Ladens, Schnelleingabe ("2 l Milch, Brot"), Einkaufsmodus (große Zeilen, Bildschirm bleibt an), Abgleich mit der Bring!-Liste, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab (zuerst, was zuerst abläuft); Haltbarkeitsdatum mit einem Tipp (auch gleich nach dem Einkauf), "Bald fällig" im Vorrat und auf der Startseite, Rezepte zum Verwerten der Reste, die auch der Wochenvorschlag bevorzugt |
-| Kochmodus | Vollbild, dunkel, Schrittnavigation, mehrere unabhängige Timer, visueller Alarm, Haptik, Schnell-Tipp, Fortschritt bleibt erhalten |
+| Kochmodus | Vollbild, dunkel, Schrittnavigation, mehrere unabhängige Timer, visueller Alarm, Haptik, Schnell-Tipp, Fortschritt bleibt erhalten; **Sprachsteuerung** mit Androids Erkennung auf dem Gerät („weiter“, „zurück“, „Timer starten“, „Pause“, „fortsetzen“, „noch eine Minute“, „Alarm aus“) |
 | Backup | `nexartcook-backup.json` oder `.json.gz`, optional AES-256-GCM-verschlüsselt, Wiederherstellung mit Erkennung am Inhalt; **automatische Sicherung** täglich oder wöchentlich in einen selbst gewählten Ordner auf dem Handy (die letzten 7 bleiben, mit Zurückholen); Rezept-Export/-Import |
 | WLAN-Abgleich | zwei Handys im selben WLAN: eines wartet, das andere verbindet sich (wird gefunden oder per Adresse), beide vergleichen eine sechsstellige Zahl; abgeglichen werden Rezepte mit Fotos, Wochenplan, Einkauf, Vorrat, Personen und eigene Warengruppen, verschlüsselt und ohne Internet |
 | Teilen | Rezepte als Datei; die **Woche samt Rezepten und Fotos** als Datei (z. B. über den Messenger), beim Übernehmen Zielwoche wählen, dazulegen oder ersetzen; Rezept- und Wochendateien aus anderen Apps direkt mit neXart cook öffnen |
@@ -215,6 +215,13 @@ Datei `nexartcook-backup.json` (UTF-8, lesbar) oder `nexartcook-backup.json.gz` 
   und sich der Bestand geändert hat, `nexartcook-auto-<Datum>_<Zeit>.json.gz` in den per Storage Access Framework gewählten Ordner geschrieben (`FolderChannel.kt`).
   Die Einstellungen dazu liegen in `auto_backup.json` außerhalb der Datenbank, also weder in Backups noch beim Wiederherstellen überschrieben.
 
+## Sprachsteuerung
+
+* Nur `SpeechRecognizer.createOnDeviceSpeechRecognizer` (ab Android 12); gibt es keine Erkennung auf dem Gerät, bleibt die Funktion aus. Der Cloud-Erkenner
+  wird nie benutzt, kein Ton verlässt das Handy.
+* Das Mikrofon (`RECORD_AUDIO`) wird erst beim Einschalten erfragt und nur genutzt, solange der Kochmodus offen und die App im Vordergrund ist.
+* Nur kurze Zurufe zählen (höchstens fünf Wörter); beendet oder verworfen wird per Zuruf nichts. Klingelt ein Timer, macht „weiter“ zuerst den Alarm aus.
+
 ## WLAN-Abgleich
 
 * **Verbindung:** Das wartende Handy öffnet TCP-Port 47632 (sonst einen freien) und antwortet auf Suchanfragen per UDP (Port 47631). Nur während die
@@ -321,6 +328,7 @@ flutter test integration_test -d <gerät>   # derselbe Ablauf als Integrationste
 * **Automatische Sicherung** läuft nur, wenn die App geöffnet oder verlassen wird, und ist unverschlüsselt. Nach einer Neuinstallation muss der Ordner neu gewählt werden.
 * **Teilen** geht über Dateien; Links bräuchten einen Server, den die App bewusst nicht hat. Manche Apps reichen `.json`-Dateien mit anderem Typ weiter; dann über
   "Plan" › Menü › "Geteilte Woche übernehmen" die Datei wählen.
+* **Sprachsteuerung** ist noch nicht mit echter Sprache geprüft (der Emulator hat kein Mikrofon); je nach Gerät gibt es beim erneuten Zuhören einen Ton.
 * **WLAN-Abgleich** braucht ein Netz, in dem Geräte einander erreichen (Gast-Netze trennen sie oft). Geprüft zwischen Android-Emulator und Mac, noch nicht
   zwischen zwei echten Handys.
 * **Haltbarkeit.** Die App schätzt keine Daten, man tippt sie an. Ablaufendes wird in der App angezeigt (Vorrat, Startseite), eine Benachrichtigung

@@ -1160,6 +1160,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cookingPantryRestored => 'Pantry restored.';
 
   @override
+  String get cookingVoiceOn => 'Turn on voice control';
+
+  @override
+  String get cookingVoiceOff => 'Turn off voice control';
+
+  @override
+  String get cookingVoiceHint => 'Say “next”, “back” or “start timer”';
+
+  @override
+  String cookingVoiceHeard(String command) {
+    return 'Heard: $command';
+  }
+
+  @override
+  String get cookingVoiceNext => 'Next';
+
+  @override
+  String get cookingVoiceBack => 'Back';
+
+  @override
+  String get cookingVoiceStartTimer => 'Start timer';
+
+  @override
+  String get cookingVoicePauseTimer => 'Pause timer';
+
+  @override
+  String get cookingVoiceResumeTimer => 'Resume timer';
+
+  @override
+  String get cookingVoiceAddMinute => 'One more minute';
+
+  @override
+  String get cookingVoiceStopAlarm => 'Alarm off';
+
+  @override
+  String get cookingVoiceUnsupported =>
+      'This phone has no speech recognition that works without the internet.';
+
+  @override
+  String get cookingVoicePermission =>
+      'Voice control needs the microphone. Allow it in the app\'s Android settings.';
+
+  @override
+  String get cookingVoiceLanguage =>
+      'The language pack is missing. Confirm the download Android offers, then turn voice control on again.';
+
+  @override
+  String get cookingVoiceFailed =>
+      'Speech recognition stopped. You can turn it on again.';
+
+  @override
   String get editorTitleNew => 'New recipe';
 
   @override
@@ -3704,7 +3755,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyInternet =>
-      'The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account or comparing it with your Bring! list (the app then also loads Bring!\'s public item names). Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.';
+      'The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account or comparing it with your Bring! list (the app then also loads Bring!\'s public item names). Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go. Wi-Fi sync sends data, encrypted, only between your phones on the same network.';
 
   @override
   String get settingsSectionLimits => 'Known limitations';
@@ -3772,6 +3823,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsLimitProduct =>
       'Open Food Facts does not know every product, and its entries come from volunteers: names can contain typos, amounts can be missing. The database usually has no preparation. It comes from text recognition of a photo of the back and has to be checked. The app reads barcodes from photos; for blurry shots, typing the number helps.';
+
+  @override
+  String get settingsPrivacyVoice =>
+      'Voice control in cooking mode uses only on-device speech recognition and listens only while switched on there. No audio leaves the phone.';
 
   @override
   String get shoppingTitle => 'Shopping';

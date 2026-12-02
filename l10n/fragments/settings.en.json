@@ -74,7 +74,7 @@
   "settingsBackupTileHint": "Save your data as a file, optionally encrypted with a password, or restore it from a file.",
   "settingsSectionPrivacy": "Privacy",
   "settingsPrivacyOffline": "All data stays on your device. neXart cook works offline, collects no telemetry and sends nothing to third parties on its own.",
-  "settingsPrivacyInternet": "The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account or comparing it with your Bring! list (the app then also loads Bring!'s public item names). Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.",
+  "settingsPrivacyInternet": "The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account or comparing it with your Bring! list (the app then also loads Bring!'s public item names). Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go. Wi-Fi sync sends data, encrypted, only between your phones on the same network.",
   "settingsSectionLimits": "Known limitations",
   "settingsLimitTimer": "There is no notification when a timer finishes while the app is closed or in the background. The remaining time keeps being calculated correctly, but the alert only appears once you reopen the app.",
   "settingsLimitOcr": "Text recognition for photos and reading PDFs are heuristic. Always check imported recipes before you save them.",
@@ -99,5 +99,6 @@
   "settingsProductConsentHint": "When on, the product import looks the number up at Open Food Facts right away without asking first. Otherwise you confirm every lookup.",
   "settingsOnlineConsent": "Online search without asking",
   "settingsOnlineConsentHint": "When on, the search for products and photos sends your search words to Open Food Facts or Wikimedia Commons without asking first.",
-  "settingsLimitProduct": "Open Food Facts does not know every product, and its entries come from volunteers: names can contain typos, amounts can be missing. The database usually has no preparation. It comes from text recognition of a photo of the back and has to be checked. The app reads barcodes from photos; for blurry shots, typing the number helps."
+  "settingsLimitProduct": "Open Food Facts does not know every product, and its entries come from volunteers: names can contain typos, amounts can be missing. The database usually has no preparation. It comes from text recognition of a photo of the back and has to be checked. The app reads barcodes from photos; for blurry shots, typing the number helps.",
+  "settingsPrivacyVoice": "Voice control in cooking mode uses only on-device speech recognition and listens only while switched on there. No audio leaves the phone."
 }

@@ -1167,6 +1167,57 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cookingPantryRestored => 'Vorrat wiederhergestellt.';
 
   @override
+  String get cookingVoiceOn => 'Sprachsteuerung einschalten';
+
+  @override
+  String get cookingVoiceOff => 'Sprachsteuerung ausschalten';
+
+  @override
+  String get cookingVoiceHint => 'Sag „weiter“, „zurück“ oder „Timer starten“';
+
+  @override
+  String cookingVoiceHeard(String command) {
+    return 'Verstanden: $command';
+  }
+
+  @override
+  String get cookingVoiceNext => 'Weiter';
+
+  @override
+  String get cookingVoiceBack => 'Zurück';
+
+  @override
+  String get cookingVoiceStartTimer => 'Timer starten';
+
+  @override
+  String get cookingVoicePauseTimer => 'Timer anhalten';
+
+  @override
+  String get cookingVoiceResumeTimer => 'Timer fortsetzen';
+
+  @override
+  String get cookingVoiceAddMinute => 'Plus eine Minute';
+
+  @override
+  String get cookingVoiceStopAlarm => 'Alarm aus';
+
+  @override
+  String get cookingVoiceUnsupported =>
+      'Auf diesem Handy gibt es keine Spracherkennung, die ohne Internet arbeitet.';
+
+  @override
+  String get cookingVoicePermission =>
+      'Ohne Mikrofon geht die Sprachsteuerung nicht. Erlaube es in den Android-Einstellungen der App.';
+
+  @override
+  String get cookingVoiceLanguage =>
+      'Das Sprachpaket fehlt noch. Bestätige den Download, den Android anbietet, und schalte die Sprachsteuerung danach noch einmal ein.';
+
+  @override
+  String get cookingVoiceFailed =>
+      'Die Spracherkennung hat aufgehört. Du kannst sie wieder einschalten.';
+
+  @override
   String get editorTitleNew => 'Neues Rezept';
 
   @override
@@ -3721,7 +3772,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsPrivacyInternet =>
-      'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.';
+      'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin. Der Abgleich im WLAN überträgt verschlüsselt nur zwischen deinen Handys im selben Netz.';
 
   @override
   String get settingsSectionLimits => 'Bekannte Einschränkungen';
@@ -3789,6 +3840,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsLimitProduct =>
       'Open Food Facts kennt nicht jedes Produkt, und die Angaben stammen von Freiwilligen: Namen können Tippfehler haben, Mengen fehlen. Eine Zubereitung liefert die Datenbank in der Regel nicht. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.';
+
+  @override
+  String get settingsPrivacyVoice =>
+      'Die Sprachsteuerung im Kochmodus nutzt ausschließlich die Spracherkennung auf dem Gerät und hört nur zu, solange sie dort eingeschaltet ist. Kein Ton verlässt das Handy.';
 
   @override
   String get shoppingTitle => 'Einkauf';

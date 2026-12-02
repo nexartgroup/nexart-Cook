@@ -44,6 +44,7 @@ class TestEnv {
     required this.incoming,
     required this.syncNetwork,
     required this.syncStore,
+    required this.voice,
     required this.services,
   });
 
@@ -65,6 +66,7 @@ class TestEnv {
   final FakeIncomingFiles incoming;
   final MemorySyncNetwork syncNetwork;
   final MemorySyncStore syncStore;
+  final FakeVoiceInput voice;
   final AppServices services;
 
   /// Wird bei [pumpScreen]/[pumpApp] erzeugt.
@@ -89,6 +91,7 @@ class TestEnv {
     final incoming = FakeIncomingFiles();
     final syncNetwork = MemorySyncNetwork();
     final syncStore = MemorySyncStore();
+    final voice = FakeVoiceInput();
     if (seed != null) {
       await store.data.replaceAll(seed);
       for (final image in seed.images) {
@@ -126,6 +129,7 @@ class TestEnv {
       incoming: incoming,
       syncNetwork: syncNetwork,
       syncStore: syncStore,
+      voice: voice,
     );
     return TestEnv._(
       store: store,
@@ -146,6 +150,7 @@ class TestEnv {
       incoming: incoming,
       syncNetwork: syncNetwork,
       syncStore: syncStore,
+      voice: voice,
       services: services,
     );
   }

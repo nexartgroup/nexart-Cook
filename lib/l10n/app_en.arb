@@ -679,6 +679,28 @@
   },
   "cookingPantryUndo": "Restore pantry",
   "cookingPantryRestored": "Pantry restored.",
+  "cookingVoiceOn": "Turn on voice control",
+  "cookingVoiceOff": "Turn off voice control",
+  "cookingVoiceHint": "Say “next”, “back” or “start timer”",
+  "cookingVoiceHeard": "Heard: {command}",
+  "@cookingVoiceHeard": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingVoiceNext": "Next",
+  "cookingVoiceBack": "Back",
+  "cookingVoiceStartTimer": "Start timer",
+  "cookingVoicePauseTimer": "Pause timer",
+  "cookingVoiceResumeTimer": "Resume timer",
+  "cookingVoiceAddMinute": "One more minute",
+  "cookingVoiceStopAlarm": "Alarm off",
+  "cookingVoiceUnsupported": "This phone has no speech recognition that works without the internet.",
+  "cookingVoicePermission": "Voice control needs the microphone. Allow it in the app's Android settings.",
+  "cookingVoiceLanguage": "The language pack is missing. Confirm the download Android offers, then turn voice control on again.",
+  "cookingVoiceFailed": "Speech recognition stopped. You can turn it on again.",
   "editorTitleNew": "New recipe",
   "editorTitleEdit": "Edit recipe",
   "editorSectionBasics": "Basics",
@@ -2380,7 +2402,7 @@
   "settingsBackupTileHint": "Save your data as a file, optionally encrypted with a password, or restore it from a file.",
   "settingsSectionPrivacy": "Privacy",
   "settingsPrivacyOffline": "All data stays on your device. neXart cook works offline, collects no telemetry and sends nothing to third parties on its own.",
-  "settingsPrivacyInternet": "The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account or comparing it with your Bring! list (the app then also loads Bring!'s public item names). Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.",
+  "settingsPrivacyInternet": "The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account or comparing it with your Bring! list (the app then also loads Bring!'s public item names). Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go. Wi-Fi sync sends data, encrypted, only between your phones on the same network.",
   "settingsSectionLimits": "Known limitations",
   "settingsLimitTimer": "There is no notification when a timer finishes while the app is closed or in the background. The remaining time keeps being calculated correctly, but the alert only appears once you reopen the app.",
   "settingsLimitOcr": "Text recognition for photos and reading PDFs are heuristic. Always check imported recipes before you save them.",
@@ -2406,6 +2428,7 @@
   "settingsOnlineConsent": "Online search without asking",
   "settingsOnlineConsentHint": "When on, the search for products and photos sends your search words to Open Food Facts or Wikimedia Commons without asking first.",
   "settingsLimitProduct": "Open Food Facts does not know every product, and its entries come from volunteers: names can contain typos, amounts can be missing. The database usually has no preparation. It comes from text recognition of a photo of the back and has to be checked. The app reads barcodes from photos; for blurry shots, typing the number helps.",
+  "settingsPrivacyVoice": "Voice control in cooking mode uses only on-device speech recognition and listens only while switched on there. No audio leaves the phone.",
   "shoppingTitle": "Shopping",
   "shoppingWeekLabel": "Week {week}",
   "@shoppingWeekLabel": {

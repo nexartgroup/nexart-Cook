@@ -201,5 +201,27 @@
     }
   },
   "cookingPantryUndo": "Restore pantry",
-  "cookingPantryRestored": "Pantry restored."
+  "cookingPantryRestored": "Pantry restored.",
+  "cookingVoiceOn": "Turn on voice control",
+  "cookingVoiceOff": "Turn off voice control",
+  "cookingVoiceHint": "Say “next”, “back” or “start timer”",
+  "cookingVoiceHeard": "Heard: {command}",
+  "@cookingVoiceHeard": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingVoiceNext": "Next",
+  "cookingVoiceBack": "Back",
+  "cookingVoiceStartTimer": "Start timer",
+  "cookingVoicePauseTimer": "Pause timer",
+  "cookingVoiceResumeTimer": "Resume timer",
+  "cookingVoiceAddMinute": "One more minute",
+  "cookingVoiceStopAlarm": "Alarm off",
+  "cookingVoiceUnsupported": "This phone has no speech recognition that works without the internet.",
+  "cookingVoicePermission": "Voice control needs the microphone. Allow it in the app's Android settings.",
+  "cookingVoiceLanguage": "The language pack is missing. Confirm the download Android offers, then turn voice control on again.",
+  "cookingVoiceFailed": "Speech recognition stopped. You can turn it on again."
 }

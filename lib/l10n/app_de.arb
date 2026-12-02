@@ -679,6 +679,28 @@
   },
   "cookingPantryUndo": "Vorrat zurücksetzen",
   "cookingPantryRestored": "Vorrat wiederhergestellt.",
+  "cookingVoiceOn": "Sprachsteuerung einschalten",
+  "cookingVoiceOff": "Sprachsteuerung ausschalten",
+  "cookingVoiceHint": "Sag „weiter“, „zurück“ oder „Timer starten“",
+  "cookingVoiceHeard": "Verstanden: {command}",
+  "@cookingVoiceHeard": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingVoiceNext": "Weiter",
+  "cookingVoiceBack": "Zurück",
+  "cookingVoiceStartTimer": "Timer starten",
+  "cookingVoicePauseTimer": "Timer anhalten",
+  "cookingVoiceResumeTimer": "Timer fortsetzen",
+  "cookingVoiceAddMinute": "Plus eine Minute",
+  "cookingVoiceStopAlarm": "Alarm aus",
+  "cookingVoiceUnsupported": "Auf diesem Handy gibt es keine Spracherkennung, die ohne Internet arbeitet.",
+  "cookingVoicePermission": "Ohne Mikrofon geht die Sprachsteuerung nicht. Erlaube es in den Android-Einstellungen der App.",
+  "cookingVoiceLanguage": "Das Sprachpaket fehlt noch. Bestätige den Download, den Android anbietet, und schalte die Sprachsteuerung danach noch einmal ein.",
+  "cookingVoiceFailed": "Die Spracherkennung hat aufgehört. Du kannst sie wieder einschalten.",
   "editorTitleNew": "Neues Rezept",
   "editorTitleEdit": "Rezept bearbeiten",
   "editorSectionBasics": "Grunddaten",
@@ -2380,7 +2402,7 @@
   "settingsBackupTileHint": "Daten als Datei sichern, optional mit Passwort verschlüsselt, oder aus einer Datei wiederherstellen.",
   "settingsSectionPrivacy": "Datenschutz",
   "settingsPrivacyOffline": "Alle Daten bleiben auf deinem Gerät. neXart cook arbeitet offline, sammelt keine Telemetrie und überträgt von sich aus nichts an Dritte.",
-  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
+  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin. Der Abgleich im WLAN überträgt verschlüsselt nur zwischen deinen Handys im selben Netz.",
   "settingsSectionLimits": "Bekannte Einschränkungen",
   "settingsLimitTimer": "Läuft ein Timer ab, während die App geschlossen oder im Hintergrund ist, gibt es keine Benachrichtigung. Die Restzeit wird korrekt weitergerechnet, der Alarm erscheint aber erst, wenn du die App wieder öffnest.",
   "settingsLimitOcr": "Die Texterkennung bei Fotos und das Lesen von PDFs arbeiten heuristisch. Prüfe importierte Rezepte immer, bevor du sie speicherst.",
@@ -2406,6 +2428,7 @@
   "settingsOnlineConsent": "Online-Suche ohne Rückfrage",
   "settingsOnlineConsentHint": "Wenn aktiv, schickt die Suche nach Produkten und Fotos deine Suchwörter ohne weitere Frage an Open Food Facts bzw. Wikimedia Commons.",
   "settingsLimitProduct": "Open Food Facts kennt nicht jedes Produkt, und die Angaben stammen von Freiwilligen: Namen können Tippfehler haben, Mengen fehlen. Eine Zubereitung liefert die Datenbank in der Regel nicht. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.",
+  "settingsPrivacyVoice": "Die Sprachsteuerung im Kochmodus nutzt ausschließlich die Spracherkennung auf dem Gerät und hört nur zu, solange sie dort eingeschaltet ist. Kein Ton verlässt das Handy.",
   "shoppingTitle": "Einkauf",
   "shoppingWeekLabel": "KW {week}",
   "@shoppingWeekLabel": {

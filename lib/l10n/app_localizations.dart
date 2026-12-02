@@ -1951,6 +1951,96 @@ abstract class AppLocalizations {
   /// **'Vorrat wiederhergestellt.'**
   String get cookingPantryRestored;
 
+  /// No description provided for @cookingVoiceOn.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprachsteuerung einschalten'**
+  String get cookingVoiceOn;
+
+  /// No description provided for @cookingVoiceOff.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprachsteuerung ausschalten'**
+  String get cookingVoiceOff;
+
+  /// No description provided for @cookingVoiceHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Sag „weiter“, „zurück“ oder „Timer starten“'**
+  String get cookingVoiceHint;
+
+  /// No description provided for @cookingVoiceHeard.
+  ///
+  /// In de, this message translates to:
+  /// **'Verstanden: {command}'**
+  String cookingVoiceHeard(String command);
+
+  /// No description provided for @cookingVoiceNext.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get cookingVoiceNext;
+
+  /// No description provided for @cookingVoiceBack.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get cookingVoiceBack;
+
+  /// No description provided for @cookingVoiceStartTimer.
+  ///
+  /// In de, this message translates to:
+  /// **'Timer starten'**
+  String get cookingVoiceStartTimer;
+
+  /// No description provided for @cookingVoicePauseTimer.
+  ///
+  /// In de, this message translates to:
+  /// **'Timer anhalten'**
+  String get cookingVoicePauseTimer;
+
+  /// No description provided for @cookingVoiceResumeTimer.
+  ///
+  /// In de, this message translates to:
+  /// **'Timer fortsetzen'**
+  String get cookingVoiceResumeTimer;
+
+  /// No description provided for @cookingVoiceAddMinute.
+  ///
+  /// In de, this message translates to:
+  /// **'Plus eine Minute'**
+  String get cookingVoiceAddMinute;
+
+  /// No description provided for @cookingVoiceStopAlarm.
+  ///
+  /// In de, this message translates to:
+  /// **'Alarm aus'**
+  String get cookingVoiceStopAlarm;
+
+  /// No description provided for @cookingVoiceUnsupported.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Handy gibt es keine Spracherkennung, die ohne Internet arbeitet.'**
+  String get cookingVoiceUnsupported;
+
+  /// No description provided for @cookingVoicePermission.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Mikrofon geht die Sprachsteuerung nicht. Erlaube es in den Android-Einstellungen der App.'**
+  String get cookingVoicePermission;
+
+  /// No description provided for @cookingVoiceLanguage.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Sprachpaket fehlt noch. Bestätige den Download, den Android anbietet, und schalte die Sprachsteuerung danach noch einmal ein.'**
+  String get cookingVoiceLanguage;
+
+  /// No description provided for @cookingVoiceFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Spracherkennung hat aufgehört. Du kannst sie wieder einschalten.'**
+  String get cookingVoiceFailed;
+
   /// No description provided for @editorTitleNew.
   ///
   /// In de, this message translates to:
@@ -5948,7 +6038,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyInternet.
   ///
   /// In de, this message translates to:
-  /// **'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.'**
+  /// **'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin. Der Abgleich im WLAN überträgt verschlüsselt nur zwischen deinen Handys im selben Netz.'**
   String get settingsPrivacyInternet;
 
   /// No description provided for @settingsSectionLimits.
@@ -6058,6 +6148,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Open Food Facts kennt nicht jedes Produkt, und die Angaben stammen von Freiwilligen: Namen können Tippfehler haben, Mengen fehlen. Eine Zubereitung liefert die Datenbank in der Regel nicht. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.'**
   String get settingsLimitProduct;
+
+  /// No description provided for @settingsPrivacyVoice.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sprachsteuerung im Kochmodus nutzt ausschließlich die Spracherkennung auf dem Gerät und hört nur zu, solange sie dort eingeschaltet ist. Kein Ton verlässt das Handy.'**
+  String get settingsPrivacyVoice;
 
   /// No description provided for @shoppingTitle.
   ///

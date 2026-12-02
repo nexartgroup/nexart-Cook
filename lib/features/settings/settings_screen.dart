@@ -78,6 +78,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   l10n.settingsPrivacyOffline,
                   l10n.settingsPrivacyInternet,
                   l10n.settingsPrivacyScanner,
+                  l10n.settingsPrivacyVoice,
                 ]),
                 const _WebConsentSwitch(),
                 const _ProductConsentSwitch(),

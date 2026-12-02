@@ -23,6 +23,7 @@ import '../data/services/product_lookup.dart';
 import '../data/services/product_search.dart';
 import '../data/services/recipe_import_service.dart';
 import '../data/services/screen_awake.dart';
+import '../data/services/voice_input.dart';
 import '../data/services/web_fetcher.dart';
 import '../data/sqlite/sqlite_repositories.dart';
 import '../data/sync/sync_network.dart';
@@ -53,6 +54,7 @@ class AppServices {
     required this.incoming,
     required this.syncNetwork,
     required this.syncStore,
+    required this.voice,
     this.onClose,
   });
 
@@ -77,6 +79,7 @@ class AppServices {
   final IncomingFiles incoming;
   final SyncNetwork syncNetwork;
   final SyncStore syncStore;
+  final VoiceInput voice;
   final Future<void> Function()? onClose;
 
   /// Kopie mit einzelnen ausgetauschten Diensten (für Tests und Sonderfälle).
@@ -103,6 +106,7 @@ class AppServices {
     IncomingFiles? incoming,
     SyncNetwork? syncNetwork,
     SyncStore? syncStore,
+    VoiceInput? voice,
   }) => AppServices(
     clock: clock ?? this.clock,
     repositories: repositories ?? this.repositories,
@@ -125,6 +129,7 @@ class AppServices {
     incoming: incoming ?? this.incoming,
     syncNetwork: syncNetwork ?? this.syncNetwork,
     syncStore: syncStore ?? this.syncStore,
+    voice: voice ?? this.voice,
   );
 
   /// Produktivstart: öffnet die Datenbank im App-Verzeichnis.
@@ -167,6 +172,7 @@ class AppServices {
       incoming: const MethodChannelIncomingFiles(),
       syncNetwork: const IoSyncNetwork(),
       syncStore: FileSyncStore(Directory(p.join(supportDir.path, 'sync'))),
+      voice: MethodChannelVoiceInput(),
       onClose: database.close,
     );
   }

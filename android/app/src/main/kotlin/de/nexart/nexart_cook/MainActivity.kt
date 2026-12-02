@@ -8,6 +8,7 @@ class MainActivity : FlutterActivity() {
     private var ocrChannel: OcrChannel? = null
     private var folderChannel: FolderChannel? = null
     private var removeIncomingChannel: (() -> Unit)? = null
+    private var voiceChannel: VoiceChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         // Registers the Flutter plugins (GeneratedPluginRegistrant).
@@ -29,6 +30,11 @@ class MainActivity : FlutterActivity() {
         removeIncomingChannel?.invoke()
         removeIncomingChannel =
             IncomingFiles.register(this, flutterEngine.dartExecutor.binaryMessenger)
+
+        // Voice commands in cooking mode, see VoiceChannel.kt.
+        voiceChannel?.dispose()
+        voiceChannel = VoiceChannel(this, flutterEngine.dartExecutor.binaryMessenger)
+            .also { it.register() }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -38,7 +44,18 @@ class MainActivity : FlutterActivity() {
         folderChannel = null
         removeIncomingChannel?.invoke()
         removeIncomingChannel = null
+        voiceChannel?.dispose()
+        voiceChannel = null
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        if (voiceChannel?.onPermissionResult(requestCode, grantResults) == true) return
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

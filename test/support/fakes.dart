@@ -12,6 +12,7 @@ import 'package:nexart_cook/data/services/ocr_engine.dart';
 import 'package:nexart_cook/data/services/platform_services.dart';
 import 'package:nexart_cook/data/services/product_lookup.dart';
 import 'package:nexart_cook/data/services/product_search.dart';
+import 'package:nexart_cook/data/services/voice_input.dart';
 import 'package:nexart_cook/data/services/web_fetcher.dart';
 import 'package:nexart_cook/data/sync/sync_link.dart';
 import 'package:nexart_cook/data/sync/sync_network.dart';
@@ -465,4 +466,41 @@ class MemorySyncServer implements SyncServer {
     },
   );
   return (end(toA, toB), end(toB, toA));
+}
+
+/// Spracherkennung zum Fernsteuern in Tests.
+class FakeVoiceInput implements VoiceInput {
+  bool available = true;
+  bool permission = true;
+  final List<String> started = <String>[];
+  int stops = 0;
+  final StreamController<VoiceEvent> _events =
+      StreamController<VoiceEvent>.broadcast(sync: true);
+
+  bool listening = false;
+
+  void say(String text) => _events.add(VoiceHeard(<String>[text]));
+
+  void giveUp(VoiceProblem problem) => _events.add(VoiceStopped(problem));
+
+  @override
+  Future<bool> isAvailable() async => available;
+
+  @override
+  Future<bool> requestPermission() async => permission;
+
+  @override
+  Stream<VoiceEvent> get events => _events.stream;
+
+  @override
+  Future<void> start(String languageTag) async {
+    started.add(languageTag);
+    listening = true;
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    listening = false;
+  }
 }
