@@ -282,9 +282,41 @@ void main() {
       expect(old.imageCredit, isNull);
 
       await repos.recipes.save(old.copyWith(imageCredit: 'Anna, CC0'));
+      expect((await repos.recipes.loadAll()).single.imageCredit, 'Anna, CC0');
+    });
+
+    test('Version 2 erhält die Spalte für die Haltbarkeit', () async {
+      final dir = await databaseFactoryFfi.getDatabasesPath();
+      final path =
+          '$dir/migration_v3_${DateTime.now().microsecondsSinceEpoch}.db';
+      addTearDown(() => databaseFactoryFfi.deleteDatabase(path));
+
+      // Schema bis 1.4.0 mit einem Vorratseintrag.
+      final v2 = await AppDatabase.open(
+        path,
+        factory: factory,
+        migrations: AppMigrations.all.sublist(0, 2),
+      );
+      await v2.db.insert('pantry_items', <String, Object?>{
+        'id': 'alt',
+        'name': 'Mehl',
+        'amount': 1.0,
+        'unit': 'kg',
+      });
+      await v2.close();
+
+      final upgraded = await AppDatabase.open(path, factory: factory);
+      addTearDown(upgraded.close);
+      final repos = createSqliteRepositories(upgraded);
+      final old = (await repos.shopping.loadPantry()).single;
+      expect(old.name, 'Mehl');
+      expect(old.expiresOn, isNull);
+      await repos.shopping.savePantryItem(
+        old.copyWith(expiresOn: DateTime(2026, 12, 24)),
+      );
       expect(
-        (await repos.recipes.loadAll()).single.imageCredit,
-        'Anna, CC0',
+        (await repos.shopping.loadPantry()).single.expiresOn,
+        DateTime(2026, 12, 24),
       );
     });
 

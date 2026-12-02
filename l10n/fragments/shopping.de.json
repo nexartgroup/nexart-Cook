@@ -120,7 +120,7 @@
     }
   },
   "shoppingPantryTitle": "Vorrat",
-  "shoppingPantryInfo": "Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein).",
+  "shoppingPantryInfo": "Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein). Mit Haltbarkeitsdatum siehst du, was bald weg muss.",
   "shoppingPantryEmptyTitle": "Dein Vorrat ist leer",
   "shoppingPantryEmptyMessage": "Hier landet, was du auf der Einkaufsliste abhakst. Du kannst auch von Hand Zutaten hinzufügen, zum Beispiel 1 kg Mehl. Dann kaufst du sie nur, wenn sie wirklich fehlen.",
   "shoppingPantryAdd": "Zutat hinzufügen",
@@ -198,5 +198,79 @@
       }
     }
   },
-  "shoppingAisleReset": "Standard"
+  "shoppingAisleReset": "Standard",
+  "pantryDueTitle": "Bald fällig",
+  "pantryOtherTitle": "Weiterer Vorrat",
+  "pantryExpiredHint": "Abgelaufenes zählt nicht mehr für Einkaufsliste und Vorschläge. Ist es noch gut, ändere das Datum.",
+  "pantryExpired": "abgelaufen am {date}",
+  "@pantryExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryExpiresToday": "läuft heute ab",
+  "pantryExpiresTomorrow": "läuft morgen ab",
+  "pantryDaysLeft": "noch {count} Tage",
+  "@pantryDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantryBestBefore": "haltbar bis {date}",
+  "@pantryBestBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryExpiryLabel": "Haltbar bis (optional)",
+  "pantryExpiry3Days": "3 Tage",
+  "pantryExpiry1Week": "1 Woche",
+  "pantryExpiry2Weeks": "2 Wochen",
+  "pantryExpiry1Month": "1 Monat",
+  "pantryExpiryPick": "Datum …",
+  "pantryExpiryNone": "Ohne Datum",
+  "pantryLeftoversTitle": "Reste verwerten",
+  "pantryLeftoversUses": "verbraucht {names}",
+  "@pantryLeftoversUses": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryLeftoversPlan": "Einplanen: {name}",
+  "@pantryLeftoversPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryLeftoversNone": "Noch kein passendes Rezept für {names}.",
+  "@pantryLeftoversNone": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryLeftoversPlanned": "Alles bald Fällige ist schon eingeplant.",
+  "shelfLifeTitle": "Wie lange ist das haltbar?",
+  "shelfLifeIntro": "Mit einem Datum erinnert dich die App rechtzeitig und schlägt passende Rezepte vor.",
+  "shelfLifeAction": "Haltbarkeit eintragen",
+  "shelfLifeSnackAction": "Haltbarkeit",
+  "pantryLeftoversInPlan": "Schon eingeplant: {names}",
+  "@pantryLeftoversInPlan": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

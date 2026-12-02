@@ -109,5 +109,13 @@
   "homeSectionPlan": "Planung",
   "homeThemeToLight": "Helles Design",
   "homeThemeToDark": "Dunkles Design",
-  "homeSlotsLegend": "Balken: Frühstück, Mittag, Abendbrot"
+  "homeSlotsLegend": "Balken: Frühstück, Mittag, Abendbrot",
+  "homeExpiring": "Vorrat prüfen: {names}",
+  "@homeExpiring": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

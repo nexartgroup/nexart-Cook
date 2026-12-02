@@ -44,10 +44,7 @@ void main() {
       '(mia AND familia) OR (mia AND (vier OR 4)) OR '
       '(familia AND (vier OR 4))',
     );
-    expect(
-      ProductQuery('familia 4').relaxed,
-      'familia~1 OR (vier OR 4)',
-    );
+    expect(ProductQuery('familia 4').relaxed, 'familia~1 OR (vier OR 4)');
   });
 
   test('Sonderzeichen der Suchsprache gelangen nicht in die Abfrage', () {
@@ -61,7 +58,11 @@ void main() {
   test('Treffer werden nach passenden Wörtern geordnet', () {
     final query = ProductQuery('La Mia Familia Vier Käse');
     final ranked = query.rank(<ProductInfo>[
-      _hit('1', 'Pizza Mia Grande 4 Formaggi', brands: <String>['xx:dr-oetker']),
+      _hit(
+        '1',
+        'Pizza Mia Grande 4 Formaggi',
+        brands: <String>['xx:dr-oetker'],
+      ),
       _hit('2', 'Vier Käse Pizza', brands: <String>['xx:edeka']),
       _hit(
         '3',
@@ -94,10 +95,9 @@ void main() {
   });
 
   test('Ohne jeden guten Treffer bleibt die Reihenfolge der Datenbank', () {
-    final ranked = ProductQuery('gustavo margherita').rank(<ProductInfo>[
-      _hit('1', 'Schinken'),
-      _hit('2', 'Salami'),
-    ]);
+    final ranked = ProductQuery(
+      'gustavo margherita',
+    ).rank(<ProductInfo>[_hit('1', 'Schinken'), _hit('2', 'Salami')]);
     expect(ranked.map((p) => p.barcode), <String>['1', '2']);
   });
 

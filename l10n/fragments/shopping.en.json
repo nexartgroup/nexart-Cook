@@ -120,7 +120,7 @@
     }
   },
   "shoppingPantryTitle": "Pantry",
-  "shoppingPantryInfo": "This is what you have at home. Whatever you check off on the shopping list lands here automatically; cooking takes it out again. Ingredients you have reduce what you need to buy when name and unit match the recipe (kg and g yes, pieces and g no).",
+  "shoppingPantryInfo": "This is what you have at home. Whatever you check off on the shopping list lands here automatically; cooking takes it out again. Ingredients you have reduce what you need to buy when name and unit match the recipe (kg and g yes, pieces and g no). With a best-before date you see what needs using up.",
   "shoppingPantryEmptyTitle": "Your pantry is empty",
   "shoppingPantryEmptyMessage": "Whatever you check off on the shopping list lands here. You can also add ingredients by hand, for example 1 kg of flour. You then only buy them when they are really missing.",
   "shoppingPantryAdd": "Add ingredient",
@@ -198,5 +198,79 @@
       }
     }
   },
-  "shoppingAisleReset": "Default"
+  "shoppingAisleReset": "Default",
+  "pantryDueTitle": "Use soon",
+  "pantryOtherTitle": "Also in stock",
+  "pantryExpiredHint": "Expired items no longer count for the shopping list or suggestions. If something is still good, change its date.",
+  "pantryExpired": "expired on {date}",
+  "@pantryExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryExpiresToday": "expires today",
+  "pantryExpiresTomorrow": "expires tomorrow",
+  "pantryDaysLeft": "{count} days left",
+  "@pantryDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pantryBestBefore": "best before {date}",
+  "@pantryBestBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryExpiryLabel": "Best before (optional)",
+  "pantryExpiry3Days": "3 days",
+  "pantryExpiry1Week": "1 week",
+  "pantryExpiry2Weeks": "2 weeks",
+  "pantryExpiry1Month": "1 month",
+  "pantryExpiryPick": "Date …",
+  "pantryExpiryNone": "No date",
+  "pantryLeftoversTitle": "Use it up",
+  "pantryLeftoversUses": "uses {names}",
+  "@pantryLeftoversUses": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryLeftoversPlan": "Plan: {name}",
+  "@pantryLeftoversPlan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryLeftoversNone": "No matching recipe yet for {names}.",
+  "@pantryLeftoversNone": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pantryLeftoversPlanned": "Everything due soon is already planned.",
+  "shelfLifeTitle": "How long will this keep?",
+  "shelfLifeIntro": "With a date, the app reminds you in time and suggests recipes that use it.",
+  "shelfLifeAction": "Add best-before dates",
+  "shelfLifeSnackAction": "Dates",
+  "pantryLeftoversInPlan": "Already planned: {names}",
+  "@pantryLeftoversInPlan": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

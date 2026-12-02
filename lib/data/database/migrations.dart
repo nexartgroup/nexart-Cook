@@ -10,7 +10,7 @@ typedef DbMigration = Future<void> Function(DatabaseExecutor db);
 ///  * beim Löschen eines Rezepts verschwinden seine Zutaten, Schritte und
 ///    Wochenplan-Einträge, beim Löschen einer Person ihre Zuordnungen.
 abstract final class AppMigrations {
-  static final List<DbMigration> all = <DbMigration>[_v1, _v2];
+  static final List<DbMigration> all = <DbMigration>[_v1, _v2, _v3];
 
   static int get latestVersion => all.length;
 
@@ -155,4 +155,8 @@ CREATE TABLE cooking_session (
   /// Namensnennung zu Rezeptbildern aus offenen Quellen.
   static Future<void> _v2(DatabaseExecutor db) =>
       db.execute('ALTER TABLE recipes ADD COLUMN image_credit TEXT');
+
+  /// Haltbarkeit im Vorrat.
+  static Future<void> _v3(DatabaseExecutor db) =>
+      db.execute('ALTER TABLE pantry_items ADD COLUMN expires_on TEXT');
 }

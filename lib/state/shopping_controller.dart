@@ -85,6 +85,28 @@ class ShoppingController extends ChangeNotifier {
         manualItems: _manual,
       );
 
+  /// Warengruppen, bei denen sich ein Haltbarkeitsdatum lohnt.
+  static const Set<String> _perishable = <String>{
+    FoodCategory.produce,
+    FoodCategory.bakery,
+    FoodCategory.dairy,
+    FoodCategory.meatFish,
+  };
+
+  /// Vorratseinträge zu den abgehakten Zeilen mit verderblicher Ware.
+  List<PantryItem> freshPurchases() => <PantryItem>[
+    for (final line in result.lines)
+      if (line.checked && _perishable.contains(line.categoryId))
+        ?_pantryById(_purchaseId(line)),
+  ];
+
+  PantryItem? _pantryById(String id) {
+    for (final item in _pantry) {
+      if (item.id == id) return item;
+    }
+    return null;
+  }
+
   Future<void> load() async {
     _manual = await _repository.loadManualItems();
     _checks = await _repository.loadChecks();
@@ -160,7 +182,12 @@ class ShoppingController extends ChangeNotifier {
       final quantity = line.quantity;
       if (quantity == null || quantity.amount <= 0) return;
       await _repository.savePantryItem(
-        PantryItem(id: id, name: line.name, quantity: quantity),
+        PantryItem(
+          id: id,
+          name: line.name,
+          quantity: quantity,
+          expiresOn: _pantryById(id)?.expiresOn,
+        ),
       );
     } else {
       await _repository.deletePantryItem(id);
@@ -178,6 +205,7 @@ class ShoppingController extends ChangeNotifier {
           id: id,
           name: item.name,
           quantity: item.quantity ?? const Quantity(1, UnitIds.none),
+          expiresOn: _pantryById(id)?.expiresOn,
         ),
       );
     } else if (!item.checked) {
@@ -188,10 +216,10 @@ class ShoppingController extends ChangeNotifier {
 
   /// Haken aus früheren App-Versionen haben keinen Vorratseintrag. Er wird hier
   /// nachgezogen, damit gekaufte Zeilen beim Entfernen nicht erneut als offen
-  /// erscheinen.
+  /// erscheinen. Vorhandene Einträge (auch von Hand geänderte) bleiben.
   Future<void> _materializePurchases() async {
     for (final line in result.lines) {
-      if (!line.checked) continue;
+      if (!line.checked || _pantryById(_purchaseId(line)) != null) continue;
       if (line.source == ShoppingSource.auto) {
         await _syncAutoPurchase(line, checked: true);
       } else {
@@ -199,6 +227,27 @@ class ShoppingController extends ChangeNotifier {
         if (item != null) await _syncManualPurchase(item);
       }
     }
+  }
+
+  String _purchaseId(ShoppingLine line) => line.source == ShoppingSource.manual
+      ? PantryItem.purchaseIdForManual(line.manualId!)
+      : PantryItem.purchaseIdForAuto(weekKey, line.key);
+
+  /// Nach dem Entfernen der Haken ist das Gekaufte gewöhnlicher Vorrat. Es
+  /// bekommt eine neue ID, sonst würde das nächste Abhaken derselben Zeile es
+  /// überschreiben. Liefert alte → neue ID.
+  Future<Map<String, String>> _keepPurchases() async {
+    final prefix = PantryItem.purchaseIdForAuto(weekKey, '');
+    final renamed = <String, String>{};
+    for (final item in _pantry) {
+      if (!item.id.startsWith(prefix) || item.id.contains('#')) continue;
+      final id = '${item.id}#${generateId()}';
+      await _repository.savePantryItem(item.copyWith(id: id));
+      await _repository.deletePantryItem(item.id);
+      renamed[item.id] = id;
+    }
+    _pantry = await _repository.loadPantry();
+    return renamed;
   }
 
   /// Gehört der Eintrag zu einer Zeile, die gerade abgehakt in der Liste steht?
@@ -222,16 +271,22 @@ class ShoppingController extends ChangeNotifier {
 
   /// Nimmt die abgehakten Zeilen aus der Liste: manuelle Artikel werden
   /// gelöscht, die Haken der Woche entfallen. Das Gekaufte bleibt als Vorrat und
-  /// deckt den Bedarf, die Zeilen kommen also nicht wieder.
-  Future<void> clearChecked() async {
+  /// deckt den Bedarf, die Zeilen kommen also nicht wieder. Liefert die dabei
+  /// eingelagerte verderbliche Ware, die noch kein Datum hat.
+  Future<List<PantryItem>> clearChecked() async {
     await _materializePurchases();
+    final fresh = <String>[for (final item in freshPurchases()) item.id];
     for (final item in _manual.where((m) => m.checked)) {
       await _repository.deleteManualItem(item.id);
     }
+    final renamed = await _keepPurchases();
     await _repository.clearChecks(weekKey: weekKey);
     _manual = await _repository.loadManualItems();
     _checks = await _repository.loadChecks();
     _invalidate();
+    return <PantryItem>[
+      for (final id in fresh) ?_pantryById(renamed[id] ?? id),
+    ].where((item) => item.expiresOn == null).toList();
   }
 
   /// Entfernt alle Haken (manuelle bleiben als offene Artikel stehen). Die
@@ -289,20 +344,33 @@ class ShoppingController extends ChangeNotifier {
 
   // --- Vorrat ------------------------------------------------------------
 
+  /// Legt einen Eintrag an oder ändert ihn. Haltbarkeit und Umrechnung eines
+  /// vorhandenen Eintrags bleiben, solange nichts anderes angegeben ist.
   Future<PantryItem> savePantryItem({
     String? id,
     required String name,
     required Quantity quantity,
+    DateTime? expiresOn,
+    bool clearExpiry = false,
   }) async {
+    final existing = id == null ? null : _pantryById(id);
+    final date = clearExpiry ? null : (expiresOn ?? existing?.expiresOn);
     final item = PantryItem(
       id: id ?? generateId(),
       name: name.trim(),
       quantity: quantity,
+      conversion: existing?.conversion,
+      expiresOn: date == null ? null : dateOnly(date),
     );
+    await restorePantryItem(item);
+    return item;
+  }
+
+  /// Speichert [item] genau so (etwa beim Rückgängigmachen).
+  Future<void> restorePantryItem(PantryItem item) async {
     await _repository.savePantryItem(item);
     _pantry = await _repository.loadPantry();
     _invalidate();
-    return item;
   }
 
   Future<void> deletePantryItem(String id) async {

@@ -6,7 +6,11 @@ import '../units/quantity.dart';
 
 /// Ein Artikel aus der Schnelleingabe der Einkaufsliste.
 class QuickItem {
-  const QuickItem({required this.name, required this.categoryId, this.quantity});
+  const QuickItem({
+    required this.name,
+    required this.categoryId,
+    this.quantity,
+  });
 
   final String name;
   final String categoryId;
@@ -21,7 +25,10 @@ abstract final class QuickAdd {
   static final RegExp _separators = RegExp(r'(?<!\d),|,(?!\d)|;|\n');
 
   /// "3x Eier", "2 × Milch".
-  static final RegExp _times = RegExp(r'^(\d+)\s*[x×]\s+', caseSensitive: false);
+  static final RegExp _times = RegExp(
+    r'^(\d+)\s*[x×]\s+',
+    caseSensitive: false,
+  );
 
   /// Menge hinter dem Namen: "Äpfel 1 kg", "Milch 2l".
   static final RegExp _trailing = RegExp(

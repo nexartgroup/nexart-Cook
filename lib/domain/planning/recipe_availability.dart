@@ -2,6 +2,7 @@ import '../models/meal_plan.dart';
 import '../models/recipe.dart';
 import '../models/shopping.dart';
 import '../recipes/ingredient_key.dart';
+import 'expiry.dart';
 import 'pantry_consumer.dart';
 import 'stock_planner.dart';
 
@@ -55,7 +56,8 @@ class AvailabilityPlanner {
   final PantryConsumer consumer;
   final StockPlanner stockPlanner;
 
-  /// Vorrat nach Abzug des Bedarfs aller Einträge ab [from] (Tag, ohne Uhrzeit).
+  /// Vorrat nach Abzug des Bedarfs aller Einträge ab [from] (Tag, ohne
+  /// Uhrzeit). Was an diesem Tag schon abgelaufen ist, zählt nicht mit.
   List<PantryItem> freePantry({
     required Iterable<PantryItem> pantry,
     required Iterable<PlannedMealEntry> entries,
@@ -69,7 +71,10 @@ class AvailabilityPlanner {
       recipes: recipes,
       slotOrder: slotOrder,
     );
-    var current = pantry.toList();
+    var current = <PantryItem>[
+      for (final item in pantry)
+        if (Expiry.usableOn(item, day)) item,
+    ];
     for (final consumption in simulation.entries) {
       if (!consumption.needsPurchase) continue;
       final recipe = recipes[consumption.entry.recipeId];

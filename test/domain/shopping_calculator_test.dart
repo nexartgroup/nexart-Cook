@@ -163,6 +163,36 @@ void main() {
       );
     }
 
+    test('abgelaufener Vorrat deckt keinen Bedarf', () {
+      ShoppingListResult list(DateTime expiresOn, {DateTime? week}) =>
+          calc.compute(
+            targetWeekStart: week ?? monday,
+            today: monday,
+            entries: <PlannedMealEntry>[
+              entry('e1', week ?? monday, 'dinner', 'pizza', 2),
+            ],
+            recipes: recipes,
+            slotOrder: slotOrder,
+            pantry: <PantryItem>[
+              PantryItem(
+                id: 'p',
+                name: 'Pizza',
+                quantity: const Quantity(1, 'pack'),
+                expiresOn: expiresOn,
+              ),
+            ],
+          );
+      expect(list(monday).lines, isEmpty);
+      expect(
+        list(monday.subtract(const Duration(days: 1))).lines.single.name,
+        'Pizza',
+      );
+      // Für die nächste Woche zählt nur, was dann noch gut ist.
+      final next = DateTime(monday.year, monday.month, monday.day + 7);
+      expect(list(monday, week: next).lines.single.name, 'Pizza');
+      expect(list(next, week: next).lines, isEmpty);
+    });
+
     test('2 Pizzen verbrauchen 1 Packung (nicht 2)', () {
       final list = compute([
         entry('e1', monday, 'dinner', 'pizza', 2, persons: ['a', 'b']),

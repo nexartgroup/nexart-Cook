@@ -52,7 +52,10 @@ class OpenFoodFactsSearch implements ProductSearch {
         words.scoreOf(ranked.first) >= 0.99;
     if (goodEnough || words.relaxed == words.primary) return ranked;
     try {
-      return words.rank(<ProductInfo>[...first, ...await _fetch(words.relaxed)]);
+      return words.rank(<ProductInfo>[
+        ...first,
+        ...await _fetch(words.relaxed),
+      ]);
     } on ProductLookupException {
       // Die ersten Treffer sind besser als eine Fehlermeldung.
       if (ranked.isNotEmpty) return ranked;

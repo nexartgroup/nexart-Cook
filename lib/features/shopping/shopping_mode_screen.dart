@@ -15,6 +15,7 @@ import '../../shared/widgets/panel_card.dart';
 import '../../state/catalog_controller.dart';
 import '../../state/shopping_controller.dart';
 import 'aisle_order_screen.dart';
+import 'expiry_widgets.dart';
 import 'quick_add_field.dart';
 
 /// Einkaufen im Laden: große Zeilen nach Abteilungen in der Reihenfolge des
@@ -76,6 +77,7 @@ class _ShoppingModeScreenState extends State<ShoppingModeScreen> {
       for (final l in lines)
         if (l.checked) l,
     ];
+    final fresh = <String>[for (final i in shopping.freshPurchases()) i.id];
     final order = catalog.categoryOrder;
     final known = <String>{for (final c in catalog.categories) c.id};
     final groups = <String, List<ShoppingLine>>{};
@@ -158,6 +160,16 @@ class _ShoppingModeScreenState extends State<ShoppingModeScreen> {
                             style: theme.textTheme.titleLarge,
                           ),
                           const SizedBox(height: 10),
+                          if (fresh.isNotEmpty) ...<Widget>[
+                            OutlinedButton.icon(
+                              key: const ValueKey<String>('mode-shelf-life'),
+                              onPressed: () =>
+                                  unawaited(showShelfLifeSheet(context, fresh)),
+                              icon: const Icon(Icons.schedule),
+                              label: Text(l10n.shelfLifeAction),
+                            ),
+                            const SizedBox(height: 8),
+                          ],
                           FilledButton.icon(
                             key: const ValueKey<String>('mode-clear'),
                             onPressed: _clearAndLeave,

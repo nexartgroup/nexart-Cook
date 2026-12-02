@@ -6,6 +6,7 @@ import 'package:nexart_cook/domain/units/quantity.dart';
 import 'package:nexart_cook/features/shopping/pantry_screen.dart';
 
 import '../../support/test_app.dart';
+import '../plan/plan_test_support.dart' show useValidSampleImages;
 
 Future<(TestEnv, AppState)> _pump(
   WidgetTester tester, {
@@ -268,6 +269,173 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+  });
+
+  group('Haltbarkeit', () {
+    Key key(String value) => ValueKey<String>(value);
+
+    Future<void> addDated(
+      AppState state,
+      String name,
+      DateTime date, {
+      double amount = 1,
+      String unit = 'piece',
+    }) => state.shopping.savePantryItem(
+      name: name,
+      quantity: Quantity(amount, unit),
+      expiresOn: date,
+    );
+
+    PantryItem named(AppState state, String name) =>
+        state.shopping.pantry.firstWhere((p) => p.name == name);
+
+    testWidgets('ein Tipp auf „1 Woche“ setzt das Datum', (tester) async {
+      final (_, state) = await _pump(tester);
+      expect(find.text('Bald fällig'), findsNothing);
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.widgetWithText(TextField, 'Name'), 'Joghurt');
+      await tester.enterText(find.widgetWithText(TextField, 'Menge'), '2');
+      expect(find.text('Haltbar bis (optional)'), findsOneWidget);
+      await tester.ensureVisible(find.byKey(key('expiry-7')));
+      await tester.tap(find.byKey(key('expiry-7')));
+      await tester.pumpAndSettle();
+      expect(find.text('haltbar bis 14. Okt. 2026'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Hinzufügen'));
+      await tester.pumpAndSettle();
+
+      expect(named(state, 'Joghurt').expiresOn, DateTime(2026, 10, 14));
+      expect(find.text('Bald fällig'), findsOneWidget);
+      expect(find.text('noch 7 Tage'), findsOneWidget);
+      expect(find.text('Weiterer Vorrat'), findsOneWidget);
+      // Die Erklärung rückt nach unten.
+      expect(
+        tester.getTopLeft(find.textContaining('Hier steht, was du')).dy,
+        greaterThan(tester.getTopLeft(find.text('Bald fällig')).dy),
+      );
+    });
+
+    testWidgets('Datum lässt sich wieder entfernen', (tester) async {
+      final (_, state) = await _pump(tester);
+      await addDated(state, 'Joghurt', DateTime(2026, 11, 20));
+      await tester.pumpAndSettle();
+      expect(find.text('haltbar bis 20. Nov. 2026'), findsOneWidget);
+      await tester.tap(find.text('Joghurt'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(key('expiry-none')));
+      await tester.tap(find.byKey(key('expiry-none')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Speichern'));
+      await tester.pumpAndSettle();
+      expect(named(state, 'Joghurt').expiresOn, isNull);
+    });
+
+    testWidgets('Abgelaufenes wird erklärt und deckt keinen Bedarf', (
+      tester,
+    ) async {
+      final (_, state) = await _pump(tester);
+      await addDated(
+        state,
+        'Tomaten',
+        DateTime(2026, 10, 6),
+        amount: 1,
+        unit: 'kg',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('abgelaufen am 6. Okt. 2026'), findsOneWidget);
+      expect(find.textContaining('Abgelaufenes zählt nicht'), findsOneWidget);
+      expect(find.byKey(key('pantry-leftovers')), findsNothing);
+      expect(
+        state.shopping.result.lines
+            .firstWhere((l) => l.name == 'Tomaten')
+            .quantity,
+        const Quantity(400, 'g'),
+      );
+    });
+
+    testWidgets('Reste verwerten: passendes Rezept einplanen', (tester) async {
+      final (env, state) = await _pump(tester);
+      useValidSampleImages(env);
+      await addDated(
+        state,
+        'Tomaten',
+        DateTime(2026, 10, 9),
+        amount: 600,
+        unit: 'g',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('noch 2 Tage'), findsOneWidget);
+      expect(find.text('Reste verwerten'), findsOneWidget);
+      expect(find.text('Pasta mit Tomatensoße'), findsOneWidget);
+      expect(find.text('verbraucht Tomaten'), findsOneWidget);
+
+      await addDated(state, 'Knoblauch', DateTime(2026, 10, 8), unit: 'clove');
+      await state.plan.addEntry(
+        date: DateTime(2026, 10, 8),
+        slotId: 'lunch',
+        recipeId: 'r-pasta',
+        quantity: 1,
+      );
+      await tester.pumpAndSettle();
+      // Der Knoblauch reicht gerade für das neue Essen.
+      expect(find.text('Schon eingeplant: Knoblauch'), findsOneWidget);
+
+      final before = state.plan.entries.length;
+      await tester.tap(find.byKey(key('leftover-plan-r-pasta')));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+      final confirm = find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(FilledButton),
+      );
+      await tester.ensureVisible(confirm.last);
+      await tester.tap(confirm.last);
+      await tester.pumpAndSettle();
+      expect(state.plan.entries, hasLength(before + 1));
+      // Heute eingeplant: 400 g verkocht, 200 g drohen weiter zu verfallen.
+      expect(find.text('Reste verwerten'), findsOneWidget);
+    });
+
+    testWidgets('Rückgängig behält das Datum', (tester) async {
+      final (_, state) = await _pump(tester, sample: false);
+      await addDated(state, 'Sahne', DateTime(2026, 10, 8));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Löschen: Sahne'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rückgängig'));
+      await tester.pumpAndSettle();
+      expect(named(state, 'Sahne').expiresOn, DateTime(2026, 10, 8));
+      expect(find.text('läuft morgen ab'), findsOneWidget);
+    });
+
+    testWidgets('keine Überläufe bei 360×640 und Textskalierung 1,3', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final (_, state) = await _pump(tester, size: const Size(360, 640));
+      await addDated(state, 'Tomaten', DateTime(2026, 10, 9), unit: 'kg');
+      await addDated(
+        state,
+        'Sehr lange Bezeichnung einer Zutat die bald abläuft',
+        DateTime(2026, 10, 1),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(key('expiry-30')));
+      await tester.tap(find.byKey(key('expiry-30')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.byKey(key('expiry-date')));
+      await tester.tap(find.byKey(key('expiry-date')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('Vorschläge beim Eintippen', () {

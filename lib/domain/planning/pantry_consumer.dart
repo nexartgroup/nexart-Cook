@@ -96,7 +96,8 @@ class PantryConsumer {
     final key = IngredientKey.of(ingredient.name);
     if (key.isEmpty) return 0;
     var remaining = ingredient.amount; // in der Einheit der Zutat
-    for (final id in current.keys.toList()) {
+    // Was zuerst verdirbt, wird zuerst verbraucht.
+    for (final id in _oldestFirst(current)) {
       if (remaining <= 1e-9) break;
       final item = current[id]!;
       if (IngredientKey.of(item.name) != key) continue;
@@ -129,6 +130,23 @@ class PantryConsumer {
       }
     }
     return remaining < 1e-9 ? 0 : remaining;
+  }
+
+  /// Einträge mit der nächsten Haltbarkeit zuerst, ohne Angabe zuletzt, sonst
+  /// in der bisherigen Reihenfolge.
+  static List<String> _oldestFirst(Map<String, PantryItem> items) {
+    final indexed = <(int, PantryItem)>[
+      for (final (i, item) in items.values.indexed) (i, item),
+    ];
+    indexed.sort((a, b) {
+      final x = a.$2.expiresOn;
+      final y = b.$2.expiresOn;
+      if (x != null && y != null && x != y) return x.compareTo(y);
+      if (x == null && y != null) return 1;
+      if (x != null && y == null) return -1;
+      return a.$1 - b.$1;
+    });
+    return <String>[for (final e in indexed) e.$2.id];
   }
 
   ConversionInfo? _mergeInfo(ConversionInfo? a, ConversionInfo? b) {

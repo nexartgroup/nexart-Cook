@@ -21,7 +21,7 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 | Online-Suche | Produkte nach Namen (beim Anlegen eines Rezepts, einer Zutat, eines Einkaufs- oder Vorratsartikels) und Fotos fürs Rezept (Produktfotos aus Open Food Facts, freie Fotos aus Wikimedia Commons, mit Namensnennung) |
 | Wochenplan | Wochen ab Montag, mehrere Rezepte pro Mahlzeit, beim Einplanen Frage nach der Menge (vorbelegt passend zum Rezept: Portionen und Stück je Person, sonst ein Ansatz; Schnellwahl), Mengen und Personen je Eintrag, Verschieben per Drag & Drop oder Menü, Woche kopieren, Hinweise zu Bestand ("aus Vorrat", "neu einkaufen"); die Rezeptauswahl nennt zuerst Gerichte, die laut Plan und Vorrat noch ganz machbar sind, dann teilweise machbare mit dem Hinweis, was fehlt |
 | Haushalt | Haushalt, Personen mit Tags, Ernährungsformen und Einschränkungen, aktiv/inaktiv |
-| Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen in der Reihenfolge des eigenen Ladens, Schnelleingabe ("2 l Milch, Brot"), Einkaufsmodus (große Zeilen, Bildschirm bleibt an), Abgleich mit der Bring!-Liste, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab |
+| Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen in der Reihenfolge des eigenen Ladens, Schnelleingabe ("2 l Milch, Brot"), Einkaufsmodus (große Zeilen, Bildschirm bleibt an), Abgleich mit der Bring!-Liste, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab (zuerst, was zuerst abläuft); Haltbarkeitsdatum mit einem Tipp (auch gleich nach dem Einkauf), "Bald fällig" im Vorrat und auf der Startseite, Rezepte zum Verwerten der Reste, die auch der Wochenvorschlag bevorzugt |
 | Kochmodus | Vollbild, dunkel, Schrittnavigation, mehrere unabhängige Timer, visueller Alarm, Haptik, Schnell-Tipp, Fortschritt bleibt erhalten |
 | Backup | `nexartcook-backup.json` oder `.json.gz`, optional AES-256-GCM-verschlüsselt, Wiederherstellung mit Erkennung am Inhalt; Rezept-Export/-Import |
 | Einstellungen | Theme (hell/dunkel/System), Sprache, visueller Alarm, Bewegung reduzieren, Haptik, Bildschirm anlassen |
@@ -34,11 +34,15 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 3. Bestände werden über mehrere geplante Mahlzeiten fortgeschrieben (`StockPlanner`): Beispiel TK-Pizza, eine Packung enthält 2 Pizzen;
    zwei Mahlzeiten mit je einer Pizza verbrauchen eine Packung, die zweite Pizza kommt aus dem Rest.
 4. Die Einkaufsliste berücksichtigt vorhandene Bestände (Vorrat). Der Vorrat folgt dem Einkauf: Was abgehakt wird, landet als "gekauft" im
-   Vorrat (`PantryItem.isPurchase`, die Herkunft steckt in der ID `buy:...`, Datenbank und Backup bleiben unverändert). Solange die Zeile abgehakt in
+   Vorrat (`PantryItem.isPurchase`, die Herkunft steckt in der ID `buy:...`). Solange die Zeile abgehakt in
    der Liste steht, zählt ihr Eintrag nicht gegen den Bedarf (sonst verschwände sie sofort); nach "Abgehakte entfernen" ist es gewöhnlicher Vorrat und
    deckt den Bedarf, auch in Folgewochen. "Alle Haken zurücksetzen" nimmt die Einträge zurück. Beim Abschluss des Kochmodus und bei "Als gekocht
    markieren" im Rezept zieht `PantryConsumer` die Zutaten der gekochten Menge ab (Zutatenschlüssel gleich, Einheiten umrechenbar, nie negativ,
-   mit Rückgängig).
+   zuerst das mit der nächsten Haltbarkeit, mit Rückgängig). "Abgehakte entfernen" gibt den gekauften Einträgen eine neue ID, damit ein späteres
+   Abhaken derselben Zeile sie nicht überschreibt.
+4a. Haltbarkeit (`PantryItem.expiresOn`, letzter guter Tag, freiwillig): Was bis zum ersten Tag der Einkaufswoche (frühestens heute) abgelaufen ist,
+   deckt weder Bedarf noch "alles da". "Bald fällig" sind abgelaufene und innerhalb von 7 Tagen fällige Einträge (`Expiry`); `LeftoverPlanner` nennt,
+   was die bis dahin geplanten Mahlzeiten nicht verbrauchen, und Rezepte dafür.
 5. Wochen beginnen am Montag (`lib/core/week.dart`, ISO-Kalenderwochen).
 6. Eine Mahlzeit kann mehrere Rezepte enthalten; 7. einzelnen Personen können unterschiedliche Rezepte zugewiesen werden.
 8. Timer gehen beim Schrittwechsel nicht verloren: Restzeiten werden aus Zeitstempeln rekonstruiert, nicht aus Widget-Zuständen.
@@ -151,7 +155,7 @@ SQLite (`sqflite`), normalisiertes Schema mit Fremdschlüsseln (`PRAGMA foreign_
 | `households`, `persons` | Haushalt und Personen (Tags, Ernährungsformen, Einschränkungen, aktiv, Reihenfolge) |
 | `recipes`, `recipe_ingredients`, `recipe_steps`, `step_ingredient_uses` | Rezepte; `step_ingredient_uses` verweist per zusammengesetztem Fremdschlüssel `(recipe_id, ingredient_id)` nur auf Zutaten desselben Rezepts |
 | `meal_entries`, `meal_entry_persons` | Wochenplan (Datum, Slot, Rezept, Menge, Personen) |
-| `manual_shopping_items`, `shopping_checks`, `pantry_items` | Einkauf (eigene Artikel, abgehakte Zeilen je Woche) und Vorrat |
+| `manual_shopping_items`, `shopping_checks`, `pantry_items` | Einkauf (eigene Artikel, abgehakte Zeilen je Woche) und Vorrat (Haltbarkeit in `expires_on` seit Schemaversion 3) |
 | `custom_categories`, `settings` | eigene Warengruppen, Einstellungen als Schlüssel/JSON |
 | `cooking_session` | der laufende Kochvorgang inklusive Timern |
 
@@ -293,6 +297,8 @@ flutter test integration_test -d <gerät>   # derselbe Ablauf als Integrationste
 * Läuft ein Timer ab, während die App geschlossen ist, gibt es keine Benachrichtigung (keine Hintergrunddienste/Benachrichtigungsrechte, bewusst offline und
   rechtefrei). Beim nächsten Öffnen erscheint der abgelaufene Timer sofort mit Alarm.
 * **Wochenvorschlag.** Zum Frühstück werden nur Rezepte mit dem Tag "frühstück" vorgeschlagen; Nachtisch, Kuchen und Snacks nicht als Hauptmahlzeit.
+* **Haltbarkeit.** Die App schätzt keine Daten, man tippt sie an. Ablaufendes wird in der App angezeigt (Vorrat, Startseite), eine Benachrichtigung
+  gibt es nicht. Vorrat und Zutat finden sich über den Namen ("Milch"), ein langer Produktname wie "Frische Vollmilch 3,5 %" passt nicht dazu.
 * **Bring!-Abgleich** liest die Liste über dieselbe inoffizielle Schnittstelle wie das Senden und lädt Bring!s öffentliche Artikelnamen (Katalogartikel heißen
   dort in Schweizer Schreibweise). Er ist bisher nur gegen Testserver und Attrappen geprüft, nicht mit einem echten Konto.
 * **Online-Suche.** Die Namenssuche (search.openfoodfacts.org) ist ein neuerer Dienst von Open Food Facts; ändert er sich, meldet die App einen Fehler, und

@@ -170,12 +170,7 @@ class WikimediaCommonsSearch implements CommonsSearch {
           title: title,
           thumbnailUrl: thumb,
           imageUrl: large,
-          credit: <String>[
-            ?value('Artist'),
-            license,
-            source,
-            ?link,
-          ].join(', '),
+          credit: <String>[?value('Artist'), license, source, ?link].join(', '),
         ),
       ));
     }

@@ -418,5 +418,21 @@
   "planReasonPantryPartial": "partly in stock",
   "planReasonFavorite": "favourite",
   "planReasonQuick": "quick",
-  "planReasonLongAgo": "not for a while"
+  "planReasonLongAgo": "not for a while",
+  "planReasonLeftovers": "uses {names}",
+  "@planReasonLeftovers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "planSuggestLeftovers": "Expiring soon: {names}. Matching dishes get priority.",
+  "@planSuggestLeftovers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

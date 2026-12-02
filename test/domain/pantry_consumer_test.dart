@@ -14,6 +14,28 @@ void main() {
   const consumer = PantryConsumer();
 
   group('Vorrat beim Kochen abziehen', () {
+    test('was zuerst abläuft, wird zuerst verbraucht', () {
+      PantryItem dated(String id, DateTime? date) => PantryItem(
+        id: id,
+        name: 'Sahne',
+        quantity: const Quantity(100, 'ml'),
+        expiresOn: date,
+      );
+      final usage = consumer.consume(
+        pantry: <PantryItem>[
+          dated('ohne', null),
+          dated('spät', DateTime(2026, 10, 30)),
+          dated('bald', DateTime(2026, 10, 9)),
+        ],
+        ingredients: <Ingredient>[ing('i1', 'Sahne', 150, 'ml')],
+      );
+      final byId = {for (final c in usage.changes) c.before.id: c.after};
+      expect(byId.keys, unorderedEquals(<String>['bald', 'spät']));
+      expect(byId['bald'], isNull);
+      expect(byId['spät']!.quantity, const Quantity(50, 'ml'));
+      expect(byId['spät']!.expiresOn, DateTime(2026, 10, 30));
+    });
+
     test('zieht die Menge ab und lässt den Rest stehen', () {
       final usage = consumer.consume(
         pantry: <PantryItem>[item('p1', 'Mehl', 1000, 'g')],

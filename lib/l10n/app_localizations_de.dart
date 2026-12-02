@@ -1757,6 +1757,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeSlotsLegend => 'Balken: Frühstück, Mittag, Abendbrot';
 
   @override
+  String homeExpiring(String names) {
+    return 'Vorrat prüfen: $names';
+  }
+
+  @override
   String get householdNameLabel => 'Name des Haushalts';
 
   @override
@@ -2695,6 +2700,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get planReasonLongAgo => 'lange nicht';
+
+  @override
+  String planReasonLeftovers(String names) {
+    return 'verbraucht $names';
+  }
+
+  @override
+  String planSuggestLeftovers(String names) {
+    return 'Bald fällig: $names. Passende Gerichte haben Vorrang.';
+  }
 
   @override
   String get productHubTitle => 'Produkt';
@@ -3778,7 +3793,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingPantryInfo =>
-      'Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein).';
+      'Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein). Mit Haltbarkeitsdatum siehst du, was bald weg muss.';
 
   @override
   String get shoppingPantryEmptyTitle => 'Dein Vorrat ist leer';
@@ -3873,4 +3888,96 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingAisleReset => 'Standard';
+
+  @override
+  String get pantryDueTitle => 'Bald fällig';
+
+  @override
+  String get pantryOtherTitle => 'Weiterer Vorrat';
+
+  @override
+  String get pantryExpiredHint =>
+      'Abgelaufenes zählt nicht mehr für Einkaufsliste und Vorschläge. Ist es noch gut, ändere das Datum.';
+
+  @override
+  String pantryExpired(String date) {
+    return 'abgelaufen am $date';
+  }
+
+  @override
+  String get pantryExpiresToday => 'läuft heute ab';
+
+  @override
+  String get pantryExpiresTomorrow => 'läuft morgen ab';
+
+  @override
+  String pantryDaysLeft(int count) {
+    return 'noch $count Tage';
+  }
+
+  @override
+  String pantryBestBefore(String date) {
+    return 'haltbar bis $date';
+  }
+
+  @override
+  String get pantryExpiryLabel => 'Haltbar bis (optional)';
+
+  @override
+  String get pantryExpiry3Days => '3 Tage';
+
+  @override
+  String get pantryExpiry1Week => '1 Woche';
+
+  @override
+  String get pantryExpiry2Weeks => '2 Wochen';
+
+  @override
+  String get pantryExpiry1Month => '1 Monat';
+
+  @override
+  String get pantryExpiryPick => 'Datum …';
+
+  @override
+  String get pantryExpiryNone => 'Ohne Datum';
+
+  @override
+  String get pantryLeftoversTitle => 'Reste verwerten';
+
+  @override
+  String pantryLeftoversUses(String names) {
+    return 'verbraucht $names';
+  }
+
+  @override
+  String pantryLeftoversPlan(String name) {
+    return 'Einplanen: $name';
+  }
+
+  @override
+  String pantryLeftoversNone(String names) {
+    return 'Noch kein passendes Rezept für $names.';
+  }
+
+  @override
+  String get pantryLeftoversPlanned =>
+      'Alles bald Fällige ist schon eingeplant.';
+
+  @override
+  String get shelfLifeTitle => 'Wie lange ist das haltbar?';
+
+  @override
+  String get shelfLifeIntro =>
+      'Mit einem Datum erinnert dich die App rechtzeitig und schlägt passende Rezepte vor.';
+
+  @override
+  String get shelfLifeAction => 'Haltbarkeit eintragen';
+
+  @override
+  String get shelfLifeSnackAction => 'Haltbarkeit';
+
+  @override
+  String pantryLeftoversInPlan(String names) {
+    return 'Schon eingeplant: $names';
+  }
 }

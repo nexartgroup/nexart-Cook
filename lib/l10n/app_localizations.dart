@@ -2886,6 +2886,12 @@ abstract class AppLocalizations {
   /// **'Balken: Frühstück, Mittag, Abendbrot'**
   String get homeSlotsLegend;
 
+  /// No description provided for @homeExpiring.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorrat prüfen: {names}'**
+  String homeExpiring(String names);
+
   /// No description provided for @householdNameLabel.
   ///
   /// In de, this message translates to:
@@ -4408,6 +4414,18 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'lange nicht'**
   String get planReasonLongAgo;
+
+  /// No description provided for @planReasonLeftovers.
+  ///
+  /// In de, this message translates to:
+  /// **'verbraucht {names}'**
+  String planReasonLeftovers(String names);
+
+  /// No description provided for @planSuggestLeftovers.
+  ///
+  /// In de, this message translates to:
+  /// **'Bald fällig: {names}. Passende Gerichte haben Vorrang.'**
+  String planSuggestLeftovers(String names);
 
   /// No description provided for @productHubTitle.
   ///
@@ -6092,7 +6110,7 @@ abstract class AppLocalizations {
   /// No description provided for @shoppingPantryInfo.
   ///
   /// In de, this message translates to:
-  /// **'Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein).'**
+  /// **'Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein). Mit Haltbarkeitsdatum siehst du, was bald weg muss.'**
   String get shoppingPantryInfo;
 
   /// No description provided for @shoppingPantryEmptyTitle.
@@ -6250,6 +6268,156 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Standard'**
   String get shoppingAisleReset;
+
+  /// No description provided for @pantryDueTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Bald fällig'**
+  String get pantryDueTitle;
+
+  /// No description provided for @pantryOtherTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterer Vorrat'**
+  String get pantryOtherTitle;
+
+  /// No description provided for @pantryExpiredHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgelaufenes zählt nicht mehr für Einkaufsliste und Vorschläge. Ist es noch gut, ändere das Datum.'**
+  String get pantryExpiredHint;
+
+  /// No description provided for @pantryExpired.
+  ///
+  /// In de, this message translates to:
+  /// **'abgelaufen am {date}'**
+  String pantryExpired(String date);
+
+  /// No description provided for @pantryExpiresToday.
+  ///
+  /// In de, this message translates to:
+  /// **'läuft heute ab'**
+  String get pantryExpiresToday;
+
+  /// No description provided for @pantryExpiresTomorrow.
+  ///
+  /// In de, this message translates to:
+  /// **'läuft morgen ab'**
+  String get pantryExpiresTomorrow;
+
+  /// No description provided for @pantryDaysLeft.
+  ///
+  /// In de, this message translates to:
+  /// **'noch {count} Tage'**
+  String pantryDaysLeft(int count);
+
+  /// No description provided for @pantryBestBefore.
+  ///
+  /// In de, this message translates to:
+  /// **'haltbar bis {date}'**
+  String pantryBestBefore(String date);
+
+  /// No description provided for @pantryExpiryLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Haltbar bis (optional)'**
+  String get pantryExpiryLabel;
+
+  /// No description provided for @pantryExpiry3Days.
+  ///
+  /// In de, this message translates to:
+  /// **'3 Tage'**
+  String get pantryExpiry3Days;
+
+  /// No description provided for @pantryExpiry1Week.
+  ///
+  /// In de, this message translates to:
+  /// **'1 Woche'**
+  String get pantryExpiry1Week;
+
+  /// No description provided for @pantryExpiry2Weeks.
+  ///
+  /// In de, this message translates to:
+  /// **'2 Wochen'**
+  String get pantryExpiry2Weeks;
+
+  /// No description provided for @pantryExpiry1Month.
+  ///
+  /// In de, this message translates to:
+  /// **'1 Monat'**
+  String get pantryExpiry1Month;
+
+  /// No description provided for @pantryExpiryPick.
+  ///
+  /// In de, this message translates to:
+  /// **'Datum …'**
+  String get pantryExpiryPick;
+
+  /// No description provided for @pantryExpiryNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Datum'**
+  String get pantryExpiryNone;
+
+  /// No description provided for @pantryLeftoversTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Reste verwerten'**
+  String get pantryLeftoversTitle;
+
+  /// No description provided for @pantryLeftoversUses.
+  ///
+  /// In de, this message translates to:
+  /// **'verbraucht {names}'**
+  String pantryLeftoversUses(String names);
+
+  /// No description provided for @pantryLeftoversPlan.
+  ///
+  /// In de, this message translates to:
+  /// **'Einplanen: {name}'**
+  String pantryLeftoversPlan(String name);
+
+  /// No description provided for @pantryLeftoversNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch kein passendes Rezept für {names}.'**
+  String pantryLeftoversNone(String names);
+
+  /// No description provided for @pantryLeftoversPlanned.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles bald Fällige ist schon eingeplant.'**
+  String get pantryLeftoversPlanned;
+
+  /// No description provided for @shelfLifeTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie lange ist das haltbar?'**
+  String get shelfLifeTitle;
+
+  /// No description provided for @shelfLifeIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit einem Datum erinnert dich die App rechtzeitig und schlägt passende Rezepte vor.'**
+  String get shelfLifeIntro;
+
+  /// No description provided for @shelfLifeAction.
+  ///
+  /// In de, this message translates to:
+  /// **'Haltbarkeit eintragen'**
+  String get shelfLifeAction;
+
+  /// No description provided for @shelfLifeSnackAction.
+  ///
+  /// In de, this message translates to:
+  /// **'Haltbarkeit'**
+  String get shelfLifeSnackAction;
+
+  /// No description provided for @pantryLeftoversInPlan.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon eingeplant: {names}'**
+  String pantryLeftoversInPlan(String names);
 }
 
 class _AppLocalizationsDelegate

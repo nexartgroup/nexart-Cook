@@ -105,6 +105,31 @@ void main() {
     });
 
     test(
+      'ein zweiter Einkauf derselben Zutat ersetzt den ersten nicht',
+      () async {
+        final state = await build();
+        await state.shopping.setChecked(line(state, 'Nudeln'), checked: true);
+        await state.shopping.clearChecked();
+        await state.plan.addEntry(
+          date: DateTime(2026, 10, 8),
+          slotId: 'dinner',
+          recipeId: 'r-pasta',
+          quantity: 4,
+        );
+        // 500 g gebraucht, 250 g schon da.
+        expect(line(state, 'Nudeln').quantity, const Quantity(500, 'g'));
+        await state.shopping.setChecked(line(state, 'Nudeln'), checked: true);
+        double stock() => state.shopping.pantry
+            .where((p) => p.name == 'Nudeln')
+            .fold(0, (sum, p) => sum + p.quantity.amount);
+        expect(stock(), 750);
+        // Den neuen Haken zurücknehmen lässt den ersten Einkauf stehen.
+        await state.shopping.setChecked(line(state, 'Nudeln'), checked: false);
+        expect(stock(), 250);
+      },
+    );
+
+    test(
       'Alle Haken zurücksetzen nimmt nur die gekauften Einträge zurück',
       () async {
         final state = await build(

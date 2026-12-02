@@ -214,6 +214,20 @@ void repositoryContract(String name, Future<Repositories> Function() create) {
       expect(pantry.single.quantity, const Quantity(2, 'kg'));
       await repos.shopping.deletePantryItem('pa1');
       expect(await repos.shopping.loadPantry(), isEmpty);
+
+      await repos.shopping.savePantryItem(
+        PantryItem(
+          id: 'pa2',
+          name: 'Sahne',
+          quantity: const Quantity(1, 'pack'),
+          expiresOn: DateTime(2026, 10, 9),
+        ),
+      );
+      final dated = (await repos.shopping.loadPantry()).single;
+      expect(dated.expiresOn, DateTime(2026, 10, 9));
+      await repos.shopping.savePantryItem(dated.copyWith(clearExpiry: true));
+      expect((await repos.shopping.loadPantry()).single.expiresOn, isNull);
+      await repos.shopping.deletePantryItem('pa2');
     });
 
     test('Einstellungen und eigene Warengruppen', () async {

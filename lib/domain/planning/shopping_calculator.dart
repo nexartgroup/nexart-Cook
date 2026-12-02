@@ -7,6 +7,7 @@ import '../recipes/ingredient_key.dart';
 import '../units/conversion_info.dart';
 import '../units/quantity.dart';
 import '../units/unit_converter.dart';
+import 'expiry.dart';
 import 'stock_planner.dart';
 
 /// Ein einzelner Bedarf einer Zutat (aus einem Rezept-Ansatz).
@@ -279,7 +280,13 @@ class ShoppingCalculator {
       }
     }
 
-    final needs = applyPantry(aggregate(demands), pantry);
+    // Was bis zum ersten Tag der Zielwoche (frühestens heute) abgelaufen ist,
+    // deckt keinen Bedarf mehr.
+    final usableFrom = weekStart.isAfter(today) ? weekStart : dateOnly(today);
+    final needs = applyPantry(
+      aggregate(demands),
+      pantry.where((p) => Expiry.usableOn(p, usableFrom)),
+    );
     final weekKey = dateKey(weekStart);
     final lines = <ShoppingLine>[
       for (final need in needs)

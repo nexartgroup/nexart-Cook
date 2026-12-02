@@ -418,5 +418,21 @@
   "planReasonPantryPartial": "teilweise da",
   "planReasonFavorite": "Favorit",
   "planReasonQuick": "schnell",
-  "planReasonLongAgo": "lange nicht"
+  "planReasonLongAgo": "lange nicht",
+  "planReasonLeftovers": "verbraucht {names}",
+  "@planReasonLeftovers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "planSuggestLeftovers": "Bald fällig: {names}. Passende Gerichte haben Vorrang.",
+  "@planSuggestLeftovers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

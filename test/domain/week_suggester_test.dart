@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexart_cook/domain/models/meal_plan.dart';
 import 'package:nexart_cook/domain/models/recipe.dart';
+import 'package:nexart_cook/domain/models/shopping.dart';
 import 'package:nexart_cook/domain/planning/recipe_availability.dart';
 import 'package:nexart_cook/domain/planning/week_suggester.dart';
 import 'package:nexart_cook/domain/units/quantity.dart';
@@ -13,16 +14,13 @@ Recipe _r(
   bool favorite = false,
   int? minutes,
   DateTime? cooked,
-}) => recipe(
-  id: id,
-  name: id,
-  yieldQuantity: const Quantity(2, 'portion'),
-).copyWith(
-  tags: tags,
-  favorite: favorite,
-  durationMinutes: minutes,
-  lastCookedAt: cooked,
-);
+}) => recipe(id: id, name: id, yieldQuantity: const Quantity(2, 'portion'))
+    .copyWith(
+      tags: tags,
+      favorite: favorite,
+      durationMinutes: minutes,
+      lastCookedAt: cooked,
+    );
 
 /// Montag bis Freitag abends (5.–9. Oktober 2026).
 final List<MealWish> _evenings = <MealWish>[
@@ -135,9 +133,10 @@ void main() {
   });
 
   test('lange nicht Gekochtes wird so genannt', () {
-    final result = _suggest(<Recipe>[
-      _r('alt', cooked: DateTime(2026, 8, 1)),
-    ], wishes: <MealWish>[_evenings.first]);
+    final result = _suggest(
+      <Recipe>[_r('alt', cooked: DateTime(2026, 8, 1))],
+      wishes: <MealWish>[_evenings.first],
+    );
     expect(result.single.reasons, <SuggestionReason>[SuggestionReason.longAgo]);
   });
 
@@ -149,6 +148,70 @@ void main() {
       rejected: <String>{'${wish.key}|a'},
     );
     expect(result.single.recipe.id, 'b');
+  });
+
+  group('bald Fälliges', () {
+    final cream = PantryItem(
+      id: 'c',
+      name: 'Sahne',
+      quantity: const Quantity(1, 'pack'),
+      expiresOn: DateTime(2026, 10, 6),
+    );
+    final withCream = _r(
+      'sahnig',
+    ).copyWith(ingredients: <Ingredient>[ing('s', 'Sahne', 200, 'ml')]);
+    final others = <Recipe>[for (var i = 0; i < 8; i++) _r('r$i')];
+
+    test('kommt vor dem Datum einmal auf den Plan, mit Begründung', () {
+      for (var seed = 0; seed < 20; seed++) {
+        final result = const WeekSuggester().suggest(
+          wishes: _evenings,
+          recipes: <Recipe>[...others, withCream],
+          planned: const <PlannedMealEntry>[],
+          availability: const <String, RecipeAvailability>{},
+          seed: seed,
+          expiring: <PantryItem>[cream],
+        );
+        final first = result.first;
+        expect(first.recipe.id, 'sahnig', reason: 'seed $seed');
+        expect(first.reasons.first, SuggestionReason.leftovers);
+        expect(first.leftovers, <String>['Sahne']);
+        expect(result.skip(1).where((s) => s.leftovers.isNotEmpty), isEmpty);
+      }
+    });
+
+    test('nach dem Datum gibt es dafür keinen Vorzug', () {
+      final result = const WeekSuggester().suggest(
+        wishes: <MealWish>[_evenings.last],
+        recipes: <Recipe>[withCream],
+        planned: const <PlannedMealEntry>[],
+        availability: const <String, RecipeAvailability>{},
+        seed: 3,
+        expiring: <PantryItem>[cream],
+      );
+      expect(
+        result.single.reasons,
+        isNot(contains(SuggestionReason.leftovers)),
+      );
+    });
+
+    test('schon Gewähltes verbraucht den Vorrat', () {
+      final also = _r(
+        'auch',
+      ).copyWith(ingredients: <Ingredient>[ing('t', 'Sahne', 100, 'ml')]);
+      final result = const WeekSuggester().suggest(
+        wishes: <MealWish>[_evenings[1]],
+        recipes: <Recipe>[also],
+        planned: const <PlannedMealEntry>[],
+        availability: const <String, RecipeAvailability>{},
+        seed: 5,
+        fixed: <MealSuggestion>[
+          MealSuggestion(wish: _evenings.first, recipe: withCream),
+        ],
+        expiring: <PantryItem>[cream],
+      );
+      expect(result.single.leftovers, isEmpty);
+    });
   });
 
   test('ohne passendes Rezept gibt es keinen Vorschlag', () {

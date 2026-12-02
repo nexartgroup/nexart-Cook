@@ -83,6 +83,46 @@ void main() {
     expect(state.shopping.result.lines.where((l) => l.checked), isEmpty);
   });
 
+  testWidgets('Frisches: Haltbarkeit nach dem Einkauf antippen', (
+    tester,
+  ) async {
+    final (_, state) = await _pump(tester, const ShoppingModeScreen());
+    for (final line in state.shopping.result.lines.where((l) => !l.checked)) {
+      await _tap(tester, find.byKey(_key('mode-line-${line.key}')));
+    }
+    await _tap(tester, find.byKey(_key('mode-shelf-life')));
+    expect(find.text('Wie lange ist das haltbar?'), findsOneWidget);
+    // Obst und Gemüse ja, Nudeln und Zahnpasta nicht.
+    expect(find.byKey(_key('shelf-Tomaten-7')), findsOneWidget);
+    expect(find.byKey(_key('shelf-Nudeln-7')), findsNothing);
+    await _tap(tester, find.byKey(_key('shelf-Tomaten-7')));
+    await _tap(tester, find.byKey(_key('shelf-done')));
+    expect(
+      state.shopping.pantry.firstWhere((p) => p.name == 'Tomaten').expiresOn,
+      DateTime(2026, 10, 14),
+    );
+  });
+
+  testWidgets('nach „Abgehakte entfernen“ führt die Meldung zur Haltbarkeit', (
+    tester,
+  ) async {
+    final (_, state) = await _pump(tester, const ShoppingScreen());
+    await _tap(tester, find.text('Tomaten'));
+    await tester.tap(find.byTooltip('Mehr'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Abgehakte entfernen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Entfernen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Haltbarkeit'));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(_key('shelf-Tomaten-3')));
+    expect(
+      state.shopping.pantry.firstWhere((p) => p.name == 'Tomaten').expiresOn,
+      DateTime(2026, 10, 10),
+    );
+  });
+
   testWidgets('Reihenfolge im Laden gilt für Liste und Modus', (tester) async {
     final (env, state) = await _pump(tester, const AisleOrderScreen());
     expect(state.catalog.categories.first.id, FoodCategory.produce);

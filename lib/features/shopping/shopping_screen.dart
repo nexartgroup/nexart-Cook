@@ -18,6 +18,7 @@ import '../../state/shopping_controller.dart';
 import '../bring/bring_compare_screen.dart';
 import '../bring/bring_send_flow.dart';
 import 'aisle_order_screen.dart';
+import 'expiry_widgets.dart';
 import 'item_dialog.dart';
 import 'pantry_screen.dart';
 import 'quick_add_field.dart';
@@ -299,8 +300,23 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
     );
     if (!confirmed || !mounted) return;
     try {
-      await shopping.clearChecked();
-      if (mounted) showSnack(context, l10n.shoppingClearedSnack);
+      // Frisches ohne Datum: danach lässt sich die Haltbarkeit nachtragen.
+      final undated = <String>[
+        for (final item in await shopping.clearChecked()) item.id,
+      ];
+      if (!mounted) return;
+      showSnack(
+        context,
+        l10n.shoppingClearedSnack,
+        action: undated.isEmpty
+            ? null
+            : SnackBarAction(
+                label: l10n.shelfLifeSnackAction,
+                onPressed: () {
+                  if (mounted) unawaited(showShelfLifeSheet(context, undated));
+                },
+              ),
+      );
     } on Object catch (e) {
       if (mounted) showSnack(context, errorMessage(context, e));
     }

@@ -214,7 +214,10 @@ Gewürze, Aroma.
       expect(yieldFor('1pcs'), const Quantity(1, UnitIds.piece));
       expect(yieldFor('480 g'), const Quantity(1, UnitIds.pack));
       expect(yieldFor(null), const Quantity(1, UnitIds.pack));
-      expect(ProductRecipeBuilder.yieldOf(null), const Quantity(1, UnitIds.pack));
+      expect(
+        ProductRecipeBuilder.yieldOf(null),
+        const Quantity(1, UnitIds.pack),
+      );
     });
 
     const builder = ProductRecipeBuilder();

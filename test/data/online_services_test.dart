@@ -39,7 +39,8 @@ const Map<String, Object?> _commonsReply = <String, Object?>{
             'extmetadata': <String, Object?>{
               'LicenseShortName': <String, Object?>{'value': 'CC BY-SA 4.0'},
               'Artist': <String, Object?>{
-                'value': '<a href="//commons.wikimedia.org/wiki/User:N">Nick &amp; Co</a>',
+                'value':
+                    '<a href="//commons.wikimedia.org/wiki/User:N">Nick &amp; Co</a>',
               },
             },
           },
@@ -54,7 +55,8 @@ const Map<String, Object?> _commonsReply = <String, Object?>{
             'width': 4000,
             'thumburl':
                 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Four.png/330px-Four.png',
-            'url': 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Four.png',
+            'url':
+                'https://upload.wikimedia.org/wikipedia/commons/2/2c/Four.png',
             'extmetadata': <String, Object?>{
               'LicenseShortName': <String, Object?>{'value': 'CC0'},
             },
@@ -138,19 +140,22 @@ void main() {
       expect(found.single.barcode, '4001724051473');
     });
 
-    test('scheitert nur die zweite Anfrage, bleiben die ersten Treffer', () async {
-      var calls = 0;
-      server = await TestServer.start((_) {
-        calls++;
-        return calls == 1
-            ? Reply.json(_hits(<Map<String, Object?>>[_famila]))
-            : const Reply(429);
-      });
-      final found = await OpenFoodFactsSearch(
-        baseUrl: server.baseUrl,
-      ).search('familia käse');
-      expect(found, hasLength(1));
-    });
+    test(
+      'scheitert nur die zweite Anfrage, bleiben die ersten Treffer',
+      () async {
+        var calls = 0;
+        server = await TestServer.start((_) {
+          calls++;
+          return calls == 1
+              ? Reply.json(_hits(<Map<String, Object?>>[_famila]))
+              : const Reply(429);
+        });
+        final found = await OpenFoodFactsSearch(
+          baseUrl: server.baseUrl,
+        ).search('familia käse');
+        expect(found, hasLength(1));
+      },
+    );
 
     test('leere Eingabe: keine Anfrage', () async {
       server = await TestServer.start((_) => const Reply(500));
@@ -166,8 +171,14 @@ void main() {
         (const Reply(429), ProductLookupError.rateLimited),
         (const Reply(503), ProductLookupError.serverError),
         (const Reply(403), ProductLookupError.unexpectedResponse),
-        (const Reply(200, body: <int>[1, 2]), ProductLookupError.unexpectedResponse),
-        (Reply.json(<String, Object?>{'x': 1}), ProductLookupError.unexpectedResponse),
+        (
+          const Reply(200, body: <int>[1, 2]),
+          ProductLookupError.unexpectedResponse,
+        ),
+        (
+          Reply.json(<String, Object?>{'x': 1}),
+          ProductLookupError.unexpectedResponse,
+        ),
         (
           const Reply(302, location: 'https://example.org/'),
           ProductLookupError.unexpectedResponse,
@@ -177,7 +188,11 @@ void main() {
         await expectLater(
           OpenFoodFactsSearch(baseUrl: server.baseUrl).search('mehl'),
           throwsA(
-            isA<ProductLookupException>().having((e) => e.error, 'error', error),
+            isA<ProductLookupException>().having(
+              (e) => e.error,
+              'error',
+              error,
+            ),
           ),
           reason: '${reply.status}',
         );
@@ -207,38 +222,41 @@ void main() {
   });
 
   group('Fotos bei Wikimedia Commons', () {
-    test('liest Fotos mit Namensnennung in der Reihenfolge der Suche', () async {
-      server = await TestServer.start((_) => Reply.json(_commonsReply));
-      final photos = await WikimediaCommonsSearch(
-        baseUrl: server.baseUrl,
-      ).search('Pizza Quattro Formaggi');
+    test(
+      'liest Fotos mit Namensnennung in der Reihenfolge der Suche',
+      () async {
+        server = await TestServer.start((_) => Reply.json(_commonsReply));
+        final photos = await WikimediaCommonsSearch(
+          baseUrl: server.baseUrl,
+        ).search('Pizza Quattro Formaggi');
 
-      final request = server.requests.single;
-      expect(request.uri.path, '/w/api.php');
-      expect(
-        request.uri.queryParameters['gsrsearch'],
-        'pizza quattro formaggi filetype:bitmap',
-      );
-      expect(request.uri.queryParameters['iiurlwidth'], '330');
-      expect(request.userAgent, contains('https://nexart.de'));
+        final request = server.requests.single;
+        expect(request.uri.path, '/w/api.php');
+        expect(
+          request.uri.queryParameters['gsrsearch'],
+          'pizza quattro formaggi filetype:bitmap',
+        );
+        expect(request.uri.queryParameters['iiurlwidth'], '330');
+        expect(request.userAgent, contains('https://nexart.de'));
 
-      expect(photos.map((p) => p.title), <String>[
-        'Four Cheese',
-        'Pizza quattro formaggi in Chernihiv',
-      ]);
-      // Große Fotos in fester Breite, kleine im Original; ohne Zählparameter.
-      expect(photos.first.imageUrl, endsWith('/960px-Four.png'));
-      expect(
-        photos.last.imageUrl,
-        'https://upload.wikimedia.org/wikipedia/commons/f/f3/Pizza.jpg',
-      );
-      expect(photos.first.credit, 'CC0, Wikimedia Commons');
-      expect(
-        photos.last.credit,
-        'Nick & Co, CC BY-SA 4.0, Wikimedia Commons, '
-        'https://commons.wikimedia.org/wiki/File:Pizza.jpg',
-      );
-    });
+        expect(photos.map((p) => p.title), <String>[
+          'Four Cheese',
+          'Pizza quattro formaggi in Chernihiv',
+        ]);
+        // Große Fotos in fester Breite, kleine im Original; ohne Zählparameter.
+        expect(photos.first.imageUrl, endsWith('/960px-Four.png'));
+        expect(
+          photos.last.imageUrl,
+          'https://upload.wikimedia.org/wikipedia/commons/f/f3/Pizza.jpg',
+        );
+        expect(photos.first.credit, 'CC0, Wikimedia Commons');
+        expect(
+          photos.last.credit,
+          'Nick & Co, CC BY-SA 4.0, Wikimedia Commons, '
+          'https://commons.wikimedia.org/wiki/File:Pizza.jpg',
+        );
+      },
+    );
 
     test('keine Treffer: leere Liste', () async {
       server = await TestServer.start(

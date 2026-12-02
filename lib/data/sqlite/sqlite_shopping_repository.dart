@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../../core/week.dart';
 import '../../domain/models/shopping.dart';
 import '../../domain/units/conversion_info.dart';
 import '../../domain/units/quantity.dart';
@@ -124,6 +125,7 @@ class SqliteShoppingRepository implements ShoppingRepository {
     conversion: row['conversion_json'] == null
         ? null
         : ConversionInfo.fromJson(decodeJsonMap(row['conversion_json'])),
+    expiresOn: tryParseDateKey(row['expires_on'] as String?),
   );
 
   static Map<String, Object?> pantryToRow(PantryItem item) => <String, Object?>{
@@ -134,6 +136,7 @@ class SqliteShoppingRepository implements ShoppingRepository {
     'conversion_json': item.conversion == null || item.conversion!.isEmpty
         ? null
         : encodeJsonMap(item.conversion!.toJson()),
+    'expires_on': item.expiresOn == null ? null : dateKey(item.expiresOn!),
   };
 
   @override

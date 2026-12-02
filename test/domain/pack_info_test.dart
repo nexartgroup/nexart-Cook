@@ -15,11 +15,7 @@ void main() {
       unitId: UnitIds.g,
     ),
     '6x0,33l': const PackInfo(count: 6, itemAmount: 0.33, unitId: UnitIds.l),
-    '4 × 125 ml': const PackInfo(
-      count: 4,
-      itemAmount: 125,
-      unitId: UnitIds.ml,
-    ),
+    '4 × 125 ml': const PackInfo(count: 4, itemAmount: 125, unitId: UnitIds.ml),
     '125 g x 2': const PackInfo(count: 2, itemAmount: 125, unitId: UnitIds.g),
     '2pcs': const PackInfo(count: 2),
     '1pcs': const PackInfo(count: 1),

@@ -42,6 +42,30 @@ void main() {
     for (final r in <Recipe>[pasta, salad, soup]) r.id: r,
   };
 
+  test('Abgelaufenes gehört nicht zum freien Vorrat', () {
+    final free = planner.freePantry(
+      pantry: <PantryItem>[
+        PantryItem(
+          id: 'alt',
+          name: 'Brühe',
+          quantity: const Quantity(1, 'l'),
+          expiresOn: DateTime(2026, 10, 6),
+        ),
+        PantryItem(
+          id: 'heute',
+          name: 'Nudeln',
+          quantity: const Quantity(250, 'g'),
+          expiresOn: today,
+        ),
+      ],
+      entries: const <PlannedMealEntry>[],
+      recipes: recipes,
+      slotOrder: slots,
+      from: today,
+    );
+    expect(free.map((p) => p.id), <String>['heute']);
+  });
+
   group('Ein Rezept gegen den freien Vorrat bewerten', () {
     test('alles vorhanden: voll', () {
       final result = planner.assess(pasta, <PantryItem>[

@@ -16,10 +16,16 @@ import '../../shared/theme/app_colors.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../state/catalog_controller.dart';
 import '../online/product_search_screen.dart';
+import 'expiry_widgets.dart';
 
 /// Eingaben aus dem Artikel-Dialog.
 class ItemDialogResult {
-  const ItemDialogResult({required this.name, this.quantity, this.categoryId});
+  const ItemDialogResult({
+    required this.name,
+    this.quantity,
+    this.categoryId,
+    this.expiresOn,
+  });
 
   final String name;
 
@@ -28,6 +34,9 @@ class ItemDialogResult {
 
   /// Gewählte Warengruppe (nur wenn der Dialog Gruppen anbietet).
   final String? categoryId;
+
+  /// Haltbar bis (nur wenn der Dialog danach fragt); `null` heißt ohne Datum.
+  final DateTime? expiresOn;
 }
 
 /// Dialog zum Anlegen oder Bearbeiten eines Einkaufsartikels (mit Warengruppe)
@@ -35,6 +44,7 @@ class ItemDialogResult {
 /// [suggestions] schlägt der Namensfeld beim Tippen bekannte Zutaten, frühere
 /// Einträge und Rezepte vor; ein Vorschlag übernimmt auch die übliche Einheit
 /// (und bei Artikeln die Warengruppe), solange man sie nicht selbst gewählt hat.
+/// Mit [expiryToday] fragt der Dialog auch nach der Haltbarkeit.
 Future<ItemDialogResult?> showItemDialog(
   BuildContext context, {
   required String title,
@@ -47,6 +57,8 @@ Future<ItemDialogResult?> showItemDialog(
   String defaultUnitId = UnitIds.none,
   String? nameHelper,
   List<NameSuggestion> suggestions = const <NameSuggestion>[],
+  DateTime? expiryToday,
+  DateTime? initialExpiry,
 }) {
   return showDialog<ItemDialogResult>(
     context: context,
@@ -61,6 +73,8 @@ Future<ItemDialogResult?> showItemDialog(
       defaultUnitId: defaultUnitId,
       nameHelper: nameHelper,
       suggestions: suggestions,
+      expiryToday: expiryToday,
+      initialExpiry: initialExpiry,
     ),
   );
 }
@@ -77,6 +91,8 @@ class _ItemDialog extends StatefulWidget {
     required this.defaultUnitId,
     required this.nameHelper,
     required this.suggestions,
+    required this.expiryToday,
+    required this.initialExpiry,
   });
 
   final String title;
@@ -89,6 +105,8 @@ class _ItemDialog extends StatefulWidget {
   final String defaultUnitId;
   final String? nameHelper;
   final List<NameSuggestion> suggestions;
+  final DateTime? expiryToday;
+  final DateTime? initialExpiry;
 
   @override
   State<_ItemDialog> createState() => _ItemDialogState();
@@ -104,6 +122,7 @@ class _ItemDialogState extends State<_ItemDialog> {
   late bool _categoryTouched;
   late bool _unitTouched;
   bool _amountInitialized = false;
+  late DateTime? _expiry = widget.initialExpiry;
   String? _nameError;
   String? _amountError;
 
@@ -295,6 +314,7 @@ class _ItemDialogState extends State<_ItemDialog> {
         name: name,
         quantity: quantity,
         categoryId: widget.withCategory ? _categoryId : null,
+        expiresOn: _expiry,
       ),
     );
   }
@@ -354,6 +374,22 @@ class _ItemDialogState extends State<_ItemDialog> {
               }
             },
           ),
+          if (widget.expiryToday != null) ...<Widget>[
+            const SizedBox(height: 16),
+            Text(
+              _expiry == null
+                  ? l10n.pantryExpiryLabel
+                  : l10n.pantryBestBefore(expiryDate(context, _expiry!)),
+              key: const ValueKey<String>('item-expiry-label'),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 4),
+            ExpiryPicker(
+              today: widget.expiryToday!,
+              value: _expiry,
+              onChanged: (date) => setState(() => _expiry = date),
+            ),
+          ],
           if (widget.withCategory) ...<Widget>[
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(

@@ -3,7 +3,10 @@ import 'dart:math';
 import '../../core/week.dart';
 import '../models/meal_plan.dart';
 import '../models/recipe.dart';
+import '../models/shopping.dart';
 import '../recipes/ingredient_key.dart';
+import 'expiry.dart';
+import 'leftovers.dart';
 import 'recipe_availability.dart';
 
 /// Eine freie Mahlzeit, für die ein Vorschlag gesucht wird.
@@ -17,23 +20,35 @@ class MealWish {
 }
 
 /// Warum ein Rezept vorgeschlagen wird.
-enum SuggestionReason { pantryFull, pantryPartial, favorite, quick, longAgo }
+enum SuggestionReason {
+  leftovers,
+  pantryFull,
+  pantryPartial,
+  favorite,
+  quick,
+  longAgo,
+}
 
 class MealSuggestion {
   const MealSuggestion({
     required this.wish,
     required this.recipe,
     this.reasons = const <SuggestionReason>[],
+    this.leftovers = const <String>[],
   });
 
   final MealWish wish;
   final Recipe recipe;
   final List<SuggestionReason> reasons;
+
+  /// Bald fällige Vorräte, die dieser Vorschlag rechtzeitig verbraucht.
+  final List<String> leftovers;
 }
 
 /// Schlägt für freie Mahlzeiten einer Woche Rezepte vor: passend zur Mahlzeit,
-/// mit Vorrang für das, was der Vorrat hergibt, für Favoriten und werktags für
-/// Schnelles, und mit Abwechslung (nichts zweimal kurz hintereinander).
+/// mit Vorrang für das, was bald abläuft, für das, was der Vorrat hergibt, für
+/// Favoriten und werktags für Schnelles, und mit Abwechslung (nichts zweimal
+/// kurz hintereinander).
 ///
 /// Die Auswahl nach Ernährungsformen der Personen geschieht vorher; hier zählt
 /// nur, was übergeben wird. Bei gleichem [seed] ist das Ergebnis gleich.
@@ -84,7 +99,9 @@ class WeekSuggester {
   /// Je Wunsch höchstens ein Vorschlag, in der Reihenfolge der [wishes].
   ///
   /// [fixed] sind bereits gewählte Vorschläge (zählen für die Abwechslung);
-  /// [rejected] schließt Paare `Wunsch-Schlüssel|Rezept-ID` aus.
+  /// [rejected] schließt Paare `Wunsch-Schlüssel|Rezept-ID` aus. [expiring]
+  /// sind bald fällige Vorräte; jeder soll von einem Vorschlag vor seinem Datum
+  /// verbraucht werden.
   List<MealSuggestion> suggest({
     required List<MealWish> wishes,
     required Iterable<Recipe> recipes,
@@ -93,6 +110,7 @@ class WeekSuggester {
     required int seed,
     List<MealSuggestion> fixed = const <MealSuggestion>[],
     Set<String> rejected = const <String>{},
+    List<PantryItem> expiring = const <PantryItem>[],
   }) {
     final pool = recipes.toList()..sort((a, b) => a.id.compareTo(b.id));
     final uses = <String, List<DateTime>>{};
@@ -100,8 +118,11 @@ class WeekSuggester {
       uses.putIfAbsent(entry.recipeId, () => <DateTime>[]).add(entry.date);
     }
     final chosen = <String, List<DateTime>>{};
+    final pending = <PantryItem>[...expiring];
     for (final s in fixed) {
       chosen.putIfAbsent(s.recipe.id, () => <DateTime>[]).add(s.wish.date);
+      final used = _rescued(s.recipe, s.wish.date, pending);
+      pending.removeWhere(used.contains);
     }
 
     final result = <MealSuggestion>[];
@@ -117,6 +138,7 @@ class WeekSuggester {
         if (rejected.contains('${wish.key}|${recipe.id}')) continue;
         final score =
             jitter +
+            _rescueBonus(_rescued(recipe, wish.date, pending).length) +
             _score(
               recipe,
               wish,
@@ -131,21 +153,42 @@ class WeekSuggester {
       }
       if (best == null) continue;
       chosen.putIfAbsent(best.id, () => <DateTime>[]).add(wish.date);
+      final rescued = _rescued(best, wish.date, pending);
+      pending.removeWhere(rescued.contains);
       result.add(
         MealSuggestion(
           wish: wish,
           recipe: best,
-          reasons: _reasons(
-            best,
-            wish,
-            availability[best.id] ?? RecipeAvailability.none,
-            uses[best.id] ?? const <DateTime>[],
-          ),
+          leftovers: <String>[for (final item in rescued) item.name],
+          reasons: <SuggestionReason>[
+            if (rescued.isNotEmpty) SuggestionReason.leftovers,
+            ..._reasons(
+              best,
+              wish,
+              availability[best.id] ?? RecipeAvailability.none,
+              uses[best.id] ?? const <DateTime>[],
+            ),
+          ],
         ),
       );
     }
     return result;
   }
+
+  /// Was [recipe] am Tag [date] noch rechtzeitig verbraucht.
+  static List<PantryItem> _rescued(
+    Recipe recipe,
+    DateTime date,
+    List<PantryItem> expiring,
+  ) => <PantryItem>[
+    for (final item in expiring)
+      if (Expiry.usableOn(item, date) && LeftoverPlanner.uses(recipe, item))
+        item,
+  ];
+
+  /// Verbrauchen geht vor Vorrat und Favoriten, aber nicht vor Abwechslung.
+  static double _rescueBonus(int count) =>
+      count == 0 ? 0 : min(2 + 0.5 * (count - 1), 3);
 
   static double _score(
     Recipe recipe,
@@ -187,7 +230,11 @@ class WeekSuggester {
   }
 
   /// Tage zum nächstgelegenen Planen oder letzten Kochen.
-  static int? _nearestUse(Recipe recipe, DateTime date, List<DateTime> planned) {
+  static int? _nearestUse(
+    Recipe recipe,
+    DateTime date,
+    List<DateTime> planned,
+  ) {
     int? nearest;
     for (final day in <DateTime>[...planned, ?recipe.lastCookedAt]) {
       final distance = _days(day, date);

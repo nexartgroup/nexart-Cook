@@ -476,22 +476,25 @@ void main() {
       );
     });
 
-    test('ohne Katalog bleiben die Namen, alte Antwortform geht auch', () async {
-      final server = await _serve(
-        (request) => request.path.endsWith('.json')
-            ? const _Reply(404)
-            : const _Reply.json(
-                '{"purchase":[{"name":"Poulet","specification":"2"}],'
-                '"recently":[]}',
-              ),
-      );
-      final content = await HttpBringApi(
-        baseUrl: server.baseUrl,
-        catalogUrl: server.baseUrl,
-        now: () => _now,
-      ).loadItems(_session(), 'l', locale: 'de-DE');
-      expect(content.purchase.single.name, 'Poulet');
-    });
+    test(
+      'ohne Katalog bleiben die Namen, alte Antwortform geht auch',
+      () async {
+        final server = await _serve(
+          (request) => request.path.endsWith('.json')
+              ? const _Reply(404)
+              : const _Reply.json(
+                  '{"purchase":[{"name":"Poulet","specification":"2"}],'
+                  '"recently":[]}',
+                ),
+        );
+        final content = await HttpBringApi(
+          baseUrl: server.baseUrl,
+          catalogUrl: server.baseUrl,
+          now: () => _now,
+        ).loadItems(_session(), 'l', locale: 'de-DE');
+        expect(content.purchase.single.name, 'Poulet');
+      },
+    );
 
     test('unbekannte Form ist ein verständlicher Fehler', () async {
       final server = await _serve((_) => const _Reply.json('{"x":1}'));

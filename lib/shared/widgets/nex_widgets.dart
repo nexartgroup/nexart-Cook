@@ -141,9 +141,9 @@ class StatBlock extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           value,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontFamily: AppTheme.monoFamily,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontFamily: AppTheme.monoFamily),
         ),
       ],
     ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexart_cook/domain/models/meal_plan.dart';
+import 'package:nexart_cook/domain/models/shopping.dart';
+import 'package:nexart_cook/domain/units/quantity.dart';
 import 'package:nexart_cook/features/plan/week_suggestion_screen.dart';
 
 import '../../support/builders.dart';
@@ -91,5 +93,28 @@ void main() {
     await pumpPlan(tester, env, picker: FakePicker());
     await tapVisible(tester, find.byKey(_key('plan-previous-week')));
     expect(find.byKey(_key('plan-suggest')), findsNothing);
+  });
+
+  testWidgets('bald Fälliges wird bevorzugt und benannt', (tester) async {
+    final env = await envWithHousehold();
+    await env.store.shopping.savePantryItem(
+      PantryItem(
+        id: 'k',
+        name: 'Kartoffeln',
+        quantity: const Quantity(1, 'kg'),
+        expiresOn: thursday,
+      ),
+    );
+    await pumpPlan(tester, env, picker: FakePicker());
+    await tapVisible(tester, find.byKey(_key('plan-suggest')));
+    expect(find.byKey(_key('suggest-leftovers')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(_key('suggestion-2026-10-07|dinner')),
+        matching: find.text('Pommes'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('verbraucht Kartoffeln'), findsOneWidget);
   });
 }

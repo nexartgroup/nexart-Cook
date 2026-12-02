@@ -24,7 +24,12 @@ void main() {
 
   test('mehrere Artikel auf einmal', () {
     final items = QuickAdd.parse('Brot, Butter;6 Eier, 1,5 l Saft');
-    expect(items.map((i) => i.name), <String>['Brot', 'Butter', 'Eier', 'Saft']);
+    expect(items.map((i) => i.name), <String>[
+      'Brot',
+      'Butter',
+      'Eier',
+      'Saft',
+    ]);
     expect(items.last.quantity, const Quantity(1.5, UnitIds.l));
   });
 

@@ -6,6 +6,8 @@ import '../../core/week.dart';
 import '../../domain/models/household.dart';
 import '../../domain/models/meal_plan.dart';
 import '../../domain/models/recipe.dart';
+import '../../domain/models/shopping.dart';
+import '../../domain/planning/leftovers.dart';
 import '../../domain/planning/recipe_availability.dart';
 import '../../domain/planning/week_suggester.dart';
 import '../../domain/recipes/recipe_search.dart';
@@ -84,6 +86,7 @@ class _WeekSuggestionScreenState extends State<WeekSuggestionScreen> {
   late final Set<String> _persons;
   late int _seed;
   late Map<String, RecipeAvailability> _availability;
+  late List<PantryItem> _expiring;
   final Set<String> _rejected = <String>{};
   final Set<String> _left = <String>{};
   List<_Proposal> _proposals = <_Proposal>[];
@@ -97,12 +100,21 @@ class _WeekSuggestionScreenState extends State<WeekSuggestionScreen> {
     _seed = context.read<AppServices>().clock.now().millisecondsSinceEpoch;
     final plan = context.read<PlanController>();
     final recipes = context.read<RecipeController>();
+    final pantry = context.read<ShoppingController>().pantry;
+    final slotOrder = context.read<CatalogController>().slotOrder;
     _availability = const AvailabilityPlanner().assessAll(
       recipes: recipes.recipes,
-      pantry: context.read<ShoppingController>().pantry,
+      pantry: pantry,
       entries: plan.entries,
       recipeMap: recipes.recipeMap,
-      slotOrder: context.read<CatalogController>().slotOrder,
+      slotOrder: slotOrder,
+      today: plan.today,
+    );
+    _expiring = const LeftoverPlanner().atRisk(
+      pantry: pantry,
+      entries: plan.entries,
+      recipes: recipes.recipeMap,
+      slotOrder: slotOrder,
       today: plan.today,
     );
     _rebuildProposals();
@@ -151,6 +163,7 @@ class _WeekSuggestionScreenState extends State<WeekSuggestionScreen> {
       seed: _seed,
       fixed: fixed,
       rejected: _rejected,
+      expiring: _expiring,
     );
   }
 
@@ -346,6 +359,16 @@ class _WeekSuggestionScreenState extends State<WeekSuggestionScreen> {
               const SizedBox(height: 8),
               Text(l10n.planSuggestBreakfastHint, style: muted),
             ],
+            if (_expiring.isNotEmpty && empty == null) ...<Widget>[
+              const SizedBox(height: 12),
+              NoticeBox(
+                key: const ValueKey<String>('suggest-leftovers'),
+                message: l10n.planSuggestLeftovers(
+                  <String>{for (final i in _expiring) i.name}.join(', '),
+                ),
+                icon: Icons.schedule,
+              ),
+            ],
             const SizedBox(height: 8),
             if (empty != null)
               Padding(
@@ -414,6 +437,10 @@ class _ProposalCard extends StatelessWidget {
       Quantity(proposal.quantity, recipe.yieldQuantity.unitId),
     );
     (String, Color) reason(SuggestionReason r) => switch (r) {
+      SuggestionReason.leftovers => (
+        l10n.planReasonLeftovers(proposal.suggestion.leftovers.join(', ')),
+        nex.warn,
+      ),
       SuggestionReason.pantryFull => (l10n.planReasonPantryFull, nex.ok),
       SuggestionReason.pantryPartial => (
         l10n.planReasonPantryPartial,

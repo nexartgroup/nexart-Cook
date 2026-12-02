@@ -1,4 +1,5 @@
 import '../../core/json_utils.dart';
+import '../../core/week.dart';
 import '../units/conversion_info.dart';
 import '../units/quantity.dart';
 import '../units/unit_def.dart';
@@ -109,6 +110,7 @@ class PantryItem {
     required this.name,
     required this.quantity,
     this.conversion,
+    this.expiresOn,
   });
 
   /// Vorsilbe der IDs gekaufter Einträge.
@@ -128,6 +130,9 @@ class PantryItem {
   final Quantity quantity;
   final ConversionInfo? conversion;
 
+  /// Haltbar bis (Tag ohne Uhrzeit), falls angegeben.
+  final DateTime? expiresOn;
+
   /// Herkunft nach der Vorsilbe (`<Woche>|<Zeilenschlüssel>` oder
   /// `manual:<ID>`); `null` bei von Hand angelegten Einträgen.
   String? get purchaseKey => id.startsWith(purchasePrefix)
@@ -137,11 +142,18 @@ class PantryItem {
   /// Stammt der Eintrag vom Abhaken eines Einkaufs?
   bool get isPurchase => purchaseKey != null;
 
-  PantryItem copyWith({String? name, Quantity? quantity}) => PantryItem(
-    id: id,
+  PantryItem copyWith({
+    String? id,
+    String? name,
+    Quantity? quantity,
+    DateTime? expiresOn,
+    bool clearExpiry = false,
+  }) => PantryItem(
+    id: id ?? this.id,
     name: name ?? this.name,
     quantity: quantity ?? this.quantity,
     conversion: conversion,
+    expiresOn: clearExpiry ? null : (expiresOn ?? this.expiresOn),
   );
 
   JsonMap toJson() => <String, Object?>{
@@ -151,6 +163,7 @@ class PantryItem {
     'unit': quantity.unitId,
     if (conversion != null && !conversion!.isEmpty)
       'conversion': conversion!.toJson(),
+    if (expiresOn != null) 'expiresOn': dateKey(expiresOn!),
   };
 
   factory PantryItem.fromJson(Object? json, String path) {
@@ -163,6 +176,7 @@ class PantryItem {
         readString(map, 'unit', path, fallback: UnitIds.none),
       ),
       conversion: ConversionInfo.fromJson(map['conversion']),
+      expiresOn: tryParseDateKey(readOptionalString(map, 'expiresOn', path)),
     );
   }
 }
