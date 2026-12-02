@@ -1,0 +1,205 @@
+{
+  "cookingScreenLabel": "Kochmodus",
+  "cookingStepOf": "Schritt {step} von {total}",
+  "@cookingStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingProgressLabel": "Kochfortschritt",
+  "cookingProgressValue": "{percent} %",
+  "@cookingProgressValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingMinimize": "Minimieren – Kochen läuft weiter",
+  "cookingMenuTooltip": "Kochmodus-Menü",
+  "cookingMenuServings": "Portionen ändern",
+  "cookingMenuPause": "Kochvorgang pausieren",
+  "cookingMenuResume": "Kochvorgang fortsetzen",
+  "cookingMenuOverview": "Schrittübersicht",
+  "cookingMenuCancel": "Kochvorgang beenden",
+  "cookingQuickTapHint": "Tippen für den nächsten Schritt",
+  "cookingNextStepSemantics": "Zum nächsten Schritt",
+  "cookingLastStepHint": "Letzter Schritt – tippe unten auf „Fertig“, um abzuschließen.",
+  "cookingIngredientsTitle": "Zutaten für diesen Schritt",
+  "cookingTimerTitle": "Timer",
+  "cookingTimerStart": "Timer starten",
+  "cookingTimerPause": "Pause",
+  "cookingTimerResume": "Fortsetzen",
+  "cookingTimerReset": "Zurücksetzen",
+  "cookingTimerPlusMinute": "+1 Min.",
+  "cookingTimerPlusMinuteSemantics": "Eine Minute hinzufügen",
+  "cookingTimerRestart": "Neu starten",
+  "cookingTimerStatusIdle": "Bereit",
+  "cookingTimerStatusRunning": "Läuft",
+  "cookingTimerStatusPaused": "Pausiert",
+  "cookingTimerStatusFinished": "Abgelaufen",
+  "cookingTimerExpiredConfirm": "Abgelaufen – bestätigen",
+  "cookingTimerRemaining": "Restzeit {time}",
+  "@cookingTimerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingTimerBarLabel": "Weitere Timer",
+  "cookingTimerChipStep": "Schritt {step}",
+  "@cookingTimerChipStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingTimerChipJump": "Zu Schritt {step} springen",
+  "@cookingTimerChipJump": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPausedLabel": "Pausiert",
+  "cookingPausedTitle": "Kochvorgang pausiert",
+  "cookingPausedMessage": "Laufende Timer stehen still, bis du fortsetzt.",
+  "cookingAlertTitle": "Timer abgelaufen!",
+  "cookingAlertMore": "{count, plural, =1{1 weiterer Timer wartet auf Bestätigung} other{{count} weitere Timer warten auf Bestätigung}}",
+  "@cookingAlertMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingAlertSemantics": "Timer abgelaufen. Schritt {step}: {text}",
+  "@cookingAlertSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTitle": "Schritte",
+  "cookingOverviewDone": "Erledigt",
+  "cookingOverviewCurrent": "Aktueller Schritt",
+  "cookingOverviewUpcoming": "Noch offen",
+  "cookingOverviewTimerIdle": "Timer {duration}",
+  "@cookingOverviewTimerIdle": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerRunning": "Timer läuft · {time}",
+  "@cookingOverviewTimerRunning": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerPaused": "Timer pausiert · {time}",
+  "@cookingOverviewTimerPaused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerFinished": "Timer abgelaufen",
+  "cookingServingsTitle": "Menge anpassen",
+  "cookingServingsQuestion": "Wie viel möchtest du kochen?",
+  "cookingServingsRecipeYield": "Das Rezept ergibt {amount}.",
+  "@cookingServingsRecipeYield": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingServingsLess": "Weniger",
+  "cookingServingsMore": "Mehr",
+  "cookingServingsCurrent": "Menge: {amount}",
+  "@cookingServingsCurrent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingStartTitle": "Kochen starten",
+  "cookingStartConfirm": "Kochen starten",
+  "cookingNoStepsTitle": "Keine Zubereitungsschritte",
+  "cookingNoStepsMessage": "„{recipe}“ hat noch keine Schritte. Ergänze zuerst die Zubereitung im Rezept, dann kannst du Schritt für Schritt kochen.",
+  "@cookingNoStepsMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingRunningTitle": "Es läuft bereits ein Kochvorgang",
+  "cookingRunningMessage": "Du kochst gerade „{current}“ (Schritt {step} von {total}). Wenn du „{recipe}“ neu startest, gehen Fortschritt und Timer des laufenden Kochvorgangs verloren.",
+  "@cookingRunningMessage": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingRunningContinue": "Aktuellen fortsetzen",
+  "cookingRunningRestart": "Verwerfen und neu starten",
+  "cookingCancelTitle": "Kochvorgang beenden?",
+  "cookingCancelMessage": "Fortschritt und alle Timer von „{recipe}“ werden verworfen. Das Rezept wird nicht als gekocht vermerkt.",
+  "@cookingCancelMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingCancelConfirm": "Beenden",
+  "cookingFinishTitle": "Guten Appetit!",
+  "cookingFinishMessage": "„{recipe}“ ist fertig und wurde als gekocht vermerkt.",
+  "@cookingFinishMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingFinishBack": "Zurück zur App",
+  "cookingPantryUsed": "Vorrat angepasst: {count, plural, =1{1 Zutat} other{{count} Zutaten}} abgezogen.",
+  "@cookingPantryUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPantryUndo": "Vorrat zurücksetzen",
+  "cookingPantryRestored": "Vorrat wiederhergestellt."
+}

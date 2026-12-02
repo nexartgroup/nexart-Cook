@@ -1,0 +1,142 @@
+{
+  "backupTitle": "Backup",
+  "backupIntro": "A backup is a file with all your data. You decide in the share menu where it is saved. neXart cook uploads nothing.",
+  "backupCreateTitle": "Create backup",
+  "backupIncludeImages": "Include images",
+  "backupIncludeImagesHint": "Recipe and person photos. Without images the file is much smaller.",
+  "backupFormat": "Format",
+  "backupFormatCompressed": "Compressed (.json.gz)",
+  "backupFormatReadable": "Readable (.json)",
+  "backupFormatHintCompressed": "Small file, recommended.",
+  "backupFormatHintReadable": "Plain text (JSON), readable in any text editor.",
+  "backupFormatEncryptedNote": "Encrypted backups are always compressed.",
+  "backupEncrypt": "Encrypt with a password",
+  "backupEncryptHint": "AES-256-GCM. The password is never stored anywhere.",
+  "backupPassword": "Password",
+  "backupPasswordRepeat": "Repeat password",
+  "backupPasswordShow": "Show password",
+  "backupPasswordHide": "Hide password",
+  "backupPasswordTooShort": "The password needs at least {min} characters.",
+  "@backupPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "The passwords do not match.",
+  "backupPasswordWarning": "Without the password the backup cannot be restored. Keep it safe – it cannot be reset.",
+  "backupCreateButton": "Create and share backup",
+  "backupCreating": "Creating backup …",
+  "backupCreatedTitle": "Backup created",
+  "backupCreatedFile": "File: {name}",
+  "@backupCreatedFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedSize": "Size: {size}",
+  "@backupCreatedSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedHint": "Did you close the share menu without saving the file? Then share it again.",
+  "backupShareAgain": "Share again",
+  "backupShareFailed": "The backup was created but could not be handed over through the share menu. Please try again.",
+  "backupShareSubject": "neXart cook backup",
+  "backupCountRecipes": "{count, plural, =1{1 recipe} other{{count} recipes}}",
+  "@backupCountRecipes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPersons": "{count, plural, =1{1 person} other{{count} people}}",
+  "@backupCountPersons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPlanEntries": "{count, plural, =1{1 meal plan entry} other{{count} meal plan entries}}",
+  "@backupCountPlanEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountImages": "{count, plural, =1{1 image} other{{count} images}}",
+  "@backupCountImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountShopping": "{count, plural, =1{1 manual shopping item} other{{count} manual shopping items}}",
+  "@backupCountShopping": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPantry": "{count, plural, =1{1 pantry item} other{{count} pantry items}}",
+  "@backupCountPantry": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreTitle": "Restore",
+  "backupRestoreIntro": "Choose a backup file: readable (.json), compressed (.json.gz) or encrypted. The type is detected from the content, not from the file name.",
+  "backupPickFile": "Choose backup file",
+  "backupReading": "Reading backup …",
+  "backupPasswordDialogTitle": "Enter password",
+  "backupPasswordDialogMessage": "This backup is encrypted. Enter the password it was created with.",
+  "backupPasswordUnlock": "Decrypt",
+  "backupPreviewTitle": "What the backup contains",
+  "backupPreviewFile": "File: {name}",
+  "@backupPreviewFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupKindJson": "readable JSON",
+  "backupKindGzip": "compressed (GZip)",
+  "backupKindEncrypted": "encrypted",
+  "backupPreviewKind": "Detected as: {kind}",
+  "@backupPreviewKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "backupReplaceWarningTitle": "Your current data will be replaced",
+  "backupReplaceWarning": "All recipes, meal plans, people, shopping lists, pantry items and settings currently in the app are replaced by the contents of this backup. This cannot be undone. Tip: create a backup of the current state first.",
+  "backupReplaceButton": "Replace data",
+  "backupConfirmTitle": "Replace current data?",
+  "backupConfirmMessage": "The data in the app will be replaced by the backup. This cannot be undone.",
+  "backupConfirmButton": "Replace now",
+  "backupRestoring": "Restoring data …",
+  "backupRestoreDoneTitle": "Restore complete",
+  "backupRestoreDoneMessage": "Your data has been loaded from the backup.",
+  "backupRestoreDoneSnack": "Backup restored.",
+  "backupUnchanged": "Your existing data is unchanged.",
+  "backupReloadFailed": "The data was restored but could not be reloaded. Please restart the app.",
+  "backupReadFailedTitle": "The backup could not be read",
+  "backupCreateFailedTitle": "The backup could not be created",
+  "backupRestoreFailedTitle": "Restore failed"
+}

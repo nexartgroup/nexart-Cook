@@ -1,0 +1,126 @@
+{
+  "productHubTitle": "Product",
+  "productHubSubtitle": "Photograph the barcode, front and back of a package. This creates a recipe with the preparation from the package.",
+  "productScreenTitle": "Import a product",
+  "productIntro": "Photograph the barcode of a package, plus its front and back. This creates a recipe: the package as an ingredient, plus the ingredients the package says you need, and the preparation with timers. You check everything before it is saved.",
+  "productSectionBarcode": "Barcode",
+  "productSectionPhotos": "Photos of the package",
+  "productSectionRecipe": "Recipe",
+  "productNumberLabel": "Number below the barcode",
+  "productNumberHint": "e.g. 4006381333931",
+  "productLookup": "Look up",
+  "productLookupPrivacy": "Looking up only sends the number to Open Food Facts, an open food database. Photos and texts stay on your device.",
+  "productFoundSource": "Source: Open Food Facts (open database, ODbL)",
+  "productNotFound": "Open Food Facts has no product for this number. Photograph the front and back or enter the name yourself.",
+  "productPhotoFront": "Front",
+  "productPhotoBack": "Back",
+  "productPhotoFrontHint": "for the name of the product",
+  "productPhotoBackHint": "for preparation and ingredients",
+  "productPhotoNone": "No photo yet",
+  "productPhotoRead": "Text recognised ({count, plural, =1{1 line} other{{count} lines}})",
+  "@productPhotoRead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productPhotoOnlyCode": "Only the barcode was recognised",
+  "productFrontCamera": "Photograph the front",
+  "productFrontGallery": "Choose the front from the gallery",
+  "productFrontRemove": "Remove the recognised text of the front",
+  "productBackCamera": "Photograph the back",
+  "productBackGallery": "Choose the back from the gallery",
+  "productBackRemove": "Remove the recognised text of the back",
+  "productPhotosTip": "Hold the back straight and well lit: that is where the preparation is. Text recognition runs on your device; the photos are not sent anywhere and not saved.",
+  "productBarcodeInPhoto": "Barcode recognised in the photo: {code}",
+  "@productBarcodeInPhoto": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productNameLabel": "Name of the recipe",
+  "productNameHint": "e.g. Maggi Fix for Tomato Bolognese",
+  "productStepsFound": "Preparation: {count, plural, =1{1 step} other{{count} steps}} recognised",
+  "@productStepsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productStepsMissing": "No preparation recognised. Photograph the back or add the steps in the editor.",
+  "productNeedsFound": "Ingredients you need as well: {count} recognised",
+  "@productNeedsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productNeedsNone": "No additional ingredients recognised. You can add them in the editor.",
+  "productCreate": "Create recipe",
+  "productToPantry": "Put the package in the pantry",
+  "productPantrySaved": "{name} is now in the pantry.",
+  "@productPantrySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productNothingYet": "Scan a barcode, photograph the package or enter a name.",
+  "productProgressLookup": "Looking up the product …",
+  "productProgressPhoto": "Reading the photo …",
+  "productDraftMissingStep": "Preparation as on the package. Add the steps here.",
+  "productDraftServings": "According to the package for {count} servings.",
+  "@productDraftServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productDraftIngredients": "Ingredients of the product: {text}",
+  "@productDraftIngredients": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "productDraftSourceOff": "Open Food Facts, barcode {code}",
+  "@productDraftSourceOff": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productDraftSourcePhoto": "Product package (photos)",
+  "productConsentTitle": "Look the product up at Open Food Facts?",
+  "productConsentMessage": "The number {code} is sent to Open Food Facts (openfoodfacts.org), an open food database. Only the number is transmitted, no photos and no text.",
+  "@productConsentMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productConsentRemember": "Don't ask again",
+  "productConsentConfirm": "Look up",
+  "productErrorInvalidBarcode": "The number is not valid. Check the digits below the barcode (8 or 13 digits).",
+  "productErrorOffline": "No connection to Open Food Facts. Check your network or photograph the front and back instead.",
+  "productErrorTimeout": "Open Food Facts did not answer in time. Please try again.",
+  "productErrorSecure": "The secure connection to Open Food Facts failed. Check your device's date and time and the network.",
+  "productErrorRateLimited": "Open Food Facts is overloaded right now. Please try again in a minute.",
+  "productErrorServer": "Open Food Facts reports an error. Please try again later.",
+  "productErrorUnexpected": "Open Food Facts answered unexpectedly. Please try again later.",
+  "productBarcodeCamera": "Photograph barcode",
+  "productBarcodeGallery": "Choose a photo of the barcode from the gallery",
+  "productBarcodeTip": "Hold the camera about 15 cm in front of the barcode: sharp, well lit and as large as possible in the picture. The camera is operated by your phone's camera app, the photo stays on the device. If it does not work, type the number below the barcode.",
+  "productProgressBarcode": "Reading the barcode …",
+  "productErrorNoBarcode": "No barcode was recognised in the photo. Try again from about 15 cm, sharp and well lit, or type the number below the barcode."
+}

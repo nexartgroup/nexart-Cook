@@ -1,0 +1,321 @@
+{
+  "recipesTitle": "Recipes",
+  "recipesSearchHint": "Search recipes, ingredients or tags",
+  "recipesSearchClear": "Clear search",
+  "recipesFilterButton": "Filters and sorting",
+  "recipesFilterTitle": "Filters and sorting",
+  "recipesFilterSort": "Sort by",
+  "recipesSortName": "Name (A–Z)",
+  "recipesSortRecentlyUpdated": "Recently changed",
+  "recipesSortRecentlyCooked": "Recently cooked",
+  "recipesFilterFavorites": "Favorites only",
+  "recipesFilterDuration": "Maximum time",
+  "recipesFilterAnyDuration": "Any",
+  "recipesFilterDurationUpTo": "up to {minutes} min",
+  "@recipesFilterDurationUpTo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterDiets": "Diet",
+  "recipesFilterPersons": "Suitable for",
+  "recipesFilterPersonsHint": "Shows only recipes that suit all selected people (diets and restrictions).",
+  "recipesFilterNoPersons": "There are no active people in the household.",
+  "recipesFilterTags": "Tags",
+  "recipesFilterNoTags": "No tags yet.",
+  "recipesFilterAllTags": "Show all {count} tags",
+  "@recipesFilterAllTags": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterFewerTags": "Show fewer tags",
+  "recipesFilterShowResults": "{count, plural, =0{Show no recipes} =1{Show 1 recipe} other{Show {count} recipes}}",
+  "@recipesFilterShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterRemove": "Remove filter: {label}",
+  "@recipesFilterRemove": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesFilterReset": "Reset filters",
+  "recipesFilterActive": "{count, plural, =0{No filters active} =1{1 filter active} other{{count} filters active}}",
+  "@recipesFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCount": "{count, plural, =1{1 recipe} other{{count} recipes}}",
+  "@recipesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCountFiltered": "{shown} of {total} recipes",
+  "@recipesCountFiltered": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesYield": "Yield: {quantity}",
+  "@recipesYield": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesCardDuration": "Time {duration}",
+  "@recipesCardDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesFavoriteAdd": "Mark as favorite",
+  "recipesFavoriteRemove": "Remove favorite",
+  "recipesFavoriteLabel": "Favorite",
+  "recipesConsumptionHint": "Not all ingredients are fully used up in the steps.",
+  "recipesEmptyTitle": "No recipes yet",
+  "recipesEmptyMessage": "Create your first recipe or import one from text, PDF, a web page or a photo.",
+  "recipesNoResultsTitle": "No matching recipes",
+  "recipesNoResultsMessage": "Try a different search or remove some filters.",
+  "recipesAddTitle": "Add a recipe",
+  "recipesNewRecipe": "New recipe",
+  "recipesNewRecipeSubtitle": "Enter it yourself",
+  "recipesImportRecipe": "Import a recipe",
+  "recipesImportRecipeSubtitle": "From text, PDF, web link, photo or product",
+  "recipesImportFile": "Import recipe file",
+  "recipesImportFileSubtitle": "File with exported neXart cook recipes (.json, .gz)",
+  "recipesSelectMode": "Select several",
+  "recipesSelectionCancel": "Stop selecting",
+  "recipesSelectedCount": "{count} selected",
+  "@recipesSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesSelectAll": "Select all",
+  "recipesSelectNone": "Clear selection",
+  "recipesExportSelected": "Export selection",
+  "recipesExportTitle": "{count, plural, =1{Export recipe} other{Export {count} recipes}}",
+  "@recipesExportTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesExportIntro": "You get a file you can share or import into neXart cook again.",
+  "recipesExportMinimal": "Minimal",
+  "recipesExportMinimalDesc": "Name, ingredients, amounts, steps, tags and time. No images, notes or favorites.",
+  "recipesExportComplete": "Complete",
+  "recipesExportCompleteDesc": "Also images, notes, favorites and timestamps.",
+  "recipesExportSubject": "Recipes from neXart cook",
+  "recipesImportPreviewTitle": "Import recipe file",
+  "recipesImportSummary": "{count, plural, =0{No recipe in this file can be imported.} =1{1 recipe can be imported.} other{{count} recipes can be imported.}}",
+  "@recipesImportSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportNote": "The recipes are added as new recipes. Existing recipes stay unchanged.",
+  "recipesImportSkippedTitle": "{count, plural, =1{1 recipe will be skipped} other{{count} recipes will be skipped}}",
+  "@recipesImportSkippedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportUnreadable": "The data is incomplete or damaged.",
+  "recipesImportEntryNumber": "Entry {number}",
+  "@recipesImportEntryNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportConsumptionNote": "Not all ingredients are used in the steps (hint only).",
+  "recipesImportConfirm": "{count, plural, =1{Import 1 recipe} other{Import {count} recipes}}",
+  "@recipesImportConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportDone": "{count, plural, =1{1 recipe imported.} other{{count} recipes imported.}}",
+  "@recipesImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportEmptyFile": "The file contains no recipes.",
+  "recipesDetailTitle": "Recipe",
+  "recipesNotFound": "This recipe no longer exists.",
+  "recipesMoreActions": "More actions",
+  "recipesServingsTitle": "Adjust amount",
+  "recipesServingsDecrease": "Decrease amount",
+  "recipesServingsIncrease": "Increase amount",
+  "recipesServingsReset": "Original: {quantity}",
+  "@recipesServingsReset": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesServingsScaled": "Amounts converted to {quantity}.",
+  "@recipesServingsScaled": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesScalingBatch": "Whole batches",
+  "recipesScalingBatchHelp": "The recipe always makes a fixed amount, e.g. 1 pack for 2 pizzas. Planning uses whole batches and leftovers stay in stock.",
+  "recipesScalingProportional": "Proportional",
+  "recipesScalingProportionalHelp": "Ingredients are calculated proportionally: 3 of 4 portions need 75 % of the ingredients.",
+  "recipesIngredients": "Ingredients",
+  "recipesIngredientsEmpty": "No ingredients listed.",
+  "recipesSteps": "Preparation",
+  "recipesStepsEmpty": "No preparation steps listed.",
+  "recipesStepNumber": "Step {number}",
+  "@recipesStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesStepUses": "Ingredients:",
+  "recipesStepTimer": "Timer {duration}",
+  "@recipesStepTimer": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesNotes": "Notes",
+  "recipesSource": "Source",
+  "recipesLastCooked": "Last cooked: {date}",
+  "@recipesLastCooked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesConsumptionIncomplete": "Not all ingredients are fully used up in the steps. This can lead to differences in stock and shopping list.",
+  "recipesConsumptionAffected": "Affected: {names}",
+  "@recipesConsumptionAffected": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesConsumptionFix": "Review",
+  "recipesCook": "Cook",
+  "recipesAddToPlan": "Add to plan",
+  "recipesDuplicate": "Duplicate",
+  "recipesDuplicateName": "{name} (copy)",
+  "@recipesDuplicateName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesDuplicated": "Recipe duplicated.",
+  "recipesShare": "Share and export",
+  "recipesDeleteTitle": "Delete recipe?",
+  "recipesDeleteMessage": "“{name}” will be deleted permanently. Planned meals with this recipe will be removed from the week plan.",
+  "@recipesDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesDeleted": "Recipe deleted.",
+  "recipesPickerTitle": "Choose a recipe",
+  "recipesPickerFitsPersons": "Suits selected people",
+  "recipesPickerFitsPersonsNames": "Suits: {names}",
+  "@recipesPickerFitsPersonsNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesPickerNoRecipes": "You do not have any recipes yet.",
+  "recipesMarkCooked": "Mark as cooked",
+  "recipesMarkedCooked": "“{name}” marked as cooked.",
+  "@recipesMarkedCooked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesPickerGroupReady": "Possible with your pantry",
+  "recipesPickerGroupPartial": "Partly possible",
+  "recipesPickerGroupOther": "More recipes",
+  "recipesPickerAvailabilityHint": "Sorted by plan and pantry: dishes you can still make from what is left come first.",
+  "recipesPickerAllAvailable": "all there",
+  "recipesPickerPartial": "{have} of {total} ingredients there",
+  "@recipesPickerPartial": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesPickerMissing": "Missing: {names}{more, plural, =0{} other{ and {more} more}}",
+  "@recipesPickerMissing": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  }
+}

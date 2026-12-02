@@ -1,0 +1,142 @@
+{
+  "backupTitle": "Backup",
+  "backupIntro": "Ein Backup ist eine Datei mit all deinen Daten. Über das Teilen-Menü entscheidest du selbst, wo sie gespeichert wird. neXart cook lädt nichts hoch.",
+  "backupCreateTitle": "Backup erstellen",
+  "backupIncludeImages": "Bilder einschließen",
+  "backupIncludeImagesHint": "Rezept- und Personenfotos. Ohne Bilder wird die Datei deutlich kleiner.",
+  "backupFormat": "Format",
+  "backupFormatCompressed": "Komprimiert (.json.gz)",
+  "backupFormatReadable": "Lesbar (.json)",
+  "backupFormatHintCompressed": "Kleine Datei, empfohlen.",
+  "backupFormatHintReadable": "Reiner Text (JSON), mit jedem Texteditor lesbar.",
+  "backupFormatEncryptedNote": "Verschlüsselte Backups sind immer komprimiert.",
+  "backupEncrypt": "Mit Passwort verschlüsseln",
+  "backupEncryptHint": "AES-256-GCM. Das Passwort wird nirgends gespeichert.",
+  "backupPassword": "Passwort",
+  "backupPasswordRepeat": "Passwort wiederholen",
+  "backupPasswordShow": "Passwort anzeigen",
+  "backupPasswordHide": "Passwort verbergen",
+  "backupPasswordTooShort": "Das Passwort braucht mindestens {min} Zeichen.",
+  "@backupPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "Die Passwörter stimmen nicht überein.",
+  "backupPasswordWarning": "Ohne das Passwort ist das Backup nicht wiederherstellbar. Bewahre es sicher auf – es kann nicht zurückgesetzt werden.",
+  "backupCreateButton": "Backup erstellen und teilen",
+  "backupCreating": "Backup wird erstellt …",
+  "backupCreatedTitle": "Backup erstellt",
+  "backupCreatedFile": "Datei: {name}",
+  "@backupCreatedFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedSize": "Größe: {size}",
+  "@backupCreatedSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedHint": "Hast du das Teilen-Menü geschlossen, ohne die Datei zu speichern? Dann teile sie noch einmal.",
+  "backupShareAgain": "Erneut teilen",
+  "backupShareFailed": "Das Backup wurde erstellt, konnte aber nicht über das Teilen-Menü weitergegeben werden. Bitte versuche es noch einmal.",
+  "backupShareSubject": "neXart cook Backup",
+  "backupCountRecipes": "{count, plural, =1{1 Rezept} other{{count} Rezepte}}",
+  "@backupCountRecipes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPersons": "{count, plural, =1{1 Person} other{{count} Personen}}",
+  "@backupCountPersons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPlanEntries": "{count, plural, =1{1 Eintrag im Wochenplan} other{{count} Einträge im Wochenplan}}",
+  "@backupCountPlanEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountImages": "{count, plural, =1{1 Bild} other{{count} Bilder}}",
+  "@backupCountImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountShopping": "{count, plural, =1{1 manueller Einkaufsartikel} other{{count} manuelle Einkaufsartikel}}",
+  "@backupCountShopping": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPantry": "{count, plural, =1{1 Zutat im Vorrat} other{{count} Zutaten im Vorrat}}",
+  "@backupCountPantry": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreTitle": "Wiederherstellen",
+  "backupRestoreIntro": "Wähle eine Backup-Datei: lesbar (.json), komprimiert (.json.gz) oder verschlüsselt. Die Art wird am Inhalt erkannt, nicht am Dateinamen.",
+  "backupPickFile": "Backup-Datei auswählen",
+  "backupReading": "Backup wird gelesen …",
+  "backupPasswordDialogTitle": "Passwort eingeben",
+  "backupPasswordDialogMessage": "Dieses Backup ist verschlüsselt. Gib das Passwort ein, mit dem es erstellt wurde.",
+  "backupPasswordUnlock": "Entschlüsseln",
+  "backupPreviewTitle": "Das enthält das Backup",
+  "backupPreviewFile": "Datei: {name}",
+  "@backupPreviewFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupKindJson": "lesbares JSON",
+  "backupKindGzip": "komprimiert (GZip)",
+  "backupKindEncrypted": "verschlüsselt",
+  "backupPreviewKind": "Erkannt als: {kind}",
+  "@backupPreviewKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "backupReplaceWarningTitle": "Die aktuellen Daten werden ersetzt",
+  "backupReplaceWarning": "Alle Rezepte, Wochenpläne, Personen, Einkaufslisten, Vorräte und Einstellungen, die jetzt in der App sind, werden durch den Inhalt dieses Backups ersetzt. Das lässt sich nicht rückgängig machen. Tipp: Erstelle vorher ein Backup des aktuellen Stands.",
+  "backupReplaceButton": "Daten ersetzen",
+  "backupConfirmTitle": "Aktuelle Daten ersetzen?",
+  "backupConfirmMessage": "Die Daten in der App werden durch das Backup ersetzt. Das kann nicht rückgängig gemacht werden.",
+  "backupConfirmButton": "Jetzt ersetzen",
+  "backupRestoring": "Daten werden wiederhergestellt …",
+  "backupRestoreDoneTitle": "Wiederherstellung abgeschlossen",
+  "backupRestoreDoneMessage": "Deine Daten wurden aus dem Backup geladen.",
+  "backupRestoreDoneSnack": "Backup wiederhergestellt.",
+  "backupUnchanged": "Deine bisherigen Daten sind unverändert.",
+  "backupReloadFailed": "Die Daten wurden wiederhergestellt, konnten aber nicht neu geladen werden. Bitte starte die App neu.",
+  "backupReadFailedTitle": "Das Backup konnte nicht gelesen werden",
+  "backupCreateFailedTitle": "Das Backup konnte nicht erstellt werden",
+  "backupRestoreFailedTitle": "Wiederherstellung fehlgeschlagen"
+}

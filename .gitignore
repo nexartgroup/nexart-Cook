@@ -1,0 +1,73 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Release signing material - never commit (see docs/android-build-notes.md)
+key.properties
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.jks.base64
+*.keystore.base64
+
+# Environment files and service credentials
+.env
+.env.*
+google-services.json
+
+# Built packages
+*.apk
+*.apks
+*.aab
+
+# Gradle output if the project is ever built outside the Flutter tool (Flutter redirects to /build/)
+/android/app/build/
+
+# NOTE: android/app/libs/tesseract4android-release.aar and assets/tessdata/*.traineddata are
+# vendored on purpose (offline OCR) and MUST stay tracked - do not add *.aar / *.traineddata here.

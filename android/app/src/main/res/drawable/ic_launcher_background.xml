@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hintergrund: erzeugt von tool/icon/gen_icon.py, nicht von Hand ändern. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1080"
+    android:viewportHeight="1080">
+    <path android:pathData="M0 0H1080V1080H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="1080">
+                <item android:offset="0" android:color="#FF16293A"/>
+                <item android:offset="1" android:color="#FF0E1720"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0 300H170L230 240H360" android:strokeColor="#FF2D4252" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M0 780H130L200 850H330" android:strokeColor="#FF2D4252" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M1080 330H930L870 270H760" android:strokeColor="#FF2D4252" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M1080 760H950L890 820H770" android:strokeColor="#FF2D4252" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M300 0V110L360 170" android:strokeColor="#FF2D4252" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M780 1080V980L720 920" android:strokeColor="#FF2D4252" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M520 1080V1010" android:strokeColor="#FF2D4252" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M348 240A12 12 0 1 0 372 240A12 12 0 1 0 348 240Z" android:fillColor="#FF122029" android:strokeColor="#FF2D4252" android:strokeWidth="5"/>
+    <path android:pathData="M318 850A12 12 0 1 0 342 850A12 12 0 1 0 318 850Z" android:fillColor="#FF122029" android:strokeColor="#FF2D4252" android:strokeWidth="5"/>
+    <path android:pathData="M748 270A12 12 0 1 0 772 270A12 12 0 1 0 748 270Z" android:fillColor="#FF122029" android:strokeColor="#FF2D4252" android:strokeWidth="5"/>
+    <path android:pathData="M758 820A12 12 0 1 0 782 820A12 12 0 1 0 758 820Z" android:fillColor="#FF122029" android:strokeColor="#FF2D4252" android:strokeWidth="5"/>
+    <path android:pathData="M350 170A10 10 0 1 0 370 170A10 10 0 1 0 350 170Z" android:fillColor="#FF122029" android:strokeColor="#FF2D4252" android:strokeWidth="5"/>
+    <path android:pathData="M710 920A10 10 0 1 0 730 920A10 10 0 1 0 710 920Z" android:fillColor="#FF122029" android:strokeColor="#FF2D4252" android:strokeWidth="5"/>
+    <path android:pathData="M354 240A6 6 0 1 0 366 240A6 6 0 1 0 354 240Z" android:fillColor="#FF5FD0C0"/>
+    <path android:pathData="M764 820A6 6 0 1 0 776 820A6 6 0 1 0 764 820Z" android:fillColor="#FF5FD0C0"/>
+    <path android:pathData="M-20 500A560 560 0 1 0 1100 500A560 560 0 1 0 -20 500Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="540" android:centerY="500" android:gradientRadius="560">
+                <item android:offset="0" android:color="#613FA9F5"/>
+                <item android:offset="1" android:color="#003FA9F5"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

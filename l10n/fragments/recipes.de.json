@@ -1,0 +1,321 @@
+{
+  "recipesTitle": "Rezepte",
+  "recipesSearchHint": "Rezepte, Zutaten oder Tags suchen",
+  "recipesSearchClear": "Suche leeren",
+  "recipesFilterButton": "Filter und Sortierung",
+  "recipesFilterTitle": "Filter und Sortierung",
+  "recipesFilterSort": "Sortierung",
+  "recipesSortName": "Name (A–Z)",
+  "recipesSortRecentlyUpdated": "Zuletzt geändert",
+  "recipesSortRecentlyCooked": "Zuletzt gekocht",
+  "recipesFilterFavorites": "Nur Favoriten",
+  "recipesFilterDuration": "Maximale Dauer",
+  "recipesFilterAnyDuration": "Beliebig",
+  "recipesFilterDurationUpTo": "bis {minutes} Min.",
+  "@recipesFilterDurationUpTo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterDiets": "Ernährungsform",
+  "recipesFilterPersons": "Passend für",
+  "recipesFilterPersonsHint": "Zeigt nur Rezepte, die zu allen gewählten Personen passen (Ernährungsformen und Einschränkungen).",
+  "recipesFilterNoPersons": "Es gibt keine aktiven Personen im Haushalt.",
+  "recipesFilterTags": "Tags",
+  "recipesFilterNoTags": "Noch keine Tags vorhanden.",
+  "recipesFilterAllTags": "Alle {count} Tags anzeigen",
+  "@recipesFilterAllTags": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterFewerTags": "Weniger Tags anzeigen",
+  "recipesFilterShowResults": "{count, plural, =0{Keine Rezepte anzeigen} =1{1 Rezept anzeigen} other{{count} Rezepte anzeigen}}",
+  "@recipesFilterShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterRemove": "Filter entfernen: {label}",
+  "@recipesFilterRemove": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesFilterReset": "Filter zurücksetzen",
+  "recipesFilterActive": "{count, plural, =0{Keine Filter aktiv} =1{1 Filter aktiv} other{{count} Filter aktiv}}",
+  "@recipesFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCount": "{count, plural, =1{1 Rezept} other{{count} Rezepte}}",
+  "@recipesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCountFiltered": "{shown} von {total} Rezepten",
+  "@recipesCountFiltered": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesYield": "Menge: {quantity}",
+  "@recipesYield": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesCardDuration": "Dauer {duration}",
+  "@recipesCardDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesFavoriteAdd": "Als Favorit markieren",
+  "recipesFavoriteRemove": "Favorit entfernen",
+  "recipesFavoriteLabel": "Favorit",
+  "recipesConsumptionHint": "Nicht alle Zutaten werden in den Schritten vollständig verbraucht.",
+  "recipesEmptyTitle": "Noch keine Rezepte",
+  "recipesEmptyMessage": "Lege dein erstes Rezept an oder importiere eines aus Text, PDF, Webseite oder Foto.",
+  "recipesNoResultsTitle": "Keine passenden Rezepte",
+  "recipesNoResultsMessage": "Probiere eine andere Suche oder entferne einige Filter.",
+  "recipesAddTitle": "Rezept hinzufügen",
+  "recipesNewRecipe": "Neues Rezept",
+  "recipesNewRecipeSubtitle": "Selbst eingeben",
+  "recipesImportRecipe": "Rezept importieren",
+  "recipesImportRecipeSubtitle": "Aus Text, PDF, Weblink, Foto oder Produkt",
+  "recipesImportFile": "Rezeptdatei importieren",
+  "recipesImportFileSubtitle": "Datei mit exportierten neXart-cook-Rezepten (.json, .gz)",
+  "recipesSelectMode": "Mehrere auswählen",
+  "recipesSelectionCancel": "Auswahl beenden",
+  "recipesSelectedCount": "{count} ausgewählt",
+  "@recipesSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesSelectAll": "Alle auswählen",
+  "recipesSelectNone": "Auswahl aufheben",
+  "recipesExportSelected": "Auswahl exportieren",
+  "recipesExportTitle": "{count, plural, =1{Rezept exportieren} other{{count} Rezepte exportieren}}",
+  "@recipesExportTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesExportIntro": "Du erhältst eine Datei, die du teilen oder in neXart cook wieder importieren kannst.",
+  "recipesExportMinimal": "Minimal",
+  "recipesExportMinimalDesc": "Name, Zutaten, Mengen, Schritte, Tags und Dauer. Ohne Bilder, Notizen und Favoriten.",
+  "recipesExportComplete": "Vollständig",
+  "recipesExportCompleteDesc": "Zusätzlich Bilder, Notizen, Favoriten und Zeitstempel.",
+  "recipesExportSubject": "Rezepte aus neXart cook",
+  "recipesImportPreviewTitle": "Rezeptdatei importieren",
+  "recipesImportSummary": "{count, plural, =0{Aus dieser Datei kann kein Rezept importiert werden.} =1{1 Rezept kann importiert werden.} other{{count} Rezepte können importiert werden.}}",
+  "@recipesImportSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportNote": "Die Rezepte werden als neue Rezepte angelegt. Vorhandene Rezepte bleiben unverändert.",
+  "recipesImportSkippedTitle": "{count, plural, =1{1 Rezept wird übersprungen} other{{count} Rezepte werden übersprungen}}",
+  "@recipesImportSkippedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportUnreadable": "Die Angaben sind unvollständig oder beschädigt.",
+  "recipesImportEntryNumber": "Eintrag {number}",
+  "@recipesImportEntryNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportConsumptionNote": "Nicht alle Zutaten werden in den Schritten verbraucht (nur ein Hinweis).",
+  "recipesImportConfirm": "{count, plural, =1{1 Rezept importieren} other{{count} Rezepte importieren}}",
+  "@recipesImportConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportDone": "{count, plural, =1{1 Rezept importiert.} other{{count} Rezepte importiert.}}",
+  "@recipesImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportEmptyFile": "Die Datei enthält keine Rezepte.",
+  "recipesDetailTitle": "Rezept",
+  "recipesNotFound": "Dieses Rezept gibt es nicht mehr.",
+  "recipesMoreActions": "Weitere Aktionen",
+  "recipesServingsTitle": "Menge anpassen",
+  "recipesServingsDecrease": "Menge verringern",
+  "recipesServingsIncrease": "Menge erhöhen",
+  "recipesServingsReset": "Original: {quantity}",
+  "@recipesServingsReset": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesServingsScaled": "Mengen umgerechnet auf {quantity}.",
+  "@recipesServingsScaled": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesScalingBatch": "Ganze Ansätze",
+  "recipesScalingBatchHelp": "Das Rezept liefert immer eine feste Menge, z. B. 1 Packung für 2 Pizzen. Beim Planen werden ganze Ansätze eingeplant, Reste bleiben als Bestand erhalten.",
+  "recipesScalingProportional": "Anteilig",
+  "recipesScalingProportionalHelp": "Zutaten werden anteilig berechnet: Für 3 von 4 Portionen werden 75 % der Zutaten gebraucht.",
+  "recipesIngredients": "Zutaten",
+  "recipesIngredientsEmpty": "Keine Zutaten angegeben.",
+  "recipesSteps": "Zubereitung",
+  "recipesStepsEmpty": "Keine Zubereitungsschritte angegeben.",
+  "recipesStepNumber": "Schritt {number}",
+  "@recipesStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesStepUses": "Zutaten:",
+  "recipesStepTimer": "Timer {duration}",
+  "@recipesStepTimer": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesNotes": "Notizen",
+  "recipesSource": "Quelle",
+  "recipesLastCooked": "Zuletzt gekocht: {date}",
+  "@recipesLastCooked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesConsumptionIncomplete": "Nicht alle Zutaten werden in den Schritten vollständig verbraucht. Das kann zu Abweichungen bei Bestand und Einkaufsliste führen.",
+  "recipesConsumptionAffected": "Betroffen: {names}",
+  "@recipesConsumptionAffected": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesConsumptionFix": "Prüfen",
+  "recipesCook": "Kochen",
+  "recipesAddToPlan": "Zum Wochenplan",
+  "recipesDuplicate": "Duplizieren",
+  "recipesDuplicateName": "{name} (Kopie)",
+  "@recipesDuplicateName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesDuplicated": "Rezept dupliziert.",
+  "recipesShare": "Teilen und exportieren",
+  "recipesDeleteTitle": "Rezept löschen?",
+  "recipesDeleteMessage": "„{name}“ wird endgültig gelöscht. Geplante Mahlzeiten mit diesem Rezept werden aus dem Wochenplan entfernt.",
+  "@recipesDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesDeleted": "Rezept gelöscht.",
+  "recipesPickerTitle": "Rezept auswählen",
+  "recipesPickerFitsPersons": "Passt für ausgewählte Personen",
+  "recipesPickerFitsPersonsNames": "Passt für: {names}",
+  "@recipesPickerFitsPersonsNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesPickerNoRecipes": "Du hast noch keine Rezepte.",
+  "recipesMarkCooked": "Als gekocht markieren",
+  "recipesMarkedCooked": "„{name}“ als gekocht vermerkt.",
+  "@recipesMarkedCooked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesPickerGroupReady": "Mit deinem Vorrat machbar",
+  "recipesPickerGroupPartial": "Teilweise machbar",
+  "recipesPickerGroupOther": "Weitere Rezepte",
+  "recipesPickerAvailabilityHint": "Nach Planung und Vorrat sortiert: oben stehen Gerichte, für die noch alles da ist.",
+  "recipesPickerAllAvailable": "alles da",
+  "recipesPickerPartial": "{have} von {total} Zutaten da",
+  "@recipesPickerPartial": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesPickerMissing": "Es fehlen: {names}{more, plural, =0{} other{ und {more} weitere}}",
+  "@recipesPickerMissing": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "householdNameLabel": "Household name",
+  "householdRenameTooltip": "Rename household",
+  "householdRenameTitle": "Rename household",
+  "householdNameRequired": "Please enter a name.",
+  "householdPersonsTitle": "People",
+  "householdAddPerson": "Add person",
+  "householdEditPerson": "Edit person",
+  "householdEmptyTitle": "Add the people who eat with you",
+  "householdEmptyMessage": "With people you can assign meals, even different recipes for different people at the same table.",
+  "householdPersonName": "Name",
+  "householdPersonNameRequired": "Please enter a name.",
+  "householdPhotoTitle": "Photo",
+  "householdPhotoCamera": "Camera",
+  "householdPhotoGallery": "Gallery",
+  "householdPhotoRemove": "Remove photo",
+  "householdDietsTitle": "Diet",
+  "householdDietsHelp": "You can choose several.",
+  "householdRestrictionsTitle": "Restrictions",
+  "householdRestrictionsHelp": "For example allergies or ingredients someone does not eat.",
+  "householdRestrictionsHint": "e.g. peanuts",
+  "householdRestrictionAdd": "Add restriction",
+  "householdTagsTitle": "Tags",
+  "householdTagsHint": "e.g. parents",
+  "householdTagAdd": "Add tag",
+  "householdChipRemove": "Remove “{label}”",
+  "@householdChipRemove": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "householdActiveTitle": "Active",
+  "householdActiveHelp": "Active people are preselected for new meals.",
+  "householdStatusActive": "Active",
+  "householdStatusInactive": "Inactive",
+  "householdActiveSwitchLabel": "{name} active",
+  "@householdActiveSwitchLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdPersonSemantics": "{name}, {status}",
+  "@householdPersonSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "householdPersonEditHint": "Tap to edit this person",
+  "householdNoDetails": "No details",
+  "householdDeletePerson": "Delete person",
+  "householdDeleteTitle": "Delete {name}?",
+  "@householdDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdDeleteMessage": "{name} will also be removed from all planned meals. The meals and recipes themselves are kept.",
+  "@householdDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdDeletedSnack": "{name} was deleted.",
+  "@householdDeletedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSaveFailed": "The person could not be saved."
+}

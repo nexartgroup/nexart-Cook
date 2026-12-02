@@ -1,0 +1,101 @@
+{
+  "settingsTitle": "Einstellungen",
+  "settingsSectionLanguage": "Sprache",
+  "settingsLanguageSystem": "Systemsprache",
+  "settingsLanguageGerman": "Deutsch",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageHint": "Die Sprache wird sofort umgestellt und gespeichert.",
+  "settingsSectionTheme": "Design",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Hell",
+  "settingsThemeDark": "Dunkel",
+  "settingsSectionCooking": "Kochmodus",
+  "settingsVisualAlert": "Visueller Timer-Alarm",
+  "settingsVisualAlertHint": "Läuft ein Timer ab, wird der Alarm zusätzlich in Korall und Petrol angezeigt. Hilfreich bei Lärm oder wenn du schlecht hörst.",
+  "settingsReduceMotion": "Bewegung reduzieren",
+  "settingsReduceMotionHint": "Die App verzichtet auf unnötige Animationen. Der visuelle Timer-Alarm bleibt sichtbar, blinkt dann aber nicht. Die Systemeinstellung „Animationen entfernen“ wird zusätzlich beachtet.",
+  "settingsHaptics": "Haptisches Feedback",
+  "settingsHapticsHint": "Kurze Vibration beim Weiterschalten im Kochmodus und beim Timer-Alarm, wenn dein Gerät das unterstützt.",
+  "settingsKeepScreenOn": "Bildschirm anlassen",
+  "settingsKeepScreenOnHint": "Der Bildschirm bleibt im Kochmodus eingeschaltet, damit er beim Kochen nicht dunkel wird.",
+  "settingsSectionCategories": "Warengruppen",
+  "settingsCategoriesHint": "Einkaufsartikel werden nach Warengruppen sortiert. Die Standardgruppen sind fest, eigene Gruppen kannst du anlegen und wieder löschen.",
+  "settingsCategoriesSystem": "Standardgruppen",
+  "settingsCategoriesCustom": "Eigene Gruppen",
+  "settingsCategoriesNoCustom": "Noch keine eigenen Gruppen.",
+  "settingsCategoryAdd": "Eigene Gruppe hinzufügen",
+  "settingsCategoryAddTitle": "Neue Warengruppe",
+  "settingsCategoryName": "Name der Gruppe",
+  "settingsCategoryErrorEmpty": "Bitte gib einen Namen ein.",
+  "settingsCategoryErrorDuplicate": "Eine Gruppe mit diesem Namen gibt es schon.",
+  "settingsCategoryDeleteTitle": "Gruppe „{name}“ löschen?",
+  "@settingsCategoryDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleteMessage": "Manuelle Einkaufsartikel in dieser Gruppe wandern nach „Sonstiges“. Rezepte bleiben unverändert.",
+  "settingsCategoryAdded": "Gruppe „{name}“ hinzugefügt.",
+  "@settingsCategoryAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleted": "Gruppe „{name}“ gelöscht.",
+  "@settingsCategoryDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleteTooltip": "Gruppe „{name}“ löschen",
+  "@settingsCategoryDeleteTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategorySystemSemantics": "{name}, Standardgruppe",
+  "@settingsCategorySystemSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionData": "Daten",
+  "settingsBackupTile": "Backup und Wiederherstellung",
+  "settingsBackupTileHint": "Daten als Datei sichern, optional mit Passwort verschlüsselt, oder aus einer Datei wiederherstellen.",
+  "settingsSectionPrivacy": "Datenschutz",
+  "settingsPrivacyOffline": "Alle Daten bleiben auf deinem Gerät. neXart cook arbeitet offline, sammelt keine Telemetrie und überträgt von sich aus nichts an Dritte.",
+  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
+  "settingsSectionLimits": "Bekannte Einschränkungen",
+  "settingsLimitTimer": "Läuft ein Timer ab, während die App geschlossen oder im Hintergrund ist, gibt es keine Benachrichtigung. Die Restzeit wird korrekt weitergerechnet, der Alarm erscheint aber erst, wenn du die App wieder öffnest.",
+  "settingsLimitOcr": "Die Texterkennung bei Fotos und das Lesen von PDFs arbeiten heuristisch. Prüfe importierte Rezepte immer, bevor du sie speicherst.",
+  "settingsLimitBring": "Bring! wird über seine inoffizielle Schnittstelle angesprochen. Ändert Bring! sie, kann das Senden ausfallen; dann hilft das Teilen-Menü. Bring! nimmt von anderen Apps sonst nur Rezept-Links an.",
+  "settingsLimitBackup": "Es gibt keine automatische Sicherung und keine Synchronisierung zwischen Geräten. Erstelle regelmäßig ein Backup.",
+  "settingsSectionAbout": "Über neXart cook",
+  "settingsAboutTagline": "Rezepte, Wochenplan und Einkaufsliste – offline auf deinem Gerät.",
+  "settingsAboutVersion": "Version {version}",
+  "@settingsAboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLicenses": "Open-Source-Lizenzen",
+  "settingsLicensesHint": "Verwendete Bibliotheken, darunter Tesseract für die Texterkennung.",
+  "settingsWebConsent": "Weblink-Import ohne Rückfrage",
+  "settingsWebConsentHint": "Wenn aktiv, lädt der Weblink-Import die Webseite direkt, ohne vorher zu fragen. Sonst bestätigst du jeden Abruf.",
+  "settingsPrivacyScanner": "Strichcodes und Texte auf Verpackungen liest die App aus Fotos, die du mit der Kamera-App deines Telefons machst, vollständig auf dem Gerät. Die App braucht dafür keine Kamera-Berechtigung und schickt weder Fotos noch Nutzungsdaten irgendwohin.",
+  "settingsProductConsent": "Produktsuche ohne Rückfrage",
+  "settingsProductConsentHint": "Wenn aktiv, schlägt der Produkt-Import die Nummer direkt bei Open Food Facts nach, ohne vorher zu fragen. Sonst bestätigst du jede Suche.",
+  "settingsLimitProduct": "Open Food Facts kennt nicht jedes Produkt und liefert keine Zubereitung. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer."
+}

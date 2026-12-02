@@ -1,0 +1,141 @@
+{
+  "shoppingTitle": "Einkauf",
+  "shoppingWeekLabel": "KW {week}",
+  "@shoppingWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingWeekRange": "{start} – {end}",
+  "@shoppingWeekRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingWeekCurrent": "Aktuelle Woche",
+  "shoppingWeekPrevious": "Vorherige Woche",
+  "shoppingWeekNext": "Nächste Woche",
+  "shoppingWeekFollowPlan": "Wie Wochenplan",
+  "shoppingWeekInfo": "Reste aus früheren Mahlzeiten der aktuellen Woche werden angerechnet. Du kaufst nur, was wirklich fehlt.",
+  "shoppingProgress": "{done} von {total} erledigt",
+  "@shoppingProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingProgressAllDone": "Alles erledigt",
+  "shoppingPantryButton": "Vorrat verwalten",
+  "shoppingAddItem": "Artikel hinzufügen",
+  "shoppingMenuClearChecked": "Abgehakte entfernen",
+  "shoppingMenuUncheckAll": "Alle Haken zurücksetzen",
+  "shoppingClearCheckedTitle": "Abgehakte Artikel entfernen?",
+  "shoppingClearCheckedMessage": "Abgehakte manuelle Artikel werden gelöscht. Abgehakte Artikel aus dem Wochenplan werden wieder als offen markiert, weil sie aus dem Wochenplan berechnet werden.",
+  "shoppingNothingChecked": "Es ist nichts abgehakt.",
+  "shoppingClearedSnack": "Abgehakte Artikel entfernt.",
+  "shoppingUncheckedSnack": "Alle Haken zurückgesetzt.",
+  "shoppingSourceAuto": "Aus dem Wochenplan",
+  "shoppingSourceManual": "Manuell hinzugefügt",
+  "shoppingStatusOpen": "offen",
+  "shoppingStatusDone": "erledigt",
+  "shoppingLineSemantics": "{item}, {status}",
+  "@shoppingLineSemantics": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingGroupOpen": "{count} offen",
+  "@shoppingGroupOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingEmptyTitle": "Nichts zu kaufen",
+  "shoppingEmptyMessage": "Plane Mahlzeiten im Wochenplan – dann erscheint hier, was dir fehlt.",
+  "shoppingEmptyManualHint": "Du kannst auch eigene Artikel von Hand hinzufügen, zum Beispiel Zahnpasta oder Getränke.",
+  "shoppingShareHeader": "Einkaufsliste {weekLabel} ({range})",
+  "@shoppingShareHeader": {
+    "placeholders": {
+      "weekLabel": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingShareSubject": "Einkaufsliste",
+  "shoppingShareNothing": "Es gibt nichts zu teilen: Alle Artikel sind erledigt.",
+  "shoppingShareFailed": "Die Liste konnte nicht geteilt werden. Bitte versuche es noch einmal.",
+  "shoppingDialogEditTitle": "Artikel bearbeiten",
+  "shoppingFieldName": "Name",
+  "shoppingFieldAmount": "Menge (optional)",
+  "shoppingFieldAmountRequired": "Menge",
+  "shoppingFieldAmountHint": "z. B. 500 oder 1,5",
+  "shoppingFieldUnit": "Einheit",
+  "shoppingFieldCategory": "Warengruppe",
+  "shoppingErrorName": "Bitte gib einen Namen ein.",
+  "shoppingErrorAmount": "Bitte gib eine Zahl größer als 0 ein, z. B. 1,5 oder 1/2.",
+  "shoppingErrorAmountRequired": "Bitte gib eine Menge größer als 0 ein.",
+  "shoppingItemAdded": "„{name}“ hinzugefügt.",
+  "@shoppingItemAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingItemDeleted": "„{name}“ gelöscht.",
+  "@shoppingItemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingItemActions": "Aktionen für {name}",
+  "@shoppingItemActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPantryTitle": "Vorrat",
+  "shoppingPantryInfo": "Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein).",
+  "shoppingPantryEmptyTitle": "Dein Vorrat ist leer",
+  "shoppingPantryEmptyMessage": "Hier landet, was du auf der Einkaufsliste abhakst. Du kannst auch von Hand Zutaten hinzufügen, zum Beispiel 1 kg Mehl. Dann kaufst du sie nur, wenn sie wirklich fehlen.",
+  "shoppingPantryAdd": "Zutat hinzufügen",
+  "shoppingPantryEditTitle": "Vorrat bearbeiten",
+  "shoppingPantryNameHint": "Wie in der Zutatenliste, z. B. „Mehl“",
+  "shoppingPantryRemoved": "„{name}“ aus dem Vorrat entfernt.",
+  "@shoppingPantryRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPantryBought": "gekauft",
+  "shoppingSuggestIngredient": "Zutat",
+  "shoppingSuggestEarlier": "früher",
+  "shoppingSuggestRecipe": "Rezept"
+}

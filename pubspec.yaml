@@ -1,0 +1,56 @@
+name: nexart_cook
+description: "neXart cook - lokale, private Koch-App (Rezepte, Kochmodus, Wochenplan, Einkaufsliste)."
+publish_to: 'none'
+
+version: 1.2.0+3
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  provider: ^6.1.5+1
+  sqflite: ^2.4.2+1
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  cryptography: ^2.9.0
+  share_plus: ^13.3.1
+  image_picker: ^1.2.4
+  file_picker: ^13.1.0
+  image: ^4.10.1
+  wakelock_plus: ^1.7.0
+  flutter_secure_storage: ^11.2.0
+  zxing_lib: ^1.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.0+3
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/tessdata/
+    - assets/branding/logo.png
+  # IBM Plex wie auf nexart.de (SIL Open Font License 1.1; der Lizenztext steht in der
+  # App unter "Open-Source-Lizenzen", Quelle assets/fonts/IBM-Plex-LICENSE.txt). Es gibt nur Regular und SemiBold (wie die Website nutzt auch
+  # die App nichts Dickeres); w700/w800 greifen auf SemiBold zurück.
+  fonts:
+    - family: IBMPlexSans
+      fonts:
+        - asset: assets/fonts/IBMPlexSans-Regular.ttf
+        - asset: assets/fonts/IBMPlexSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSans-SemiBold.ttf
+          weight: 700
+    - family: IBMPlexMono
+      fonts:
+        - asset: assets/fonts/IBMPlexMono-Regular.ttf

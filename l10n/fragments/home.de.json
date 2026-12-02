@@ -1,0 +1,95 @@
+{
+  "homeToday": "Heute",
+  "homeNextMeal": "Als Nächstes",
+  "homeNextMealWhen": "{day}, {slot}",
+  "@homeNextMealWhen": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNothingPlannedToday": "Für heute ist noch nichts geplant.",
+  "homePlanMeal": "Mahlzeit planen",
+  "homeSlotEmpty": "Nichts geplant",
+  "homeCook": "Kochen",
+  "homeEntryLine": "{recipe} · {quantity}",
+  "@homeEntryLine": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWeekTitle": "Woche {week}",
+  "@homeWeekTitle": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeekProgress": "{planned} von {total} Mahlzeiten geplant",
+  "@homeWeekProgress": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDaySemantics": "{day}: {count, plural, =0{nichts geplant} =1{eine Mahlzeit geplant} other{{count} Mahlzeiten geplant}}",
+  "@homeDaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShoppingTitle": "Einkauf",
+  "homeShoppingOpen": "{count, plural, =0{Alles besorgt} =1{1 Artikel offen} other{{count} Artikel offen}}",
+  "@homeShoppingOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShoppingEmpty": "Die Liste ist leer. Sobald du Mahlzeiten planst, entsteht sie automatisch.",
+  "homeShoppingOpenList": "Einkaufsliste öffnen",
+  "homeRecentTitle": "Zuletzt gekocht",
+  "homeRecentEmpty": "Sobald du ein Rezept gekocht hast, erscheint es hier.",
+  "homeCookingNow": "Du kochst gerade",
+  "homeCookingAlert": "Ein Timer ist abgelaufen",
+  "homeQuickActions": "Schnell starten",
+  "homeAddRecipe": "Rezept hinzufügen",
+  "homeImportRecipe": "Rezept importieren",
+  "homeFirstRunTitle": "Willkommen bei neXart cook",
+  "homeFirstRunMessage": "Lege dein erstes Rezept an oder importiere eines aus Text, PDF, Weblink oder Foto. Danach planst du die Woche und kochst Schritt für Schritt.",
+  "homeFirstRunButton": "Erstes Rezept anlegen",
+  "moreTitle": "Mehr",
+  "moreHousehold": "Haushalt und Personen",
+  "moreHouseholdSubtitle": "Wer isst mit, was darf nicht auf den Teller?",
+  "morePantry": "Vorrat",
+  "morePantrySubtitle": "Was du schon zu Hause hast",
+  "moreImport": "Rezept importieren",
+  "moreImportSubtitle": "Aus Text, PDF, Weblink, Foto, Produkt oder Rezeptdatei",
+  "moreSettings": "Einstellungen",
+  "moreSettingsSubtitle": "Design, Sprache und Kochmodus",
+  "moreBackup": "Backup und Wiederherstellung",
+  "moreBackupSubtitle": "Daten sichern, wiederherstellen und Rezepte austauschen",
+  "moreAbout": "Über neXart cook",
+  "moreAboutSubtitle": "Version und Lizenzen",
+  "moreAboutLegalese": "neXart cook arbeitet offline. Deine Daten bleiben auf diesem Gerät. Nur auf deinen Wunsch geht es online: beim Import von einer Webseite und beim Senden der Einkaufsliste an Bring!."
+}

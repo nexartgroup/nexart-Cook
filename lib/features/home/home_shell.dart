@@ -1,0 +1,171 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../shared/formatting.dart';
+import '../../shared/theme/app_colors.dart';
+import '../../state/cooking_controller.dart';
+import '../cooking/cooking_screen.dart';
+import '../plan/plan_screen.dart';
+import '../recipes/recipes_screen.dart';
+import '../shopping/shopping_screen.dart';
+import 'home_screen.dart';
+import 'more_screen.dart';
+import 'shell_navigation.dart';
+
+/// Hauptgerüst mit Navigationsleiste. Läuft ein Kochvorgang, erscheint darüber
+/// eine Leiste zum Fortsetzen; beim Start wird ein unterbrochener Kochvorgang
+/// direkt wieder geöffnet.
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (context.read<CookingController>().isActive) {
+        openCookingScreen(context);
+      }
+    });
+  }
+
+  static const List<Widget> _pages = <Widget>[
+    HomeScreen(),
+    RecipesScreen(),
+    PlanScreen(),
+    ShoppingScreen(),
+    MoreScreen(),
+  ];
+
+  void _select(ShellTab tab) => setState(() => _index = tab.index);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ShellNavigation(
+      select: _select,
+      child: Scaffold(
+        body: Column(
+          children: <Widget>[
+            Expanded(
+              // Nicht sichtbare Tabs bleiben im Baum; ihre Hero-Widgets (z. B.
+              // mehrere FABs mit Standard-Tag) dürfen bei Routenwechseln nicht
+              // kollidieren.
+              child: IndexedStack(
+                index: _index,
+                children: <Widget>[
+                  for (var i = 0; i < _pages.length; i++)
+                    HeroMode(enabled: i == _index, child: _pages[i]),
+                ],
+              ),
+            ),
+            const _ResumeCookingBar(),
+          ],
+        ),
+        // Die Beschriftungen der Leiste wachsen höchstens auf 130 %, sonst
+        // bricht "Wochenplan" bei sehr großer Systemschrift mitten im Wort um.
+        bottomNavigationBar: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: context.nex.line)),
+            ),
+            child: NavigationBar(
+              selectedIndex: _index,
+              onDestinationSelected: (value) => setState(() => _index = value),
+              destinations: <NavigationDestination>[
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home),
+                  label: l10n.navHome,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.menu_book_outlined),
+                  selectedIcon: const Icon(Icons.menu_book),
+                  label: l10n.navRecipes,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  selectedIcon: const Icon(Icons.calendar_month),
+                  label: l10n.navPlan,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.shopping_basket_outlined),
+                  selectedIcon: const Icon(Icons.shopping_basket),
+                  label: l10n.navShopping,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.more_horiz),
+                  selectedIcon: const Icon(Icons.more_horiz),
+                  label: l10n.navMore,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ResumeCookingBar extends StatelessWidget {
+  const _ResumeCookingBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final cooking = context.watch<CookingController>();
+    final recipe = cooking.recipe;
+    if (!cooking.isActive || recipe == null) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final alerts = cooking.pendingAlerts.length;
+    return Material(
+      color: alerts > 0 ? scheme.errorContainer : scheme.secondaryContainer,
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: ListTile(
+          key: const ValueKey<String>('resume-cooking'),
+          leading: Icon(
+            alerts > 0 ? Icons.alarm_on : Icons.restaurant,
+            color: alerts > 0
+                ? scheme.onErrorContainer
+                : scheme.onSecondaryContainer,
+          ),
+          title: Text(
+            l10n.shellResumeCooking,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: alerts > 0
+                  ? scheme.onErrorContainer
+                  : scheme.onSecondaryContainer,
+            ),
+          ),
+          subtitle: Text(
+            l10n.shellResumeCookingSubtitle(
+              recipe.name,
+              cooking.stepIndex + 1,
+              cooking.stepCount,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: alerts > 0
+                  ? scheme.onErrorContainer
+                  : scheme.onSecondaryContainer,
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openCookingScreen(context),
+        ),
+      ),
+    );
+  }
+}

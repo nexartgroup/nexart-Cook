@@ -1,0 +1,95 @@
+{
+  "homeToday": "Today",
+  "homeNextMeal": "Up next",
+  "homeNextMealWhen": "{day}, {slot}",
+  "@homeNextMealWhen": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNothingPlannedToday": "Nothing is planned for today yet.",
+  "homePlanMeal": "Plan a meal",
+  "homeSlotEmpty": "Nothing planned",
+  "homeCook": "Cook",
+  "homeEntryLine": "{recipe} · {quantity}",
+  "@homeEntryLine": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWeekTitle": "Week {week}",
+  "@homeWeekTitle": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeekProgress": "{planned} of {total} meals planned",
+  "@homeWeekProgress": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDaySemantics": "{day}: {count, plural, =0{nothing planned} =1{one meal planned} other{{count} meals planned}}",
+  "@homeDaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShoppingTitle": "Shopping",
+  "homeShoppingOpen": "{count, plural, =0{All done} =1{1 item open} other{{count} items open}}",
+  "@homeShoppingOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShoppingEmpty": "The list is empty. It builds itself as soon as you plan meals.",
+  "homeShoppingOpenList": "Open shopping list",
+  "homeRecentTitle": "Recently cooked",
+  "homeRecentEmpty": "Recipes you have cooked will show up here.",
+  "homeCookingNow": "You are cooking",
+  "homeCookingAlert": "A timer has finished",
+  "homeQuickActions": "Quick start",
+  "homeAddRecipe": "Add a recipe",
+  "homeImportRecipe": "Import a recipe",
+  "homeFirstRunTitle": "Welcome to neXart cook",
+  "homeFirstRunMessage": "Create your first recipe or import one from text, PDF, a web link or a photo. Then plan your week and cook step by step.",
+  "homeFirstRunButton": "Create first recipe",
+  "moreTitle": "More",
+  "moreHousehold": "Household and people",
+  "moreHouseholdSubtitle": "Who eats along, and what must stay off the plate?",
+  "morePantry": "Pantry",
+  "morePantrySubtitle": "What you already have at home",
+  "moreImport": "Import a recipe",
+  "moreImportSubtitle": "From text, PDF, web link, photo, product or recipe file",
+  "moreSettings": "Settings",
+  "moreSettingsSubtitle": "Theme, language and cooking mode",
+  "moreBackup": "Backup and restore",
+  "moreBackupSubtitle": "Save and restore your data, exchange recipes",
+  "moreAbout": "About neXart cook",
+  "moreAboutSubtitle": "Version and licenses",
+  "moreAboutLegalese": "neXart cook works offline. Your data stays on this device. It only goes online when you ask it to: when importing from a web page and when sending the shopping list to Bring!."
+}

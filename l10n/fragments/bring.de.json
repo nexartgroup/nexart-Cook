@@ -1,0 +1,87 @@
+{
+  "bringSendButton": "An Bring! senden",
+  "bringConnectTitle": "Mit Bring! verbinden",
+  "bringConnectIntro": "Melde dich mit deinem Bring!-Konto an. E-Mail und Passwort gehen nur an Bring! (api.getbring.com).",
+  "bringConnectGoogleHint": "Hast du dein Konto über Google oder Apple angelegt, lege zuerst in der Bring!-App ein Passwort fest.",
+  "bringEmailLabel": "E-Mail",
+  "bringPasswordLabel": "Passwort",
+  "bringShowPassword": "Passwort anzeigen",
+  "bringHidePassword": "Passwort verbergen",
+  "bringFieldRequired": "Bitte ausfüllen.",
+  "bringConnectAction": "Anmelden",
+  "bringConnecting": "Melde an …",
+  "bringListsTitle": "Bring!-Liste wählen",
+  "bringListsHint": "In diese Liste legt neXart cook die Artikel.",
+  "bringListsLoading": "Lade Listen …",
+  "bringListsEmpty": "In deinem Bring!-Konto wurde keine Liste gefunden. Lege in der Bring!-App eine Liste an.",
+  "bringSending": "Sende an Bring! („{list}“) …",
+  "bringSent": "{count, plural, =1{1 Artikel} other{{count} Artikel}} an Bring! gesendet („{list}“).",
+  "@bringSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSendFailedTitle": "Senden an Bring! fehlgeschlagen",
+  "bringShareInstead": "Stattdessen teilen",
+  "bringErrorInvalidCredentials": "E-Mail oder Passwort stimmen nicht. Prüfe beides in der Bring!-App.",
+  "bringErrorInvalidEmail": "Die E-Mail-Adresse ist ungültig.",
+  "bringErrorAuthExpired": "Die Anmeldung bei Bring! ist abgelaufen. Bitte melde dich neu an.",
+  "bringErrorOffline": "Keine Internetverbindung. Bring! ist nur mit Netz erreichbar.",
+  "bringErrorTimeout": "Bring! antwortet nicht. Versuche es später noch einmal.",
+  "bringErrorSecure": "Die sichere Verbindung zu Bring! ist fehlgeschlagen. Prüfe Datum und Uhrzeit deines Geräts und das Netzwerk.",
+  "bringErrorRateLimited": "Zu viele Anfragen an Bring!. Warte kurz und versuche es erneut.",
+  "bringErrorServer": "Bring! hat gerade ein Problem. Versuche es später noch einmal.",
+  "bringErrorUnexpected": "Bring! hat die Anfrage nicht angenommen. Vielleicht hat Bring! seine Schnittstelle geändert. Du kannst die Liste stattdessen über das Teilen-Menü schicken.",
+  "bringErrorUnexpectedCode": "Bring! hat die Anfrage nicht angenommen (Fehlercode {code}). Vielleicht hat Bring! seine Schnittstelle geändert. Du kannst die Liste stattdessen über das Teilen-Menü schicken.",
+  "@bringErrorUnexpectedCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "bringSettingsTitle": "Bring!",
+  "bringSettingsIntro": "Schicke deine Einkaufsliste mit einem Tipp in eine Bring!-Liste. Du meldest dich einmal mit deinem Bring!-Konto an, danach bleibt die Verbindung bestehen. Bring! wird nur auf deine Aktion hin angesprochen.",
+  "bringSettingsConnectedAs": "Verbunden als {email}",
+  "@bringSettingsConnectedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsList": "Liste: {list}",
+  "@bringSettingsList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsNoList": "Noch keine Liste gewählt.",
+  "bringSettingsConnect": "Mit Bring! verbinden",
+  "bringSettingsChooseList": "Liste wählen",
+  "bringSettingsDisconnect": "Abmelden",
+  "bringDisconnectTitle": "Von Bring! abmelden?",
+  "bringDisconnectMessage": "Das Konto wird von diesem Gerät entfernt. Deine Bring!-Listen bleiben unverändert.",
+  "bringDisconnected": "Von Bring! abgemeldet.",
+  "bringRememberLabel": "Verbunden bleiben",
+  "bringRememberHint": "Das Passwort wird verschlüsselt auf diesem Gerät gespeichert (nicht in Backups), damit die Verbindung nie abreißt. Du kannst es jederzeit in den Einstellungen entfernen.",
+  "bringChangeListShort": "Liste ändern",
+  "@bringSending": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsPasswordStored": "Verbunden bleiben: Das Passwort ist verschlüsselt auf diesem Gerät gespeichert.",
+  "bringSettingsPasswordNotStored": "Das Passwort ist nicht gespeichert. Läuft die Anmeldung irgendwann ab, musst du dich neu anmelden.",
+  "bringSettingsForgetPassword": "Passwort entfernen",
+  "bringPasswordForgotten": "Passwort entfernt. Die Verbindung bleibt, bis Bring! die Anmeldung beendet."
+}

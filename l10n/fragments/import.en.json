@@ -1,0 +1,79 @@
+{
+  "importTitle": "Add recipe",
+  "importHubIntro": "How would you like to capture your recipe? Whichever way you choose, you review and edit the result before anything is saved.",
+  "importTextTitle": "Paste text",
+  "importTextSubtitle": "Type the recipe text or paste it from the clipboard.",
+  "importPdfTitle": "PDF file",
+  "importPdfSubtitle": "Read a recipe from a PDF file that contains text.",
+  "importWebTitle": "Web link",
+  "importWebSubtitle": "Load a recipe page from the internet. This way needs a connection.",
+  "importPhotoTitle": "Photo",
+  "importPhotoSubtitle": "Take a photo of a recipe or pick an image from the gallery.",
+  "importPhotoUnavailableShort": "Not available: this device has no text recognition. Use text, PDF or manual entry instead.",
+  "importManualTitle": "Prefer typing it yourself?",
+  "importManualMessage": "You can also enter any recipe manually.",
+  "importManualButton": "Enter recipe manually",
+  "importAsText": "Paste as text",
+  "importCancelled": "Import cancelled.",
+  "importProgressNote": "This may take a moment. You can cancel at any time.",
+  "importProgressText": "Reading text …",
+  "importProgressPdf": "Reading PDF …",
+  "importProgressWeb": "Loading web page …",
+  "importProgressPhoto": "Recognizing text in the photo …",
+  "importNothingFound": "No recipe was recognized. Check the source or enter the recipe manually.",
+  "importTextScreenTitle": "Paste text",
+  "importTextIntro": "Paste the text of a recipe, for example from a message, a note or a web page. Name, ingredients, amounts, steps and times are detected automatically. You review everything before it is saved.",
+  "importTextFieldLabel": "Recipe text",
+  "importTextFieldHint": "Paste or type the recipe here …",
+  "importPasteClipboard": "Paste from clipboard",
+  "importClipboardEmpty": "The clipboard contains no text.",
+  "importTextAnalyze": "Recognize recipe",
+  "importSourceLine": "Source: {source}",
+  "@importSourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "importFormatTitle": "How the app recognizes your recipe",
+  "importFormatBody": "The first line is the recipe name. Ingredients go one per line under “Ingredients”, the steps under “Directions”. Copied web page text with HTML is recognized too.",
+  "importFormatExample": "Spaghetti Carbonara\nServes: 2\n\nIngredients\n200 g spaghetti\n100 g bacon\n2 eggs\n\nDirections\n1. Cook the spaghetti for 10 minutes.\n2. Fry the bacon.\n3. Toss everything with the eggs.",
+  "importFormatUseExample": "Use example",
+  "importPdfScreenTitle": "Import PDF",
+  "importPdfIntro": "Choose a PDF file with a recipe. The text in the PDF is read directly on your device. You review the result before it is saved.",
+  "importPdfPick": "Choose PDF file",
+  "importPdfScanHint": "Scanned PDFs often consist of images only and contain no text. Photo import works better for those.",
+  "importPdfToPhoto": "Use photo import instead",
+  "importWebScreenTitle": "Import web link",
+  "importWebIntro": "Enter the address of a recipe page. The page is only loaded from the internet when you ask for it. You review the result before it is saved.",
+  "importWebFieldLabel": "Web address",
+  "importWebFieldHint": "https://www.example.com/recipe",
+  "importWebLoad": "Load recipe",
+  "importWebOfflineNote": "This way needs internet. Only the request to the web page is sent, there is no server of our own. Without a connection, copy the text of the page and paste it as text.",
+  "importConsentTitle": "Load web page from the internet?",
+  "importConsentMessage": "The page {host} is loaded from the internet. Only the request to the web page is sent. No data from the app is transmitted.",
+  "@importConsentMessage": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "importConsentRemember": "Don't ask again",
+  "importConsentConfirm": "Load page",
+  "importPhotoScreenTitle": "Import photo",
+  "importPhotoIntro": "Take a photo of a recipe from a cookbook or magazine, or pick an image from the gallery. You review the recognized recipe before it is saved.",
+  "importPhotoPrivacy": "Text recognition runs entirely on your device. The photo is not sent anywhere and is not saved as the recipe image.",
+  "importPhotoCamera": "Take photo",
+  "importPhotoGallery": "Choose from gallery",
+  "importPhotoTipsTitle": "Tips for a good result",
+  "importPhotoTip1": "Good lighting without shadows or reflections.",
+  "importPhotoTip2": "Hold the page straight and flat.",
+  "importPhotoTip3": "Get close enough that the text fills the frame.",
+  "importPhotoTip4": "One recipe per photo.",
+  "importPhotoErrorTip": "Tip: take a sharper photo in good lighting and keep the page straight.",
+  "importPhotoUnavailableBody": "This device has no text recognition. You can paste the recipe as text or enter it manually instead.",
+  "importFileTitle": "Recipe file",
+  "importFileSubtitle": "Take over recipes from a neXart cook file (nexartcook-recipes.json)."
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window / launch background while the app starts: surface colour of the dark app theme (#0e1720, nexart.de). -->
+    <color name="splash_background">#0E1720</color>
+</resources>

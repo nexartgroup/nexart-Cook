@@ -1,0 +1,340 @@
+{
+  "editorTitleNew": "New recipe",
+  "editorTitleEdit": "Edit recipe",
+  "editorSectionBasics": "Basics",
+  "editorName": "Name",
+  "editorNameRequired": "Please enter a name.",
+  "editorDescription": "Description (optional)",
+  "editorSource": "Source (optional)",
+  "editorSourceHint": "e.g. Grandma’s cookbook or web address",
+  "editorImage": "Image",
+  "editorImageNone": "No image yet",
+  "editorImagePreview": "Recipe image",
+  "editorImageCamera": "Camera",
+  "editorImageGallery": "Gallery",
+  "editorImageFile": "File",
+  "editorImageRemove": "Remove image",
+  "editorSectionYield": "Amount and time",
+  "editorYieldAmount": "Amount",
+  "editorYieldUnit": "Unit",
+  "editorYieldHelp": "What the recipe makes, e.g. frozen pizza: 2 pieces.",
+  "editorYieldInvalid": "Please enter an amount greater than 0.",
+  "editorScaling": "Scaling",
+  "editorDuration": "Time in minutes (optional)",
+  "editorDurationDerived": "Leave empty to use the sum of the timers: {duration}.",
+  "@editorDurationDerived": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "editorDurationNoTimers": "Leave empty: without timers in the steps no time is shown.",
+  "editorTags": "Tags",
+  "editorTagInput": "Add a tag",
+  "editorTagAdd": "Add tag",
+  "editorTagRemove": "Remove tag {tag}",
+  "@editorTagRemove": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "editorTagSuggestions": "Existing tags",
+  "editorDiets": "Diets",
+  "editorDietsHelp": "Which diets does this recipe meet?",
+  "editorNotes": "Notes (optional)",
+  "editorIngredients": "Ingredients",
+  "editorIngredientNumber": "Ingredient {number}",
+  "@editorIngredientNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIngredientUnnamed": "Unnamed ingredient",
+  "editorIngredientName": "Ingredient name",
+  "editorIngredientAmount": "Amount",
+  "editorIngredientUnit": "Unit",
+  "editorIngredientCategory": "Category",
+  "editorIngredientNote": "Note (optional)",
+  "editorIngredientAdd": "Add ingredient",
+  "editorIngredientsEmpty": "No ingredients yet. Add the first one.",
+  "editorIngredientDelete": "Delete ingredient",
+  "editorIngredientDeleted": "Ingredient “{name}” deleted.",
+  "@editorIngredientDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorMissingAmount": "Check amount: no amount was detected during import.",
+  "editorRowActions": "Actions for {label}",
+  "@editorRowActions": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "editorMoveUp": "Move up",
+  "editorMoveDown": "Move down",
+  "editorConversion": "Conversion (optional)",
+  "editorConversionHelp": "Only needed if steps use a different unit than the ingredient list, e.g. 1 clove = 5 g.",
+  "editorConversionUnit": "1 unit equals",
+  "editorConversionGrams": "Grams",
+  "editorConversionAdd": "Add conversion",
+  "editorConversionRemove": "Remove conversion",
+  "editorSteps": "Preparation steps",
+  "editorStepNumber": "Step {number}",
+  "@editorStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "editorStepText": "What needs to be done?",
+  "editorStepTimer": "Timer (optional)",
+  "editorStepMinutes": "Min.",
+  "editorStepSeconds": "Sec.",
+  "editorStepAdd": "Add step",
+  "editorStepsEmpty": "No steps yet. Add the first one.",
+  "editorStepDelete": "Delete step",
+  "editorStepDeleted": "Step deleted.",
+  "editorStepIngredients": "Ingredients in this step",
+  "editorStepIngredientsEmpty": "No ingredients in this step.",
+  "editorStepAddIngredient": "Add ingredient from the recipe",
+  "editorStepPickTitle": "Choose ingredient",
+  "editorStepPickHint": "Only the ingredients of this recipe can be chosen.",
+  "editorStepPickOpen": "{quantity} still open",
+  "@editorStepPickOpen": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "editorStepPickDone": "fully used",
+  "editorStepPickAllAdded": "All ingredients of the recipe are already in this step.",
+  "editorStepNeedIngredients": "Add ingredients first so you can assign them to steps.",
+  "editorUseRemove": "Remove {name} from this step",
+  "@editorUseRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorUseAmount": "Amount",
+  "editorUseUnit": "Unit",
+  "editorConsumptionTitle": "Ingredient usage",
+  "editorConsumptionIntro": "Every ingredient should be used up exactly once across the steps. Here you see live how it currently looks.",
+  "editorConsumptionNoIngredients": "Add ingredients to check the usage.",
+  "editorConsumptionExact": "Fully used",
+  "editorConsumptionUnder": "Too little used",
+  "editorConsumptionOver": "Too much used",
+  "editorConsumptionUnused": "Not used",
+  "editorConsumptionAmounts": "Required {planned} · Used {actual}",
+  "@editorConsumptionAmounts": {
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "editorConsumptionAllOk": "All ingredients are fully used up.",
+  "editorConsumptionBlocked": "These errors prevent saving:",
+  "editorConsumptionWarnings": "You can still save the recipe. Ingredients that are not or only partly used lead to differences in stock and shopping list.",
+  "editorAutoAssign": "Assign automatically",
+  "editorAutoAssignHelp": "Assigns amounts that are not used yet to suitable steps. You can change everything afterwards.",
+  "editorAutoAssignDone": "Assignment suggested. Please check the steps.",
+  "editorAutoAssignNothing": "There is nothing to assign.",
+  "editorAutoAssignNeedSteps": "Add steps first.",
+  "editorStatusErrors": "{count, plural, =1{1 error} other{{count} errors}}",
+  "@editorStatusErrors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorStatusWarnings": "{count, plural, =1{1 hint} other{{count} hints}}",
+  "@editorStatusWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorStatusOk": "All good",
+  "editorStatusShow": "Jump to ingredient usage",
+  "editorSaveBlocked": "{count, plural, =1{Cannot save: please fix the error first.} other{Cannot save: please fix the {count} errors first.}}",
+  "@editorSaveBlocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorSaved": "Recipe “{name}” saved.",
+  "@editorSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorImportTitle": "Please check",
+  "editorImportIntro": "This recipe was detected automatically. Check the details before saving.",
+  "editorImportTitleNotFound": "The recipe name was not detected. Please enter it.",
+  "editorImportNoIngredients": "No ingredients were detected. Please add them.",
+  "editorImportNoSteps": "No preparation steps were detected. Please add them.",
+  "editorImportYieldNotFound": "The amount was not detected. 2 portions were assumed, please check.",
+  "editorImportAmountMissing": "No amount was detected for “{name}”. Please enter it.",
+  "@editorImportAmountMissing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorImportTruncated": "The text was very long and was shortened. Check that nothing is missing.",
+  "editorImportPartial": "The recipe could only be detected partly. Please check all details carefully.",
+  "editorIssueMissingName": "The recipe needs a name.",
+  "editorIssueInvalidYield": "The recipe amount must be greater than 0 and have a valid unit.",
+  "editorIssueIngredientMissingName": "An ingredient has no name.",
+  "editorIssueIngredientInvalidAmount": "“{name}” needs an amount greater than 0.",
+  "@editorIssueIngredientInvalidAmount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueIngredientInvalidUnit": "“{name}” has no valid unit.",
+  "@editorIssueIngredientInvalidUnit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueDuplicateIngredient": "The ingredient “{name}” exists twice. Please delete it and add it again.",
+  "@editorIssueDuplicateIngredient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueStepEmptyText": "Step {step} has no text.",
+  "@editorIssueStepEmptyText": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIssueStepInvalidTimer": "The timer in step {step} must last longer than 0 seconds.",
+  "@editorIssueStepInvalidTimer": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIssueStepUnknownIngredient": "Step {step} uses an ingredient that is not part of the recipe.",
+  "@editorIssueStepUnknownIngredient": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIssueStepInvalidUseAmount": "Step {step}: “{name}” needs a valid amount.",
+  "@editorIssueStepInvalidUseAmount": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueStepInvalidUseUnit": "Step {step}: the unit of “{name}” is invalid.",
+  "@editorIssueStepInvalidUseUnit": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueStepIncompatibleUnit": "Step {step}: “{name}” is listed as {expected}. {actual} cannot be matched with that. Choose a suitable unit or add a conversion to the ingredient.",
+  "@editorIssueStepIncompatibleUnit": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueOverused": "“{name}”: the steps use {actual}, but the recipe only lists {expected}.",
+  "@editorIssueOverused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueUnderused": "“{name}”: of {expected}, the steps only use {actual} so far.",
+  "@editorIssueUnderused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueUnused": "“{name}” is not used in any step.",
+  "@editorIssueUnused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorFieldRequired": "Required",
+  "editorAmountInvalid": "Enter a number above 0",
+  "editorIngredientDetails": "Category, note, conversion",
+  "editorDurationSuffix": "min"
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einfarbig: erzeugt von tool/icon/gen_icon.py, nicht von Hand ändern. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1080"
+    android:viewportHeight="1080">
+    <group android:translateX="591" android:translateY="540">
+        <group android:translateX="-176.505" android:translateY="-98.505">
+            <group android:scaleX="0.21" android:scaleY="0.21" android:pivotX="0" android:pivotY="0">
+                <path android:pathData="M1681.4,120.1v1201c0,92.21-35.17,184.42-105.53,254.77-140.7,140.71-368.83,140.71-509.54,0L240.2,749.74v811.56c0,28.36-9.83,54.44-26.29,74.98-5.55,6.96-11.87,13.28-18.83,18.83-20.54,16.46-46.62,26.29-74.98,26.29-66.33,0-120.1-53.77-120.1-120.1V360.3c0-92.21,35.17-184.42,105.53-254.77,35.18-35.18,75.82-61.56,119.19-79.15C354.84-26.38,509.54,0,615.07,105.53l395.6,395.6,169.2,169.2,261.33,261.33V120.1c0-30.92,11.69-59.12,30.89-80.4,2.78-3.09,5.72-6.03,8.81-8.81,21.29-19.2,49.48-30.89,80.4-30.89,33.17,0,63.2,13.44,84.93,35.17,21.73,21.74,35.17,51.76,35.17,84.93ZM501.25,331.4l849.24,849.24c22.24,22.24,33.94,51.04,35.08,80.17,0,.03,0,.06,0,.1.12,3.1.12,6.21,0,9.31,0,.03,0,.07,0,.1-1.15,29.13-12.84,57.92-35.08,80.17-46.9,46.9-122.95,46.9-169.85,0L331.4,501.25c-46.9-46.9-46.9-122.95,0-169.85,23.45-23.45,54.19-35.18,84.92-35.18s61.47,11.73,84.92,35.18Z" android:fillColor="#FF000000" android:fillType="evenOdd"/>
+            </group>
+        </group>
+        <group android:translateX="-148.155" android:translateY="-92.205">
+            <group android:rotation="-12" android:pivotX="0" android:pivotY="0">
+                <group android:scaleX="0.72" android:scaleY="0.72" android:pivotX="0" android:pivotY="0">
+                    <path android:pathData="M-118 -66C-166 -76 -176 -134 -118 -156C-112 -214 -34 -238 0 -190C34 -238 112 -214 118 -156C176 -134 166 -76 118 -66Z" android:fillColor="#FF000000"/>
+                    <path android:pathData="M-104 -52H104A20 20 0 0 1 124 -32V-10A20 20 0 0 1 104 10H-104A20 20 0 0 1 -124 -10V-32A20 20 0 0 1 -104 -52Z" android:fillColor="#FF000000"/>
+                </group>
+            </group>
+        </group>
+    </group>
+</vector>

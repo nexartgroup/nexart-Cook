@@ -1,0 +1,334 @@
+{
+  "planWeekLabel": "Week {week} · {range}",
+  "@planWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekRangeSameMonth": "{start}–{end}",
+  "@planWeekRangeSameMonth": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekRangeSameYear": "{start} – {end}",
+  "@planWeekRangeSameYear": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekRangeCrossYear": "{start} – {end}",
+  "@planWeekRangeCrossYear": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planPatternRangeSameMonthStart": "MMM d",
+  "@planPatternRangeSameMonthStart": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeSameMonthEnd": "d, y",
+  "@planPatternRangeSameMonthEnd": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeSameYearStart": "MMM d",
+  "@planPatternRangeSameYearStart": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeSameYearEnd": "MMM d, y",
+  "@planPatternRangeSameYearEnd": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeCrossYearStart": "MMM d, y",
+  "@planPatternRangeCrossYearStart": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeCrossYearEnd": "MMM d, y",
+  "@planPatternRangeCrossYearEnd": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternDayLong": "EEEE, MMMM d",
+  "@planPatternDayLong": {
+    "description": "Datumsmuster (intl) für Wochentag mit Datum, z. B. Montag 5. Oktober"
+  },
+  "planPatternDayShort": "MMM d",
+  "@planPatternDayShort": {
+    "description": "Datumsmuster (intl) für kurzes Datum, z. B. 5. Okt."
+  },
+  "planPatternDayChip": "EEE d",
+  "@planPatternDayChip": {
+    "description": "Datumsmuster (intl) für Tagesauswahl, z. B. Mo. 5"
+  },
+  "planRelativeThisWeek": "Current week",
+  "planRelativeNextWeek": "Next week",
+  "planRelativePreviousWeek": "Previous week",
+  "planRelativeInWeeks": "In {count} weeks",
+  "@planRelativeInWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planRelativeWeeksAgo": "{count} weeks ago",
+  "@planRelativeWeeksAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planPreviousWeekTooltip": "Previous week",
+  "planNextWeekTooltip": "Next week",
+  "planPickWeekHint": "Tap to choose another week",
+  "planGoToCurrentWeek": "Go to current week",
+  "planNotCurrentHint": "You are not looking at the current week ({relative}).",
+  "@planNotCurrentHint": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "planSummary": "{planned} of {total} meals planned",
+  "@planSummary": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planEmptyPlanTitle": "Your meal plan is still empty",
+  "planEmptyPlanMessage": "Tap “add” on a day and pick a recipe. You do not have to plan every meal, an incomplete week is perfectly fine.",
+  "planEmptyWeekTitle": "Nothing is planned this week yet",
+  "planEmptyWeekMessage": "Tap “add” on a day. With the menu at the top you can also copy a finished week into the next one.",
+  "planSlotAdd": "add",
+  "planSlotEmptySemantics": "{day}, {slot}: nothing planned yet",
+  "@planSlotEmptySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planSlotEmptyHint": "Tap to add a recipe",
+  "planSlotAddAnotherTooltip": "Add another recipe for {slot}",
+  "@planSlotAddAnotherTooltip": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntrySemantics": "{day}, {slot}: {recipe}, {quantity}",
+  "@planEntrySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      },
+      "recipe": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryForPersons": "for {names}",
+  "@planEntryForPersons": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "planNamesJoin": "{others} and {last}",
+  "@planNamesJoin": {
+    "placeholders": {
+      "others": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryEditHint": "Tap to edit the meal",
+  "planHintFromStock": "from stock",
+  "planHintBuy": "needs buying",
+  "planHintPartial": "partly from stock",
+  "planRecipeMissing": "Recipe no longer exists",
+  "planDropHere": "Drop here",
+  "planActionMove": "Move",
+  "planEntryRemoveTooltip": "Remove recipe from meal",
+  "planEntryRemovedSnack": "“{recipe}” removed.",
+  "@planEntryRemovedSnack": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryAddedSnack": "“{recipe}” planned: {day}, {slot}.",
+  "@planEntryAddedSnack": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryMovedSnack": "Moved to {day}, {slot}.",
+  "@planEntryMovedSnack": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planMenuCopyWeek": "Copy week to next week",
+  "planCopyNothing": "Nothing is planned this week, so there is nothing to copy.",
+  "planCopyConfirmTitle": "Copy week?",
+  "planCopyConfirmMessage": "{count, plural, =1{1 entry} other{{count} entries}} from {range} will be copied to the next week ({nextRange}). Whatever is already planned there stays; the copied recipes are added.",
+  "@planCopyConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String"
+      },
+      "nextRange": {
+        "type": "String"
+      }
+    }
+  },
+  "planCopiedSnack": "{count, plural, =1{1 entry} other{{count} entries}} copied to the next week.",
+  "@planCopiedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planCopiedShow": "Show",
+  "planEditorTitle": "{slot} · {day}",
+  "@planEditorTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planEditorEmpty": "Nothing is planned for this meal any more.",
+  "planEditorAddRecipe": "Add another recipe",
+  "planEditorPickRecipeTitle": "Choose a recipe for {slot}",
+  "@planEditorPickRecipeTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planEditorClear": "Clear whole meal",
+  "planClearTitle": "Clear meal?",
+  "planClearMessage": "{count, plural, =1{The recipe will be} other{All {count} recipes will be}} removed from {slot} on {day}.",
+  "@planClearMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "slot": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planClearedSnack": "Meal cleared.",
+  "planQuantityLabel": "Amount",
+  "planQuantityInvalid": "Please enter an amount greater than 0.",
+  "planQuantityDecrease": "Decrease amount",
+  "planQuantityIncrease": "Increase amount",
+  "planPersonsLabel": "People",
+  "planPersonsHelp": "Who eats this recipe?",
+  "planPersonsNoneInHousehold": "No people have been added to the household yet. You can add them under “Household”.",
+  "planPersonInactive": "{name} (inactive)",
+  "@planPersonInactive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planMoveTitle": "Move to",
+  "planMoveConfirm": "Move",
+  "planDayLabel": "Day",
+  "planSlotLabel": "Meal",
+  "planOtherDate": "Other date …",
+  "planDatePickerHelp": "Choose a date",
+  "planAddTitle": "Add to meal plan",
+  "planAddExisting": "{count, plural, =1{1 recipe is already planned for this meal. The new one is added to it.} other{{count} recipes are already planned for this meal. The new one is added to them.}}",
+  "@planAddExisting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planAddConfirm": "Add to plan",
+  "planWeekPickerTitle": "Choose a week",
+  "planWeekPickerCalendar": "Pick a date in the calendar",
+  "planWeekPickerSummary": "{planned} of {total} planned",
+  "@planWeekPickerSummary": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}

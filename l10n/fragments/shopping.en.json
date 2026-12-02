@@ -1,0 +1,141 @@
+{
+  "shoppingTitle": "Shopping",
+  "shoppingWeekLabel": "Week {week}",
+  "@shoppingWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingWeekRange": "{start} – {end}",
+  "@shoppingWeekRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingWeekCurrent": "This week",
+  "shoppingWeekPrevious": "Previous week",
+  "shoppingWeekNext": "Next week",
+  "shoppingWeekFollowPlan": "Like meal plan",
+  "shoppingWeekInfo": "Leftovers from earlier meals in the current week are taken into account. You only buy what is really missing.",
+  "shoppingProgress": "{done} of {total} done",
+  "@shoppingProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingProgressAllDone": "All done",
+  "shoppingPantryButton": "Manage pantry",
+  "shoppingAddItem": "Add item",
+  "shoppingMenuClearChecked": "Remove checked items",
+  "shoppingMenuUncheckAll": "Reset all checkmarks",
+  "shoppingClearCheckedTitle": "Remove checked items?",
+  "shoppingClearCheckedMessage": "Checked items you added by hand are deleted. Checked items from the meal plan are marked as open again because they are calculated from the meal plan.",
+  "shoppingNothingChecked": "Nothing is checked.",
+  "shoppingClearedSnack": "Checked items removed.",
+  "shoppingUncheckedSnack": "All checkmarks reset.",
+  "shoppingSourceAuto": "From meal plan",
+  "shoppingSourceManual": "Added by hand",
+  "shoppingStatusOpen": "open",
+  "shoppingStatusDone": "done",
+  "shoppingLineSemantics": "{item}, {status}",
+  "@shoppingLineSemantics": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingGroupOpen": "{count} open",
+  "@shoppingGroupOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingEmptyTitle": "Nothing to buy",
+  "shoppingEmptyMessage": "Plan meals in the meal plan – what you are missing will show up here.",
+  "shoppingEmptyManualHint": "You can also add your own items by hand, for example toothpaste or drinks.",
+  "shoppingShareHeader": "Shopping list {weekLabel} ({range})",
+  "@shoppingShareHeader": {
+    "placeholders": {
+      "weekLabel": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingShareSubject": "Shopping list",
+  "shoppingShareNothing": "Nothing to share: all items are done.",
+  "shoppingShareFailed": "The list could not be shared. Please try again.",
+  "shoppingDialogEditTitle": "Edit item",
+  "shoppingFieldName": "Name",
+  "shoppingFieldAmount": "Amount (optional)",
+  "shoppingFieldAmountRequired": "Amount",
+  "shoppingFieldAmountHint": "e.g. 500 or 1.5",
+  "shoppingFieldUnit": "Unit",
+  "shoppingFieldCategory": "Category",
+  "shoppingErrorName": "Please enter a name.",
+  "shoppingErrorAmount": "Please enter a number greater than 0, e.g. 1.5 or 1/2.",
+  "shoppingErrorAmountRequired": "Please enter an amount greater than 0.",
+  "shoppingItemAdded": "“{name}” added.",
+  "@shoppingItemAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingItemDeleted": "“{name}” deleted.",
+  "@shoppingItemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingItemActions": "Actions for {name}",
+  "@shoppingItemActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPantryTitle": "Pantry",
+  "shoppingPantryInfo": "This is what you have at home. Whatever you check off on the shopping list lands here automatically; cooking takes it out again. Ingredients you have reduce what you need to buy when name and unit match the recipe (kg and g yes, pieces and g no).",
+  "shoppingPantryEmptyTitle": "Your pantry is empty",
+  "shoppingPantryEmptyMessage": "Whatever you check off on the shopping list lands here. You can also add ingredients by hand, for example 1 kg of flour. You then only buy them when they are really missing.",
+  "shoppingPantryAdd": "Add ingredient",
+  "shoppingPantryEditTitle": "Edit pantry item",
+  "shoppingPantryNameHint": "As in the ingredient list, e.g. “flour”",
+  "shoppingPantryRemoved": "“{name}” removed from the pantry.",
+  "@shoppingPantryRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPantryBought": "bought",
+  "shoppingSuggestIngredient": "ingredient",
+  "shoppingSuggestEarlier": "earlier",
+  "shoppingSuggestRecipe": "recipe"
+}

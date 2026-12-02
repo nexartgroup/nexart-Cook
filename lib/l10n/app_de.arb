@@ -1,0 +1,2188 @@
+{
+  "@@locale": "de",
+  "backupTitle": "Backup",
+  "backupIntro": "Ein Backup ist eine Datei mit all deinen Daten. Über das Teilen-Menü entscheidest du selbst, wo sie gespeichert wird. neXart cook lädt nichts hoch.",
+  "backupCreateTitle": "Backup erstellen",
+  "backupIncludeImages": "Bilder einschließen",
+  "backupIncludeImagesHint": "Rezept- und Personenfotos. Ohne Bilder wird die Datei deutlich kleiner.",
+  "backupFormat": "Format",
+  "backupFormatCompressed": "Komprimiert (.json.gz)",
+  "backupFormatReadable": "Lesbar (.json)",
+  "backupFormatHintCompressed": "Kleine Datei, empfohlen.",
+  "backupFormatHintReadable": "Reiner Text (JSON), mit jedem Texteditor lesbar.",
+  "backupFormatEncryptedNote": "Verschlüsselte Backups sind immer komprimiert.",
+  "backupEncrypt": "Mit Passwort verschlüsseln",
+  "backupEncryptHint": "AES-256-GCM. Das Passwort wird nirgends gespeichert.",
+  "backupPassword": "Passwort",
+  "backupPasswordRepeat": "Passwort wiederholen",
+  "backupPasswordShow": "Passwort anzeigen",
+  "backupPasswordHide": "Passwort verbergen",
+  "backupPasswordTooShort": "Das Passwort braucht mindestens {min} Zeichen.",
+  "@backupPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "Die Passwörter stimmen nicht überein.",
+  "backupPasswordWarning": "Ohne das Passwort ist das Backup nicht wiederherstellbar. Bewahre es sicher auf – es kann nicht zurückgesetzt werden.",
+  "backupCreateButton": "Backup erstellen und teilen",
+  "backupCreating": "Backup wird erstellt …",
+  "backupCreatedTitle": "Backup erstellt",
+  "backupCreatedFile": "Datei: {name}",
+  "@backupCreatedFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedSize": "Größe: {size}",
+  "@backupCreatedSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreatedHint": "Hast du das Teilen-Menü geschlossen, ohne die Datei zu speichern? Dann teile sie noch einmal.",
+  "backupShareAgain": "Erneut teilen",
+  "backupShareFailed": "Das Backup wurde erstellt, konnte aber nicht über das Teilen-Menü weitergegeben werden. Bitte versuche es noch einmal.",
+  "backupShareSubject": "neXart cook Backup",
+  "backupCountRecipes": "{count, plural, =1{1 Rezept} other{{count} Rezepte}}",
+  "@backupCountRecipes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPersons": "{count, plural, =1{1 Person} other{{count} Personen}}",
+  "@backupCountPersons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPlanEntries": "{count, plural, =1{1 Eintrag im Wochenplan} other{{count} Einträge im Wochenplan}}",
+  "@backupCountPlanEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountImages": "{count, plural, =1{1 Bild} other{{count} Bilder}}",
+  "@backupCountImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountShopping": "{count, plural, =1{1 manueller Einkaufsartikel} other{{count} manuelle Einkaufsartikel}}",
+  "@backupCountShopping": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCountPantry": "{count, plural, =1{1 Zutat im Vorrat} other{{count} Zutaten im Vorrat}}",
+  "@backupCountPantry": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreTitle": "Wiederherstellen",
+  "backupRestoreIntro": "Wähle eine Backup-Datei: lesbar (.json), komprimiert (.json.gz) oder verschlüsselt. Die Art wird am Inhalt erkannt, nicht am Dateinamen.",
+  "backupPickFile": "Backup-Datei auswählen",
+  "backupReading": "Backup wird gelesen …",
+  "backupPasswordDialogTitle": "Passwort eingeben",
+  "backupPasswordDialogMessage": "Dieses Backup ist verschlüsselt. Gib das Passwort ein, mit dem es erstellt wurde.",
+  "backupPasswordUnlock": "Entschlüsseln",
+  "backupPreviewTitle": "Das enthält das Backup",
+  "backupPreviewFile": "Datei: {name}",
+  "@backupPreviewFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupKindJson": "lesbares JSON",
+  "backupKindGzip": "komprimiert (GZip)",
+  "backupKindEncrypted": "verschlüsselt",
+  "backupPreviewKind": "Erkannt als: {kind}",
+  "@backupPreviewKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "backupReplaceWarningTitle": "Die aktuellen Daten werden ersetzt",
+  "backupReplaceWarning": "Alle Rezepte, Wochenpläne, Personen, Einkaufslisten, Vorräte und Einstellungen, die jetzt in der App sind, werden durch den Inhalt dieses Backups ersetzt. Das lässt sich nicht rückgängig machen. Tipp: Erstelle vorher ein Backup des aktuellen Stands.",
+  "backupReplaceButton": "Daten ersetzen",
+  "backupConfirmTitle": "Aktuelle Daten ersetzen?",
+  "backupConfirmMessage": "Die Daten in der App werden durch das Backup ersetzt. Das kann nicht rückgängig gemacht werden.",
+  "backupConfirmButton": "Jetzt ersetzen",
+  "backupRestoring": "Daten werden wiederhergestellt …",
+  "backupRestoreDoneTitle": "Wiederherstellung abgeschlossen",
+  "backupRestoreDoneMessage": "Deine Daten wurden aus dem Backup geladen.",
+  "backupRestoreDoneSnack": "Backup wiederhergestellt.",
+  "backupUnchanged": "Deine bisherigen Daten sind unverändert.",
+  "backupReloadFailed": "Die Daten wurden wiederhergestellt, konnten aber nicht neu geladen werden. Bitte starte die App neu.",
+  "backupReadFailedTitle": "Das Backup konnte nicht gelesen werden",
+  "backupCreateFailedTitle": "Das Backup konnte nicht erstellt werden",
+  "backupRestoreFailedTitle": "Wiederherstellung fehlgeschlagen",
+  "bringSendButton": "An Bring! senden",
+  "bringConnectTitle": "Mit Bring! verbinden",
+  "bringConnectIntro": "Melde dich mit deinem Bring!-Konto an. E-Mail und Passwort gehen nur an Bring! (api.getbring.com).",
+  "bringConnectGoogleHint": "Hast du dein Konto über Google oder Apple angelegt, lege zuerst in der Bring!-App ein Passwort fest.",
+  "bringEmailLabel": "E-Mail",
+  "bringPasswordLabel": "Passwort",
+  "bringShowPassword": "Passwort anzeigen",
+  "bringHidePassword": "Passwort verbergen",
+  "bringFieldRequired": "Bitte ausfüllen.",
+  "bringConnectAction": "Anmelden",
+  "bringConnecting": "Melde an …",
+  "bringListsTitle": "Bring!-Liste wählen",
+  "bringListsHint": "In diese Liste legt neXart cook die Artikel.",
+  "bringListsLoading": "Lade Listen …",
+  "bringListsEmpty": "In deinem Bring!-Konto wurde keine Liste gefunden. Lege in der Bring!-App eine Liste an.",
+  "bringSending": "Sende an Bring! („{list}“) …",
+  "bringSent": "{count, plural, =1{1 Artikel} other{{count} Artikel}} an Bring! gesendet („{list}“).",
+  "@bringSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSendFailedTitle": "Senden an Bring! fehlgeschlagen",
+  "bringShareInstead": "Stattdessen teilen",
+  "bringErrorInvalidCredentials": "E-Mail oder Passwort stimmen nicht. Prüfe beides in der Bring!-App.",
+  "bringErrorInvalidEmail": "Die E-Mail-Adresse ist ungültig.",
+  "bringErrorAuthExpired": "Die Anmeldung bei Bring! ist abgelaufen. Bitte melde dich neu an.",
+  "bringErrorOffline": "Keine Internetverbindung. Bring! ist nur mit Netz erreichbar.",
+  "bringErrorTimeout": "Bring! antwortet nicht. Versuche es später noch einmal.",
+  "bringErrorSecure": "Die sichere Verbindung zu Bring! ist fehlgeschlagen. Prüfe Datum und Uhrzeit deines Geräts und das Netzwerk.",
+  "bringErrorRateLimited": "Zu viele Anfragen an Bring!. Warte kurz und versuche es erneut.",
+  "bringErrorServer": "Bring! hat gerade ein Problem. Versuche es später noch einmal.",
+  "bringErrorUnexpected": "Bring! hat die Anfrage nicht angenommen. Vielleicht hat Bring! seine Schnittstelle geändert. Du kannst die Liste stattdessen über das Teilen-Menü schicken.",
+  "bringErrorUnexpectedCode": "Bring! hat die Anfrage nicht angenommen (Fehlercode {code}). Vielleicht hat Bring! seine Schnittstelle geändert. Du kannst die Liste stattdessen über das Teilen-Menü schicken.",
+  "@bringErrorUnexpectedCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "bringSettingsTitle": "Bring!",
+  "bringSettingsIntro": "Schicke deine Einkaufsliste mit einem Tipp in eine Bring!-Liste. Du meldest dich einmal mit deinem Bring!-Konto an, danach bleibt die Verbindung bestehen. Bring! wird nur auf deine Aktion hin angesprochen.",
+  "bringSettingsConnectedAs": "Verbunden als {email}",
+  "@bringSettingsConnectedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsList": "Liste: {list}",
+  "@bringSettingsList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsNoList": "Noch keine Liste gewählt.",
+  "bringSettingsConnect": "Mit Bring! verbinden",
+  "bringSettingsChooseList": "Liste wählen",
+  "bringSettingsDisconnect": "Abmelden",
+  "bringDisconnectTitle": "Von Bring! abmelden?",
+  "bringDisconnectMessage": "Das Konto wird von diesem Gerät entfernt. Deine Bring!-Listen bleiben unverändert.",
+  "bringDisconnected": "Von Bring! abgemeldet.",
+  "bringRememberLabel": "Verbunden bleiben",
+  "bringRememberHint": "Das Passwort wird verschlüsselt auf diesem Gerät gespeichert (nicht in Backups), damit die Verbindung nie abreißt. Du kannst es jederzeit in den Einstellungen entfernen.",
+  "bringChangeListShort": "Liste ändern",
+  "@bringSending": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsPasswordStored": "Verbunden bleiben: Das Passwort ist verschlüsselt auf diesem Gerät gespeichert.",
+  "bringSettingsPasswordNotStored": "Das Passwort ist nicht gespeichert. Läuft die Anmeldung irgendwann ab, musst du dich neu anmelden.",
+  "bringSettingsForgetPassword": "Passwort entfernen",
+  "bringPasswordForgotten": "Passwort entfernt. Die Verbindung bleibt, bis Bring! die Anmeldung beendet.",
+  "appName": "neXart cook",
+  "navRecipes": "Rezepte",
+  "navPlan": "Plan",
+  "navShopping": "Einkauf",
+  "navHousehold": "Haushalt",
+  "navSettings": "Einstellungen",
+  "actionSave": "Speichern",
+  "actionCancel": "Abbrechen",
+  "actionDelete": "Löschen",
+  "actionEdit": "Bearbeiten",
+  "actionClose": "Schließen",
+  "actionOk": "OK",
+  "actionBack": "Zurück",
+  "actionNext": "Weiter",
+  "actionAdd": "Hinzufügen",
+  "actionDone": "Fertig",
+  "actionRetry": "Erneut versuchen",
+  "actionShare": "Teilen",
+  "actionContinue": "Fortsetzen",
+  "actionUndo": "Rückgängig",
+  "actionSearch": "Suchen",
+  "actionRemove": "Entfernen",
+  "actionApply": "Übernehmen",
+  "actionReset": "Zurücksetzen",
+  "actionCopy": "Kopieren",
+  "actionOpen": "Öffnen",
+  "actionImport": "Importieren",
+  "actionExport": "Exportieren",
+  "actionConfirm": "Bestätigen",
+  "actionYes": "Ja",
+  "actionNo": "Nein",
+  "actionSelect": "Auswählen",
+  "actionMore": "Mehr",
+  "actionClear": "Leeren",
+  "actionPaste": "Einfügen",
+  "actionDiscard": "Verwerfen",
+  "commonLoading": "Wird geladen …",
+  "commonOptional": "optional",
+  "commonNone": "Keine",
+  "commonAll": "Alle",
+  "commonToday": "Heute",
+  "commonTomorrow": "Morgen",
+  "commonYesterday": "Gestern",
+  "commonUnsavedChangesTitle": "Änderungen verwerfen?",
+  "commonUnsavedChangesMessage": "Du hast ungespeicherte Änderungen. Wenn du die Seite verlässt, gehen sie verloren.",
+  "commonKeepEditing": "Weiter bearbeiten",
+  "commonDiscardChanges": "Verwerfen",
+  "commonSavedSnack": "Gespeichert.",
+  "commonDeletedSnack": "Gelöscht.",
+  "commonCopiedSnack": "In die Zwischenablage kopiert.",
+  "durationMinutes": "{minutes} Min.",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} Std.",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} Std. {minutes} Min.",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationSeconds": "{seconds} Sek.",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "durationClock": "{time}",
+  "@durationClock": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "description": "Countdown im Format MM:SS oder H:MM:SS"
+  },
+  "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es noch einmal.",
+  "errorStorage": "Die Daten konnten nicht gespeichert werden. Bitte prüfe den freien Speicherplatz und versuche es erneut.",
+  "errorStorageFull": "Der Speicher deines Geräts ist voll. Bitte schaffe Platz und versuche es erneut.",
+  "errorDatabaseTooNew": "Die gespeicherten Daten stammen aus einer neueren Version von neXart cook. Bitte aktualisiere die App.",
+  "errorDatabaseOpen": "Die Daten konnten nicht geöffnet werden. Starte die App neu. Wenn das Problem bleibt, stelle ein Backup wieder her.",
+  "errorImage": "Das Bild konnte nicht verarbeitet werden. Bitte wähle ein anderes Bild.",
+  "errorFileRead": "Die Datei konnte nicht gelesen werden.",
+  "errorFileTooLarge": "Die Datei ist zu groß.",
+  "errorBackupUnreadable": "Die Backup-Datei ist beschädigt oder unvollständig und kann nicht gelesen werden.",
+  "errorBackupNotABackup": "Diese Datei ist kein neXart-cook-Backup.",
+  "errorBackupUnsupportedVersion": "Dieses Backup stammt aus einer nicht unterstützten Version. Bitte aktualisiere die App.",
+  "errorBackupPasswordRequired": "Dieses Backup ist verschlüsselt. Bitte gib das Passwort ein.",
+  "errorBackupWrongPassword": "Das Passwort ist falsch, oder das Backup wurde verändert.",
+  "errorBackupInvalidData": "Das Backup enthält ungültige oder widersprüchliche Daten. Es wurde nichts verändert.",
+  "errorExchangeUnreadable": "Die Rezeptdatei kann nicht gelesen werden.",
+  "errorExchangeNotARecipeFile": "Diese Datei enthält keine neXart-cook-Rezepte.",
+  "errorExchangeUnsupportedVersion": "Diese Rezeptdatei stammt aus einer nicht unterstützten Version.",
+  "errorExchangeEncrypted": "Verschlüsselte Dateien sind nur für Backups möglich. Bitte importiere sie unter Einstellungen > Backup.",
+  "errorWebOffline": "Keine Internetverbindung. Du kannst das Rezept stattdessen als Text einfügen oder manuell erfassen.",
+  "errorWebTimeout": "Die Webseite antwortet nicht. Bitte versuche es später noch einmal.",
+  "errorWebInvalidUrl": "Das ist keine gültige Webadresse.",
+  "errorWebHttp": "Die Webseite konnte nicht geladen werden (Fehler {code}).",
+  "@errorWebHttp": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "errorWebTooLarge": "Die Webseite ist zu groß für den Import.",
+  "errorWebNotHtml": "Unter dieser Adresse liegt keine Webseite.",
+  "errorWebSecure": "Die sichere Verbindung zur Webseite ist fehlgeschlagen.",
+  "errorPdfEncrypted": "Dieses PDF ist passwortgeschützt und kann nicht gelesen werden.",
+  "errorPdfNoText": "In diesem PDF wurde kein Text gefunden. Es besteht vermutlich nur aus Bildern. Fotografiere das Rezept stattdessen ab.",
+  "errorPdfInvalid": "Diese Datei ist kein lesbares PDF.",
+  "errorOcrUnavailable": "Die Texterkennung ist auf diesem Gerät nicht verfügbar.",
+  "errorOcrFailed": "Die Texterkennung ist fehlgeschlagen. Bitte versuche es mit einem schärferen Foto.",
+  "errorOcrNoText": "Im Foto wurde kein Text erkannt.",
+  "errorImportEmpty": "Es wurde kein Text zum Importieren gefunden.",
+  "errorRecipeInvalid": "Das Rezept enthält Fehler und kann so nicht gespeichert werden.",
+  "shellResumeCooking": "Kochen fortsetzen",
+  "shellResumeCookingSubtitle": "{recipe} · Schritt {step} von {total}",
+  "@shellResumeCookingSubtitle": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shellStartupError": "neXart cook konnte nicht gestartet werden.",
+  "semanticsTimerTape": "Klebeband-Dekoration",
+  "navHome": "Start",
+  "navMore": "Mehr",
+  "cookingScreenLabel": "Kochmodus",
+  "cookingStepOf": "Schritt {step} von {total}",
+  "@cookingStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingProgressLabel": "Kochfortschritt",
+  "cookingProgressValue": "{percent} %",
+  "@cookingProgressValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingMinimize": "Minimieren – Kochen läuft weiter",
+  "cookingMenuTooltip": "Kochmodus-Menü",
+  "cookingMenuServings": "Portionen ändern",
+  "cookingMenuPause": "Kochvorgang pausieren",
+  "cookingMenuResume": "Kochvorgang fortsetzen",
+  "cookingMenuOverview": "Schrittübersicht",
+  "cookingMenuCancel": "Kochvorgang beenden",
+  "cookingQuickTapHint": "Tippen für den nächsten Schritt",
+  "cookingNextStepSemantics": "Zum nächsten Schritt",
+  "cookingLastStepHint": "Letzter Schritt – tippe unten auf „Fertig“, um abzuschließen.",
+  "cookingIngredientsTitle": "Zutaten für diesen Schritt",
+  "cookingTimerTitle": "Timer",
+  "cookingTimerStart": "Timer starten",
+  "cookingTimerPause": "Pause",
+  "cookingTimerResume": "Fortsetzen",
+  "cookingTimerReset": "Zurücksetzen",
+  "cookingTimerPlusMinute": "+1 Min.",
+  "cookingTimerPlusMinuteSemantics": "Eine Minute hinzufügen",
+  "cookingTimerRestart": "Neu starten",
+  "cookingTimerStatusIdle": "Bereit",
+  "cookingTimerStatusRunning": "Läuft",
+  "cookingTimerStatusPaused": "Pausiert",
+  "cookingTimerStatusFinished": "Abgelaufen",
+  "cookingTimerExpiredConfirm": "Abgelaufen – bestätigen",
+  "cookingTimerRemaining": "Restzeit {time}",
+  "@cookingTimerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingTimerBarLabel": "Weitere Timer",
+  "cookingTimerChipStep": "Schritt {step}",
+  "@cookingTimerChipStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingTimerChipJump": "Zu Schritt {step} springen",
+  "@cookingTimerChipJump": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPausedLabel": "Pausiert",
+  "cookingPausedTitle": "Kochvorgang pausiert",
+  "cookingPausedMessage": "Laufende Timer stehen still, bis du fortsetzt.",
+  "cookingAlertTitle": "Timer abgelaufen!",
+  "cookingAlertMore": "{count, plural, =1{1 weiterer Timer wartet auf Bestätigung} other{{count} weitere Timer warten auf Bestätigung}}",
+  "@cookingAlertMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingAlertSemantics": "Timer abgelaufen. Schritt {step}: {text}",
+  "@cookingAlertSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTitle": "Schritte",
+  "cookingOverviewDone": "Erledigt",
+  "cookingOverviewCurrent": "Aktueller Schritt",
+  "cookingOverviewUpcoming": "Noch offen",
+  "cookingOverviewTimerIdle": "Timer {duration}",
+  "@cookingOverviewTimerIdle": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerRunning": "Timer läuft · {time}",
+  "@cookingOverviewTimerRunning": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerPaused": "Timer pausiert · {time}",
+  "@cookingOverviewTimerPaused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerFinished": "Timer abgelaufen",
+  "cookingServingsTitle": "Menge anpassen",
+  "cookingServingsQuestion": "Wie viel möchtest du kochen?",
+  "cookingServingsRecipeYield": "Das Rezept ergibt {amount}.",
+  "@cookingServingsRecipeYield": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingServingsLess": "Weniger",
+  "cookingServingsMore": "Mehr",
+  "cookingServingsCurrent": "Menge: {amount}",
+  "@cookingServingsCurrent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingStartTitle": "Kochen starten",
+  "cookingStartConfirm": "Kochen starten",
+  "cookingNoStepsTitle": "Keine Zubereitungsschritte",
+  "cookingNoStepsMessage": "„{recipe}“ hat noch keine Schritte. Ergänze zuerst die Zubereitung im Rezept, dann kannst du Schritt für Schritt kochen.",
+  "@cookingNoStepsMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingRunningTitle": "Es läuft bereits ein Kochvorgang",
+  "cookingRunningMessage": "Du kochst gerade „{current}“ (Schritt {step} von {total}). Wenn du „{recipe}“ neu startest, gehen Fortschritt und Timer des laufenden Kochvorgangs verloren.",
+  "@cookingRunningMessage": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingRunningContinue": "Aktuellen fortsetzen",
+  "cookingRunningRestart": "Verwerfen und neu starten",
+  "cookingCancelTitle": "Kochvorgang beenden?",
+  "cookingCancelMessage": "Fortschritt und alle Timer von „{recipe}“ werden verworfen. Das Rezept wird nicht als gekocht vermerkt.",
+  "@cookingCancelMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingCancelConfirm": "Beenden",
+  "cookingFinishTitle": "Guten Appetit!",
+  "cookingFinishMessage": "„{recipe}“ ist fertig und wurde als gekocht vermerkt.",
+  "@cookingFinishMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingFinishBack": "Zurück zur App",
+  "cookingPantryUsed": "Vorrat angepasst: {count, plural, =1{1 Zutat} other{{count} Zutaten}} abgezogen.",
+  "@cookingPantryUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPantryUndo": "Vorrat zurücksetzen",
+  "cookingPantryRestored": "Vorrat wiederhergestellt.",
+  "editorTitleNew": "Neues Rezept",
+  "editorTitleEdit": "Rezept bearbeiten",
+  "editorSectionBasics": "Grunddaten",
+  "editorName": "Name",
+  "editorNameRequired": "Bitte gib einen Namen ein.",
+  "editorDescription": "Beschreibung (optional)",
+  "editorSource": "Quelle (optional)",
+  "editorSourceHint": "z. B. Omas Kochbuch oder Webadresse",
+  "editorImage": "Bild",
+  "editorImageNone": "Noch kein Bild",
+  "editorImagePreview": "Rezeptbild",
+  "editorImageCamera": "Kamera",
+  "editorImageGallery": "Galerie",
+  "editorImageFile": "Datei",
+  "editorImageRemove": "Bild entfernen",
+  "editorSectionYield": "Menge und Dauer",
+  "editorYieldAmount": "Menge",
+  "editorYieldUnit": "Einheit",
+  "editorYieldHelp": "Was das Rezept ergibt, z. B. bei TK-Pizza: 2 Stück.",
+  "editorYieldInvalid": "Bitte eine Menge größer als 0 eingeben.",
+  "editorScaling": "Skalierung",
+  "editorDuration": "Dauer in Minuten (optional)",
+  "editorDurationDerived": "Leer lassen, um die Summe der Timer zu nutzen: {duration}.",
+  "@editorDurationDerived": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "editorDurationNoTimers": "Leer lassen: Ohne Timer in den Schritten wird keine Dauer angezeigt.",
+  "editorTags": "Tags",
+  "editorTagInput": "Tag hinzufügen",
+  "editorTagAdd": "Tag übernehmen",
+  "editorTagRemove": "Tag {tag} entfernen",
+  "@editorTagRemove": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "editorTagSuggestions": "Vorhandene Tags",
+  "editorDiets": "Ernährungsformen",
+  "editorDietsHelp": "Welche Ernährungsformen erfüllt dieses Rezept?",
+  "editorNotes": "Notizen (optional)",
+  "editorIngredients": "Zutaten",
+  "editorIngredientNumber": "Zutat {number}",
+  "@editorIngredientNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIngredientUnnamed": "Zutat ohne Namen",
+  "editorIngredientName": "Name der Zutat",
+  "editorIngredientAmount": "Menge",
+  "editorIngredientUnit": "Einheit",
+  "editorIngredientCategory": "Warengruppe",
+  "editorIngredientNote": "Notiz (optional)",
+  "editorIngredientAdd": "Zutat hinzufügen",
+  "editorIngredientsEmpty": "Noch keine Zutaten. Füge die erste Zutat hinzu.",
+  "editorIngredientDelete": "Zutat löschen",
+  "editorIngredientDeleted": "Zutat „{name}“ gelöscht.",
+  "@editorIngredientDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorMissingAmount": "Menge prüfen: Beim Import wurde keine Menge erkannt.",
+  "editorRowActions": "Aktionen für {label}",
+  "@editorRowActions": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "editorMoveUp": "Nach oben",
+  "editorMoveDown": "Nach unten",
+  "editorConversion": "Umrechnung (optional)",
+  "editorConversionHelp": "Nur nötig, wenn Schritte eine andere Einheit nutzen als die Zutatenliste, z. B. 1 Zehe = 5 g.",
+  "editorConversionUnit": "1 Einheit entspricht",
+  "editorConversionGrams": "Gramm",
+  "editorConversionAdd": "Umrechnung hinzufügen",
+  "editorConversionRemove": "Umrechnung entfernen",
+  "editorSteps": "Zubereitungsschritte",
+  "editorStepNumber": "Schritt {number}",
+  "@editorStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "editorStepText": "Was ist zu tun?",
+  "editorStepTimer": "Timer (optional)",
+  "editorStepMinutes": "Min.",
+  "editorStepSeconds": "Sek.",
+  "editorStepAdd": "Schritt hinzufügen",
+  "editorStepsEmpty": "Noch keine Schritte. Füge den ersten Schritt hinzu.",
+  "editorStepDelete": "Schritt löschen",
+  "editorStepDeleted": "Schritt gelöscht.",
+  "editorStepIngredients": "Zutaten in diesem Schritt",
+  "editorStepIngredientsEmpty": "Keine Zutaten in diesem Schritt.",
+  "editorStepAddIngredient": "Zutat aus dem Rezept hinzufügen",
+  "editorStepPickTitle": "Zutat auswählen",
+  "editorStepPickHint": "Zur Auswahl stehen nur die Zutaten dieses Rezepts.",
+  "editorStepPickOpen": "noch {quantity} offen",
+  "@editorStepPickOpen": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "editorStepPickDone": "vollständig verbraucht",
+  "editorStepPickAllAdded": "Alle Zutaten des Rezepts sind schon in diesem Schritt.",
+  "editorStepNeedIngredients": "Lege zuerst Zutaten an, um sie Schritten zuzuordnen.",
+  "editorUseRemove": "{name} aus diesem Schritt entfernen",
+  "@editorUseRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorUseAmount": "Menge",
+  "editorUseUnit": "Einheit",
+  "editorConsumptionTitle": "Zutatenverbrauch",
+  "editorConsumptionIntro": "Jede Zutat soll in den Schritten genau einmal vollständig verbraucht werden. Hier siehst du live, wie es gerade aussieht.",
+  "editorConsumptionNoIngredients": "Füge Zutaten hinzu, um den Verbrauch zu prüfen.",
+  "editorConsumptionExact": "Vollständig verbraucht",
+  "editorConsumptionUnder": "Zu wenig verbraucht",
+  "editorConsumptionOver": "Zu viel verbraucht",
+  "editorConsumptionUnused": "Nicht verwendet",
+  "editorConsumptionAmounts": "Soll {planned} · Ist {actual}",
+  "@editorConsumptionAmounts": {
+    "placeholders": {
+      "planned": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "editorConsumptionAllOk": "Alle Zutaten werden vollständig verbraucht.",
+  "editorConsumptionBlocked": "Diese Fehler verhindern das Speichern:",
+  "editorConsumptionWarnings": "Das Rezept kann trotzdem gespeichert werden. Nicht oder nur teilweise verbrauchte Zutaten führen aber zu Abweichungen bei Bestand und Einkaufsliste.",
+  "editorAutoAssign": "Automatisch zuordnen",
+  "editorAutoAssignHelp": "Ordnet noch nicht verbrauchte Mengen passenden Schritten zu. Du kannst alles danach ändern.",
+  "editorAutoAssignDone": "Zuordnung vorgeschlagen. Bitte prüfe die Schritte.",
+  "editorAutoAssignNothing": "Es gibt nichts zuzuordnen.",
+  "editorAutoAssignNeedSteps": "Lege zuerst Schritte an.",
+  "editorStatusErrors": "{count, plural, =1{1 Fehler} other{{count} Fehler}}",
+  "@editorStatusErrors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorStatusWarnings": "{count, plural, =1{1 Hinweis} other{{count} Hinweise}}",
+  "@editorStatusWarnings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorStatusOk": "Alles in Ordnung",
+  "editorStatusShow": "Zum Zutatenverbrauch springen",
+  "editorSaveBlocked": "{count, plural, =1{Speichern nicht möglich: Bitte behebe zuerst den Fehler.} other{Speichern nicht möglich: Bitte behebe zuerst die {count} Fehler.}}",
+  "@editorSaveBlocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorSaved": "Rezept „{name}“ gespeichert.",
+  "@editorSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorImportTitle": "Bitte prüfen",
+  "editorImportIntro": "Dieses Rezept wurde automatisch erkannt. Prüfe die Angaben, bevor du speicherst.",
+  "editorImportTitleNotFound": "Der Rezeptname wurde nicht erkannt. Bitte trage ihn ein.",
+  "editorImportNoIngredients": "Es wurden keine Zutaten erkannt. Bitte ergänze sie.",
+  "editorImportNoSteps": "Es wurden keine Zubereitungsschritte erkannt. Bitte ergänze sie.",
+  "editorImportYieldNotFound": "Die Menge wurde nicht erkannt. Es wurden 2 Portionen angenommen, bitte prüfen.",
+  "editorImportAmountMissing": "Bei „{name}“ wurde keine Menge erkannt. Bitte trage sie ein.",
+  "@editorImportAmountMissing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorImportTruncated": "Der Text war sehr lang und wurde gekürzt. Prüfe, ob alles dabei ist.",
+  "editorImportPartial": "Das Rezept konnte nur teilweise erkannt werden. Bitte prüfe alle Angaben sorgfältig.",
+  "editorIssueMissingName": "Das Rezept braucht einen Namen.",
+  "editorIssueInvalidYield": "Die Menge des Rezepts muss größer als 0 sein und eine gültige Einheit haben.",
+  "editorIssueIngredientMissingName": "Eine Zutat hat keinen Namen.",
+  "editorIssueIngredientInvalidAmount": "„{name}“ braucht eine Menge größer als 0.",
+  "@editorIssueIngredientInvalidAmount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueIngredientInvalidUnit": "„{name}“ hat keine gültige Einheit.",
+  "@editorIssueIngredientInvalidUnit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueDuplicateIngredient": "Die Zutat „{name}“ ist doppelt vorhanden. Bitte lösche sie und lege sie neu an.",
+  "@editorIssueDuplicateIngredient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueStepEmptyText": "Schritt {step} hat keinen Text.",
+  "@editorIssueStepEmptyText": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIssueStepInvalidTimer": "Der Timer in Schritt {step} muss länger als 0 Sekunden dauern.",
+  "@editorIssueStepInvalidTimer": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIssueStepUnknownIngredient": "Schritt {step} verwendet eine Zutat, die es im Rezept nicht gibt.",
+  "@editorIssueStepUnknownIngredient": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "editorIssueStepInvalidUseAmount": "Schritt {step}: Bei „{name}“ fehlt eine gültige Menge.",
+  "@editorIssueStepInvalidUseAmount": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueStepInvalidUseUnit": "Schritt {step}: Bei „{name}“ ist die Einheit ungültig.",
+  "@editorIssueStepInvalidUseUnit": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueStepIncompatibleUnit": "Schritt {step}: „{name}“ steht in der Zutatenliste mit {expected}. {actual} lässt sich damit nicht verrechnen. Wähle eine passende Einheit oder hinterlege bei der Zutat eine Umrechnung.",
+  "@editorIssueStepIncompatibleUnit": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueOverused": "„{name}“: In den Schritten werden {actual} verbraucht, im Rezept sind aber nur {expected} angegeben.",
+  "@editorIssueOverused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueUnderused": "„{name}“: Von {expected} werden in den Schritten erst {actual} verbraucht.",
+  "@editorIssueUnderused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "editorIssueUnused": "„{name}“ wird in keinem Schritt verwendet.",
+  "@editorIssueUnused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editorFieldRequired": "Pflichtfeld",
+  "editorAmountInvalid": "Zahl größer als 0 eingeben",
+  "editorIngredientDetails": "Warengruppe, Notiz, Umrechnung",
+  "editorDurationSuffix": "Min.",
+  "homeToday": "Heute",
+  "homeNextMeal": "Als Nächstes",
+  "homeNextMealWhen": "{day}, {slot}",
+  "@homeNextMealWhen": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNothingPlannedToday": "Für heute ist noch nichts geplant.",
+  "homePlanMeal": "Mahlzeit planen",
+  "homeSlotEmpty": "Nichts geplant",
+  "homeCook": "Kochen",
+  "homeEntryLine": "{recipe} · {quantity}",
+  "@homeEntryLine": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWeekTitle": "Woche {week}",
+  "@homeWeekTitle": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeekProgress": "{planned} von {total} Mahlzeiten geplant",
+  "@homeWeekProgress": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDaySemantics": "{day}: {count, plural, =0{nichts geplant} =1{eine Mahlzeit geplant} other{{count} Mahlzeiten geplant}}",
+  "@homeDaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShoppingTitle": "Einkauf",
+  "homeShoppingOpen": "{count, plural, =0{Alles besorgt} =1{1 Artikel offen} other{{count} Artikel offen}}",
+  "@homeShoppingOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShoppingEmpty": "Die Liste ist leer. Sobald du Mahlzeiten planst, entsteht sie automatisch.",
+  "homeShoppingOpenList": "Einkaufsliste öffnen",
+  "homeRecentTitle": "Zuletzt gekocht",
+  "homeRecentEmpty": "Sobald du ein Rezept gekocht hast, erscheint es hier.",
+  "homeCookingNow": "Du kochst gerade",
+  "homeCookingAlert": "Ein Timer ist abgelaufen",
+  "homeQuickActions": "Schnell starten",
+  "homeAddRecipe": "Rezept hinzufügen",
+  "homeImportRecipe": "Rezept importieren",
+  "homeFirstRunTitle": "Willkommen bei neXart cook",
+  "homeFirstRunMessage": "Lege dein erstes Rezept an oder importiere eines aus Text, PDF, Weblink oder Foto. Danach planst du die Woche und kochst Schritt für Schritt.",
+  "homeFirstRunButton": "Erstes Rezept anlegen",
+  "moreTitle": "Mehr",
+  "moreHousehold": "Haushalt und Personen",
+  "moreHouseholdSubtitle": "Wer isst mit, was darf nicht auf den Teller?",
+  "morePantry": "Vorrat",
+  "morePantrySubtitle": "Was du schon zu Hause hast",
+  "moreImport": "Rezept importieren",
+  "moreImportSubtitle": "Aus Text, PDF, Weblink, Foto, Produkt oder Rezeptdatei",
+  "moreSettings": "Einstellungen",
+  "moreSettingsSubtitle": "Design, Sprache und Kochmodus",
+  "moreBackup": "Backup und Wiederherstellung",
+  "moreBackupSubtitle": "Daten sichern, wiederherstellen und Rezepte austauschen",
+  "moreAbout": "Über neXart cook",
+  "moreAboutSubtitle": "Version und Lizenzen",
+  "moreAboutLegalese": "neXart cook arbeitet offline. Deine Daten bleiben auf diesem Gerät. Nur auf deinen Wunsch geht es online: beim Import von einer Webseite und beim Senden der Einkaufsliste an Bring!.",
+  "householdNameLabel": "Name des Haushalts",
+  "householdRenameTooltip": "Haushalt umbenennen",
+  "householdRenameTitle": "Haushalt umbenennen",
+  "householdNameRequired": "Bitte gib einen Namen ein.",
+  "householdPersonsTitle": "Personen",
+  "householdAddPerson": "Person hinzufügen",
+  "householdEditPerson": "Person bearbeiten",
+  "householdEmptyTitle": "Lege die Personen an, die mitessen",
+  "householdEmptyMessage": "Mit Personen kannst du Mahlzeiten zuordnen, auch verschiedene Rezepte für verschiedene Leute am selben Tisch.",
+  "householdPersonName": "Name",
+  "householdPersonNameRequired": "Bitte gib einen Namen ein.",
+  "householdPhotoTitle": "Foto",
+  "householdPhotoCamera": "Kamera",
+  "householdPhotoGallery": "Galerie",
+  "householdPhotoRemove": "Foto entfernen",
+  "householdDietsTitle": "Ernährungsform",
+  "householdDietsHelp": "Mehrfachauswahl möglich.",
+  "householdRestrictionsTitle": "Einschränkungen",
+  "householdRestrictionsHelp": "Zum Beispiel Allergien oder Zutaten, die jemand nicht isst.",
+  "householdRestrictionsHint": "z. B. Erdnüsse",
+  "householdRestrictionAdd": "Einschränkung hinzufügen",
+  "householdTagsTitle": "Tags",
+  "householdTagsHint": "z. B. Eltern",
+  "householdTagAdd": "Tag hinzufügen",
+  "householdChipRemove": "„{label}“ entfernen",
+  "@householdChipRemove": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "householdActiveTitle": "Aktiv",
+  "householdActiveHelp": "Aktive Personen werden bei neuen Mahlzeiten automatisch vorausgewählt.",
+  "householdStatusActive": "Aktiv",
+  "householdStatusInactive": "Inaktiv",
+  "householdActiveSwitchLabel": "{name} aktiv",
+  "@householdActiveSwitchLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdPersonSemantics": "{name}, {status}",
+  "@householdPersonSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "householdPersonEditHint": "Tippen, um die Person zu bearbeiten",
+  "householdNoDetails": "Keine Angaben",
+  "householdDeletePerson": "Person löschen",
+  "householdDeleteTitle": "{name} löschen?",
+  "@householdDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdDeleteMessage": "{name} wird auch aus allen geplanten Mahlzeiten entfernt. Die Mahlzeiten und Rezepte selbst bleiben erhalten.",
+  "@householdDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdDeletedSnack": "{name} wurde gelöscht.",
+  "@householdDeletedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSaveFailed": "Die Person konnte nicht gespeichert werden.",
+  "importTitle": "Rezept hinzufügen",
+  "importHubIntro": "Wie möchtest du dein Rezept erfassen? Egal welchen Weg du wählst: Du prüfst und bearbeitest das Ergebnis, bevor etwas gespeichert wird.",
+  "importTextTitle": "Text einfügen",
+  "importTextSubtitle": "Rezepttext eintippen oder aus der Zwischenablage einfügen.",
+  "importPdfTitle": "PDF-Datei",
+  "importPdfSubtitle": "Rezept aus einer PDF-Datei mit Text lesen.",
+  "importWebTitle": "Weblink",
+  "importWebSubtitle": "Rezeptseite aus dem Internet laden. Dieser Weg braucht eine Verbindung.",
+  "importPhotoTitle": "Foto",
+  "importPhotoSubtitle": "Rezept abfotografieren oder ein Bild aus der Galerie wählen.",
+  "importPhotoUnavailableShort": "Nicht verfügbar: Auf diesem Gerät steht keine Texterkennung bereit. Nutze Text, PDF oder die manuelle Eingabe.",
+  "importManualTitle": "Lieber selbst eintippen?",
+  "importManualMessage": "Du kannst jedes Rezept auch manuell erfassen.",
+  "importManualButton": "Rezept manuell erfassen",
+  "importAsText": "Als Text einfügen",
+  "importCancelled": "Import abgebrochen.",
+  "importProgressNote": "Das kann einen Moment dauern. Du kannst jederzeit abbrechen.",
+  "importProgressText": "Text wird gelesen …",
+  "importProgressPdf": "PDF wird gelesen …",
+  "importProgressWeb": "Webseite wird geladen …",
+  "importProgressPhoto": "Text im Foto wird erkannt …",
+  "importNothingFound": "Es wurde kein Rezept erkannt. Prüfe die Quelle oder erfasse das Rezept manuell.",
+  "importTextScreenTitle": "Text einfügen",
+  "importTextIntro": "Füge den Text eines Rezepts ein, zum Beispiel aus einer Nachricht, einer Notiz oder von einer Webseite. Name, Zutaten, Mengen, Schritte und Zeiten werden automatisch erkannt. Du prüfst alles, bevor es gespeichert wird.",
+  "importTextFieldLabel": "Rezepttext",
+  "importTextFieldHint": "Rezept hier einfügen oder eintippen …",
+  "importPasteClipboard": "Aus Zwischenablage einfügen",
+  "importClipboardEmpty": "Die Zwischenablage enthält keinen Text.",
+  "importTextAnalyze": "Rezept erkennen",
+  "importSourceLine": "Quelle: {source}",
+  "@importSourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "importFormatTitle": "So erkennt die App dein Rezept",
+  "importFormatBody": "Die erste Zeile ist der Rezeptname. Zutaten stehen zeilenweise unter „Zutaten“, die Schritte unter „Zubereitung“. Auch kopierter Webseiten-Text mit HTML wird erkannt.",
+  "importFormatExample": "Spaghetti Carbonara\nPortionen: 2\n\nZutaten\n200 g Spaghetti\n100 g Speck\n2 Eier\n\nZubereitung\n1. Spaghetti 10 Minuten kochen.\n2. Speck anbraten.\n3. Alles mit den Eiern vermengen.",
+  "importFormatUseExample": "Beispiel einsetzen",
+  "importPdfScreenTitle": "PDF importieren",
+  "importPdfIntro": "Wähle eine PDF-Datei mit einem Rezept. Der Text im PDF wird direkt auf deinem Gerät gelesen. Du prüfst das Ergebnis, bevor es gespeichert wird.",
+  "importPdfPick": "PDF-Datei wählen",
+  "importPdfScanHint": "Gescannte PDFs bestehen oft nur aus Bildern und enthalten keinen Text. Dafür eignet sich der Foto-Import.",
+  "importPdfToPhoto": "Stattdessen Foto-Import",
+  "importWebScreenTitle": "Weblink importieren",
+  "importWebIntro": "Gib die Adresse einer Rezeptseite ein. Die Seite wird nur auf deinen Wunsch aus dem Internet geladen. Du prüfst das Ergebnis, bevor es gespeichert wird.",
+  "importWebFieldLabel": "Webadresse",
+  "importWebFieldHint": "https://www.beispiel.de/rezept",
+  "importWebLoad": "Rezept laden",
+  "importWebOfflineNote": "Dieser Weg braucht Internet. Es wird nur die Anfrage an die Webseite gesendet, es gibt keinen eigenen Server. Ohne Verbindung kopierst du den Text der Seite und fügst ihn als Text ein.",
+  "importConsentTitle": "Webseite aus dem Internet laden?",
+  "importConsentMessage": "Die Seite {host} wird aus dem Internet geladen. Dabei wird nur die Anfrage an die Webseite gesendet. Aus der App werden keine Daten übertragen.",
+  "@importConsentMessage": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "importConsentRemember": "Nicht mehr fragen",
+  "importConsentConfirm": "Seite laden",
+  "importPhotoScreenTitle": "Foto importieren",
+  "importPhotoIntro": "Fotografiere ein Rezept aus einem Kochbuch oder einer Zeitschrift, oder wähle ein Bild aus der Galerie. Du prüfst das erkannte Rezept, bevor es gespeichert wird.",
+  "importPhotoPrivacy": "Die Texterkennung läuft vollständig auf deinem Gerät. Das Foto wird nirgendwohin gesendet und nicht als Rezeptbild gespeichert.",
+  "importPhotoCamera": "Foto aufnehmen",
+  "importPhotoGallery": "Aus Galerie wählen",
+  "importPhotoTipsTitle": "Tipps für ein gutes Ergebnis",
+  "importPhotoTip1": "Gute Beleuchtung ohne Schatten und Spiegelungen.",
+  "importPhotoTip2": "Die Seite gerade und flach halten.",
+  "importPhotoTip3": "Nah genug herangehen, sodass der Text das Bild füllt.",
+  "importPhotoTip4": "Ein Rezept pro Foto.",
+  "importPhotoErrorTip": "Tipp: Mache ein schärferes Foto bei guter Beleuchtung und halte die Seite gerade.",
+  "importPhotoUnavailableBody": "Auf diesem Gerät steht keine Texterkennung bereit. Du kannst das Rezept stattdessen als Text einfügen oder manuell erfassen.",
+  "importFileTitle": "Rezeptdatei",
+  "importFileSubtitle": "Rezepte aus einer neXart-cook-Datei übernehmen (nexartcook-recipes.json).",
+  "planWeekLabel": "KW {week} · {range}",
+  "@planWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekRangeSameMonth": "{start}–{end}",
+  "@planWeekRangeSameMonth": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekRangeSameYear": "{start}–{end}",
+  "@planWeekRangeSameYear": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekRangeCrossYear": "{start}–{end}",
+  "@planWeekRangeCrossYear": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planPatternRangeSameMonthStart": "d.",
+  "@planPatternRangeSameMonthStart": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeSameMonthEnd": "d. MMM y",
+  "@planPatternRangeSameMonthEnd": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeSameYearStart": "d. MMM",
+  "@planPatternRangeSameYearStart": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeSameYearEnd": "d. MMM y",
+  "@planPatternRangeSameYearEnd": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeCrossYearStart": "d. MMM y",
+  "@planPatternRangeCrossYearStart": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternRangeCrossYearEnd": "d. MMM y",
+  "@planPatternRangeCrossYearEnd": {
+    "description": "Datumsmuster (intl) für den Wochenbereich im Kopf"
+  },
+  "planPatternDayLong": "EEEE d. MMMM",
+  "@planPatternDayLong": {
+    "description": "Datumsmuster (intl) für Wochentag mit Datum, z. B. Montag 5. Oktober"
+  },
+  "planPatternDayShort": "d. MMM",
+  "@planPatternDayShort": {
+    "description": "Datumsmuster (intl) für kurzes Datum, z. B. 5. Okt."
+  },
+  "planPatternDayChip": "EEE d",
+  "@planPatternDayChip": {
+    "description": "Datumsmuster (intl) für Tagesauswahl, z. B. Mo. 5"
+  },
+  "planRelativeThisWeek": "Aktuelle Woche",
+  "planRelativeNextWeek": "Nächste Woche",
+  "planRelativePreviousWeek": "Vorherige Woche",
+  "planRelativeInWeeks": "In {count} Wochen",
+  "@planRelativeInWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planRelativeWeeksAgo": "Vor {count} Wochen",
+  "@planRelativeWeeksAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planPreviousWeekTooltip": "Vorherige Woche",
+  "planNextWeekTooltip": "Nächste Woche",
+  "planPickWeekHint": "Tippen, um eine andere Woche zu wählen",
+  "planGoToCurrentWeek": "Zur aktuellen Woche",
+  "planNotCurrentHint": "Du siehst nicht die aktuelle Woche ({relative}).",
+  "@planNotCurrentHint": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "planSummary": "{planned} von {total} Mahlzeiten geplant",
+  "@planSummary": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planEmptyPlanTitle": "Dein Wochenplan ist noch leer",
+  "planEmptyPlanMessage": "Tippe bei einem Tag auf „hinzufügen“ und wähle ein Rezept. Du musst nicht jede Mahlzeit planen, auch eine unvollständige Woche ist völlig in Ordnung.",
+  "planEmptyWeekTitle": "In dieser Woche ist noch nichts geplant",
+  "planEmptyWeekMessage": "Tippe bei einem Tag auf „hinzufügen“. Über das Menü oben kannst du auch eine fertig geplante Woche in die nächste kopieren.",
+  "planSlotAdd": "hinzufügen",
+  "planSlotEmptySemantics": "{day}, {slot}: noch nichts geplant",
+  "@planSlotEmptySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planSlotEmptyHint": "Tippen, um ein Rezept hinzuzufügen",
+  "planSlotAddAnotherTooltip": "Weiteres Rezept für {slot} hinzufügen",
+  "@planSlotAddAnotherTooltip": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntrySemantics": "{day}, {slot}: {recipe}, {quantity}",
+  "@planEntrySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      },
+      "recipe": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryForPersons": "für {names}",
+  "@planEntryForPersons": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "planNamesJoin": "{others} und {last}",
+  "@planNamesJoin": {
+    "placeholders": {
+      "others": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryEditHint": "Tippen, um die Mahlzeit zu bearbeiten",
+  "planHintFromStock": "aus Vorrat",
+  "planHintBuy": "neu einkaufen",
+  "planHintPartial": "teils aus Vorrat",
+  "planRecipeMissing": "Rezept nicht mehr vorhanden",
+  "planDropHere": "Hier ablegen",
+  "planActionMove": "Verschieben",
+  "planEntryRemoveTooltip": "Rezept aus der Mahlzeit entfernen",
+  "planEntryRemovedSnack": "„{recipe}“ entfernt.",
+  "@planEntryRemovedSnack": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryAddedSnack": "„{recipe}“ geplant: {day}, {slot}.",
+  "@planEntryAddedSnack": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryMovedSnack": "Verschoben nach {day}, {slot}.",
+  "@planEntryMovedSnack": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planMenuCopyWeek": "Woche in nächste Woche kopieren",
+  "planCopyNothing": "In dieser Woche ist nichts geplant, das sich kopieren ließe.",
+  "planCopyConfirmTitle": "Woche kopieren?",
+  "planCopyConfirmMessage": "{count, plural, =1{1 Eintrag} other{{count} Einträge}} aus {range} werden in die nächste Woche ({nextRange}) kopiert. Was dort schon geplant ist, bleibt erhalten; die kopierten Rezepte kommen dazu.",
+  "@planCopyConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "range": {
+        "type": "String"
+      },
+      "nextRange": {
+        "type": "String"
+      }
+    }
+  },
+  "planCopiedSnack": "{count, plural, =1{1 Eintrag} other{{count} Einträge}} in die nächste Woche kopiert.",
+  "@planCopiedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planCopiedShow": "Ansehen",
+  "planEditorTitle": "{slot} · {day}",
+  "@planEditorTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planEditorEmpty": "In dieser Mahlzeit ist nichts mehr geplant.",
+  "planEditorAddRecipe": "Weiteres Rezept hinzufügen",
+  "planEditorPickRecipeTitle": "Rezept für {slot} wählen",
+  "@planEditorPickRecipeTitle": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "planEditorClear": "Ganze Mahlzeit leeren",
+  "planClearTitle": "Mahlzeit leeren?",
+  "planClearMessage": "{count, plural, =1{Das Rezept wird} other{Alle {count} Rezepte werden}} aus {slot} am {day} entfernt.",
+  "@planClearMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "slot": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planClearedSnack": "Mahlzeit geleert.",
+  "planQuantityLabel": "Menge",
+  "planQuantityInvalid": "Bitte gib eine Menge größer als 0 ein.",
+  "planQuantityDecrease": "Menge verringern",
+  "planQuantityIncrease": "Menge erhöhen",
+  "planPersonsLabel": "Personen",
+  "planPersonsHelp": "Wer isst dieses Rezept mit?",
+  "planPersonsNoneInHousehold": "Im Haushalt sind noch keine Personen angelegt. Du findest sie unter „Haushalt“.",
+  "planPersonInactive": "{name} (inaktiv)",
+  "@planPersonInactive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planMoveTitle": "Verschieben nach",
+  "planMoveConfirm": "Verschieben",
+  "planDayLabel": "Tag",
+  "planSlotLabel": "Mahlzeit",
+  "planOtherDate": "Anderes Datum …",
+  "planDatePickerHelp": "Datum wählen",
+  "planAddTitle": "Zum Wochenplan hinzufügen",
+  "planAddExisting": "{count, plural, =1{In dieser Mahlzeit ist schon 1 Rezept geplant. Das neue kommt dazu.} other{In dieser Mahlzeit sind schon {count} Rezepte geplant. Das neue kommt dazu.}}",
+  "@planAddExisting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planAddConfirm": "Zum Plan hinzufügen",
+  "planWeekPickerTitle": "Woche wählen",
+  "planWeekPickerCalendar": "Datum im Kalender wählen",
+  "planWeekPickerSummary": "{planned} von {total} geplant",
+  "@planWeekPickerSummary": {
+    "placeholders": {
+      "planned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "productHubTitle": "Produkt",
+  "productHubSubtitle": "Strichcode, Vorder- und Rückseite einer Verpackung fotografieren. Daraus entsteht ein Rezept mit der Zubereitung von der Packung.",
+  "productScreenTitle": "Produkt importieren",
+  "productIntro": "Fotografiere den Strichcode einer Verpackung und dazu Vorder- und Rückseite. Daraus entsteht ein Rezept: die Packung als Zutat, dazu die Zutaten, die du laut Packung brauchst, und die Zubereitung mit Timer. Du prüfst alles, bevor es gespeichert wird.",
+  "productSectionBarcode": "Strichcode",
+  "productSectionPhotos": "Fotos der Packung",
+  "productSectionRecipe": "Rezept",
+  "productNumberLabel": "Nummer unter dem Strichcode",
+  "productNumberHint": "z. B. 4006381333931",
+  "productLookup": "Nachschlagen",
+  "productLookupPrivacy": "Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Fotos und Texte bleiben auf deinem Gerät.",
+  "productFoundSource": "Quelle: Open Food Facts (offene Datenbank, ODbL)",
+  "productNotFound": "Bei Open Food Facts gibt es zu dieser Nummer kein Produkt. Fotografiere Vorder- und Rückseite oder gib den Namen selbst ein.",
+  "productPhotoFront": "Vorderseite",
+  "productPhotoBack": "Rückseite",
+  "productPhotoFrontHint": "für den Namen des Produkts",
+  "productPhotoBackHint": "für Zubereitung und Zutaten",
+  "productPhotoNone": "Noch kein Foto",
+  "productPhotoRead": "Text erkannt ({count, plural, =1{1 Zeile} other{{count} Zeilen}})",
+  "@productPhotoRead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productPhotoOnlyCode": "Nur der Strichcode wurde erkannt",
+  "productFrontCamera": "Vorderseite fotografieren",
+  "productFrontGallery": "Vorderseite aus der Galerie wählen",
+  "productFrontRemove": "Erkannten Text der Vorderseite entfernen",
+  "productBackCamera": "Rückseite fotografieren",
+  "productBackGallery": "Rückseite aus der Galerie wählen",
+  "productBackRemove": "Erkannten Text der Rückseite entfernen",
+  "productPhotosTip": "Halte die Rückseite gerade und bei guter Beleuchtung: Dort steht die Zubereitung. Die Texterkennung läuft auf deinem Gerät, die Fotos werden nirgendwohin gesendet und nicht gespeichert.",
+  "productBarcodeInPhoto": "Strichcode im Foto erkannt: {code}",
+  "@productBarcodeInPhoto": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productNameLabel": "Name des Rezepts",
+  "productNameHint": "z. B. Maggi Fix für Tomaten-Bolognese",
+  "productStepsFound": "Zubereitung: {count, plural, =1{1 Schritt} other{{count} Schritte}} erkannt",
+  "@productStepsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productStepsMissing": "Keine Zubereitung erkannt. Fotografiere die Rückseite oder ergänze die Schritte im Editor.",
+  "productNeedsFound": "Zutaten, die du dazu brauchst: {count} erkannt",
+  "@productNeedsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productNeedsNone": "Keine zusätzlichen Zutaten erkannt. Du kannst sie im Editor ergänzen.",
+  "productCreate": "Rezept anlegen",
+  "productToPantry": "Packung in den Vorrat legen",
+  "productPantrySaved": "{name} liegt jetzt im Vorrat.",
+  "@productPantrySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productNothingYet": "Scanne einen Strichcode, fotografiere die Packung oder gib einen Namen ein.",
+  "productProgressLookup": "Produkt wird nachgeschlagen …",
+  "productProgressPhoto": "Foto wird gelesen …",
+  "productDraftMissingStep": "Zubereitung laut Packung. Schritte hier ergänzen.",
+  "productDraftServings": "Laut Packung für {count} Portionen.",
+  "@productDraftServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productDraftIngredients": "Zutaten des Produkts: {text}",
+  "@productDraftIngredients": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "productDraftSourceOff": "Open Food Facts, Strichcode {code}",
+  "@productDraftSourceOff": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productDraftSourcePhoto": "Produktverpackung (Fotos)",
+  "productConsentTitle": "Produkt bei Open Food Facts nachschlagen?",
+  "productConsentMessage": "Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Es wird nur die Nummer übertragen, keine Fotos und keine Texte.",
+  "@productConsentMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productConsentRemember": "Nicht mehr fragen",
+  "productConsentConfirm": "Nachschlagen",
+  "productErrorInvalidBarcode": "Die Nummer ist nicht gültig. Prüfe die Ziffern unter dem Strichcode (8 oder 13 Stellen).",
+  "productErrorOffline": "Keine Verbindung zu Open Food Facts. Prüfe dein Netz oder fotografiere stattdessen Vorder- und Rückseite.",
+  "productErrorTimeout": "Open Food Facts hat nicht rechtzeitig geantwortet. Versuche es noch einmal.",
+  "productErrorSecure": "Die sichere Verbindung zu Open Food Facts ist fehlgeschlagen. Prüfe Datum und Uhrzeit deines Geräts und das Netzwerk.",
+  "productErrorRateLimited": "Open Food Facts ist gerade überlastet. Versuche es in einer Minute noch einmal.",
+  "productErrorServer": "Open Food Facts meldet einen Fehler. Versuche es später noch einmal.",
+  "productErrorUnexpected": "Open Food Facts hat unerwartet geantwortet. Versuche es später noch einmal.",
+  "productBarcodeCamera": "Strichcode fotografieren",
+  "productBarcodeGallery": "Foto des Strichcodes aus der Galerie wählen",
+  "productBarcodeTip": "Halte die Kamera etwa 15 cm vor den Strichcode: scharf, gut beleuchtet und möglichst groß im Bild. Die Kamera bedient die Kamera-App deines Telefons, das Foto bleibt auf dem Gerät. Klappt es nicht, tippe die Nummer unter dem Strichcode ein.",
+  "productProgressBarcode": "Strichcode wird gelesen …",
+  "productErrorNoBarcode": "Im Foto wurde kein Strichcode erkannt. Versuche es noch einmal aus etwa 15 cm, scharf und gut beleuchtet, oder tippe die Nummer unter dem Strichcode ein.",
+  "recipesTitle": "Rezepte",
+  "recipesSearchHint": "Rezepte, Zutaten oder Tags suchen",
+  "recipesSearchClear": "Suche leeren",
+  "recipesFilterButton": "Filter und Sortierung",
+  "recipesFilterTitle": "Filter und Sortierung",
+  "recipesFilterSort": "Sortierung",
+  "recipesSortName": "Name (A–Z)",
+  "recipesSortRecentlyUpdated": "Zuletzt geändert",
+  "recipesSortRecentlyCooked": "Zuletzt gekocht",
+  "recipesFilterFavorites": "Nur Favoriten",
+  "recipesFilterDuration": "Maximale Dauer",
+  "recipesFilterAnyDuration": "Beliebig",
+  "recipesFilterDurationUpTo": "bis {minutes} Min.",
+  "@recipesFilterDurationUpTo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterDiets": "Ernährungsform",
+  "recipesFilterPersons": "Passend für",
+  "recipesFilterPersonsHint": "Zeigt nur Rezepte, die zu allen gewählten Personen passen (Ernährungsformen und Einschränkungen).",
+  "recipesFilterNoPersons": "Es gibt keine aktiven Personen im Haushalt.",
+  "recipesFilterTags": "Tags",
+  "recipesFilterNoTags": "Noch keine Tags vorhanden.",
+  "recipesFilterAllTags": "Alle {count} Tags anzeigen",
+  "@recipesFilterAllTags": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterFewerTags": "Weniger Tags anzeigen",
+  "recipesFilterShowResults": "{count, plural, =0{Keine Rezepte anzeigen} =1{1 Rezept anzeigen} other{{count} Rezepte anzeigen}}",
+  "@recipesFilterShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesFilterRemove": "Filter entfernen: {label}",
+  "@recipesFilterRemove": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesFilterReset": "Filter zurücksetzen",
+  "recipesFilterActive": "{count, plural, =0{Keine Filter aktiv} =1{1 Filter aktiv} other{{count} Filter aktiv}}",
+  "@recipesFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCount": "{count, plural, =1{1 Rezept} other{{count} Rezepte}}",
+  "@recipesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesCountFiltered": "{shown} von {total} Rezepten",
+  "@recipesCountFiltered": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesYield": "Menge: {quantity}",
+  "@recipesYield": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesCardDuration": "Dauer {duration}",
+  "@recipesCardDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesFavoriteAdd": "Als Favorit markieren",
+  "recipesFavoriteRemove": "Favorit entfernen",
+  "recipesFavoriteLabel": "Favorit",
+  "recipesConsumptionHint": "Nicht alle Zutaten werden in den Schritten vollständig verbraucht.",
+  "recipesEmptyTitle": "Noch keine Rezepte",
+  "recipesEmptyMessage": "Lege dein erstes Rezept an oder importiere eines aus Text, PDF, Webseite oder Foto.",
+  "recipesNoResultsTitle": "Keine passenden Rezepte",
+  "recipesNoResultsMessage": "Probiere eine andere Suche oder entferne einige Filter.",
+  "recipesAddTitle": "Rezept hinzufügen",
+  "recipesNewRecipe": "Neues Rezept",
+  "recipesNewRecipeSubtitle": "Selbst eingeben",
+  "recipesImportRecipe": "Rezept importieren",
+  "recipesImportRecipeSubtitle": "Aus Text, PDF, Weblink, Foto oder Produkt",
+  "recipesImportFile": "Rezeptdatei importieren",
+  "recipesImportFileSubtitle": "Datei mit exportierten neXart-cook-Rezepten (.json, .gz)",
+  "recipesSelectMode": "Mehrere auswählen",
+  "recipesSelectionCancel": "Auswahl beenden",
+  "recipesSelectedCount": "{count} ausgewählt",
+  "@recipesSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesSelectAll": "Alle auswählen",
+  "recipesSelectNone": "Auswahl aufheben",
+  "recipesExportSelected": "Auswahl exportieren",
+  "recipesExportTitle": "{count, plural, =1{Rezept exportieren} other{{count} Rezepte exportieren}}",
+  "@recipesExportTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesExportIntro": "Du erhältst eine Datei, die du teilen oder in neXart cook wieder importieren kannst.",
+  "recipesExportMinimal": "Minimal",
+  "recipesExportMinimalDesc": "Name, Zutaten, Mengen, Schritte, Tags und Dauer. Ohne Bilder, Notizen und Favoriten.",
+  "recipesExportComplete": "Vollständig",
+  "recipesExportCompleteDesc": "Zusätzlich Bilder, Notizen, Favoriten und Zeitstempel.",
+  "recipesExportSubject": "Rezepte aus neXart cook",
+  "recipesImportPreviewTitle": "Rezeptdatei importieren",
+  "recipesImportSummary": "{count, plural, =0{Aus dieser Datei kann kein Rezept importiert werden.} =1{1 Rezept kann importiert werden.} other{{count} Rezepte können importiert werden.}}",
+  "@recipesImportSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportNote": "Die Rezepte werden als neue Rezepte angelegt. Vorhandene Rezepte bleiben unverändert.",
+  "recipesImportSkippedTitle": "{count, plural, =1{1 Rezept wird übersprungen} other{{count} Rezepte werden übersprungen}}",
+  "@recipesImportSkippedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportUnreadable": "Die Angaben sind unvollständig oder beschädigt.",
+  "recipesImportEntryNumber": "Eintrag {number}",
+  "@recipesImportEntryNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportConsumptionNote": "Nicht alle Zutaten werden in den Schritten verbraucht (nur ein Hinweis).",
+  "recipesImportConfirm": "{count, plural, =1{1 Rezept importieren} other{{count} Rezepte importieren}}",
+  "@recipesImportConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportDone": "{count, plural, =1{1 Rezept importiert.} other{{count} Rezepte importiert.}}",
+  "@recipesImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesImportEmptyFile": "Die Datei enthält keine Rezepte.",
+  "recipesDetailTitle": "Rezept",
+  "recipesNotFound": "Dieses Rezept gibt es nicht mehr.",
+  "recipesMoreActions": "Weitere Aktionen",
+  "recipesServingsTitle": "Menge anpassen",
+  "recipesServingsDecrease": "Menge verringern",
+  "recipesServingsIncrease": "Menge erhöhen",
+  "recipesServingsReset": "Original: {quantity}",
+  "@recipesServingsReset": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesServingsScaled": "Mengen umgerechnet auf {quantity}.",
+  "@recipesServingsScaled": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesScalingBatch": "Ganze Ansätze",
+  "recipesScalingBatchHelp": "Das Rezept liefert immer eine feste Menge, z. B. 1 Packung für 2 Pizzen. Beim Planen werden ganze Ansätze eingeplant, Reste bleiben als Bestand erhalten.",
+  "recipesScalingProportional": "Anteilig",
+  "recipesScalingProportionalHelp": "Zutaten werden anteilig berechnet: Für 3 von 4 Portionen werden 75 % der Zutaten gebraucht.",
+  "recipesIngredients": "Zutaten",
+  "recipesIngredientsEmpty": "Keine Zutaten angegeben.",
+  "recipesSteps": "Zubereitung",
+  "recipesStepsEmpty": "Keine Zubereitungsschritte angegeben.",
+  "recipesStepNumber": "Schritt {number}",
+  "@recipesStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesStepUses": "Zutaten:",
+  "recipesStepTimer": "Timer {duration}",
+  "@recipesStepTimer": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesNotes": "Notizen",
+  "recipesSource": "Quelle",
+  "recipesLastCooked": "Zuletzt gekocht: {date}",
+  "@recipesLastCooked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesConsumptionIncomplete": "Nicht alle Zutaten werden in den Schritten vollständig verbraucht. Das kann zu Abweichungen bei Bestand und Einkaufsliste führen.",
+  "recipesConsumptionAffected": "Betroffen: {names}",
+  "@recipesConsumptionAffected": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesConsumptionFix": "Prüfen",
+  "recipesCook": "Kochen",
+  "recipesAddToPlan": "Zum Wochenplan",
+  "recipesDuplicate": "Duplizieren",
+  "recipesDuplicateName": "{name} (Kopie)",
+  "@recipesDuplicateName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesDuplicated": "Rezept dupliziert.",
+  "recipesShare": "Teilen und exportieren",
+  "recipesDeleteTitle": "Rezept löschen?",
+  "recipesDeleteMessage": "„{name}“ wird endgültig gelöscht. Geplante Mahlzeiten mit diesem Rezept werden aus dem Wochenplan entfernt.",
+  "@recipesDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesDeleted": "Rezept gelöscht.",
+  "recipesPickerTitle": "Rezept auswählen",
+  "recipesPickerFitsPersons": "Passt für ausgewählte Personen",
+  "recipesPickerFitsPersonsNames": "Passt für: {names}",
+  "@recipesPickerFitsPersonsNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesPickerNoRecipes": "Du hast noch keine Rezepte.",
+  "recipesMarkCooked": "Als gekocht markieren",
+  "recipesMarkedCooked": "„{name}“ als gekocht vermerkt.",
+  "@recipesMarkedCooked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipesPickerGroupReady": "Mit deinem Vorrat machbar",
+  "recipesPickerGroupPartial": "Teilweise machbar",
+  "recipesPickerGroupOther": "Weitere Rezepte",
+  "recipesPickerAvailabilityHint": "Nach Planung und Vorrat sortiert: oben stehen Gerichte, für die noch alles da ist.",
+  "recipesPickerAllAvailable": "alles da",
+  "recipesPickerPartial": "{have} von {total} Zutaten da",
+  "@recipesPickerPartial": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recipesPickerMissing": "Es fehlen: {names}{more, plural, =0{} other{ und {more} weitere}}",
+  "@recipesPickerMissing": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTitle": "Einstellungen",
+  "settingsSectionLanguage": "Sprache",
+  "settingsLanguageSystem": "Systemsprache",
+  "settingsLanguageGerman": "Deutsch",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageHint": "Die Sprache wird sofort umgestellt und gespeichert.",
+  "settingsSectionTheme": "Design",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Hell",
+  "settingsThemeDark": "Dunkel",
+  "settingsSectionCooking": "Kochmodus",
+  "settingsVisualAlert": "Visueller Timer-Alarm",
+  "settingsVisualAlertHint": "Läuft ein Timer ab, wird der Alarm zusätzlich in Korall und Petrol angezeigt. Hilfreich bei Lärm oder wenn du schlecht hörst.",
+  "settingsReduceMotion": "Bewegung reduzieren",
+  "settingsReduceMotionHint": "Die App verzichtet auf unnötige Animationen. Der visuelle Timer-Alarm bleibt sichtbar, blinkt dann aber nicht. Die Systemeinstellung „Animationen entfernen“ wird zusätzlich beachtet.",
+  "settingsHaptics": "Haptisches Feedback",
+  "settingsHapticsHint": "Kurze Vibration beim Weiterschalten im Kochmodus und beim Timer-Alarm, wenn dein Gerät das unterstützt.",
+  "settingsKeepScreenOn": "Bildschirm anlassen",
+  "settingsKeepScreenOnHint": "Der Bildschirm bleibt im Kochmodus eingeschaltet, damit er beim Kochen nicht dunkel wird.",
+  "settingsSectionCategories": "Warengruppen",
+  "settingsCategoriesHint": "Einkaufsartikel werden nach Warengruppen sortiert. Die Standardgruppen sind fest, eigene Gruppen kannst du anlegen und wieder löschen.",
+  "settingsCategoriesSystem": "Standardgruppen",
+  "settingsCategoriesCustom": "Eigene Gruppen",
+  "settingsCategoriesNoCustom": "Noch keine eigenen Gruppen.",
+  "settingsCategoryAdd": "Eigene Gruppe hinzufügen",
+  "settingsCategoryAddTitle": "Neue Warengruppe",
+  "settingsCategoryName": "Name der Gruppe",
+  "settingsCategoryErrorEmpty": "Bitte gib einen Namen ein.",
+  "settingsCategoryErrorDuplicate": "Eine Gruppe mit diesem Namen gibt es schon.",
+  "settingsCategoryDeleteTitle": "Gruppe „{name}“ löschen?",
+  "@settingsCategoryDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleteMessage": "Manuelle Einkaufsartikel in dieser Gruppe wandern nach „Sonstiges“. Rezepte bleiben unverändert.",
+  "settingsCategoryAdded": "Gruppe „{name}“ hinzugefügt.",
+  "@settingsCategoryAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleted": "Gruppe „{name}“ gelöscht.",
+  "@settingsCategoryDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleteTooltip": "Gruppe „{name}“ löschen",
+  "@settingsCategoryDeleteTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategorySystemSemantics": "{name}, Standardgruppe",
+  "@settingsCategorySystemSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionData": "Daten",
+  "settingsBackupTile": "Backup und Wiederherstellung",
+  "settingsBackupTileHint": "Daten als Datei sichern, optional mit Passwort verschlüsselt, oder aus einer Datei wiederherstellen.",
+  "settingsSectionPrivacy": "Datenschutz",
+  "settingsPrivacyOffline": "Alle Daten bleiben auf deinem Gerät. neXart cook arbeitet offline, sammelt keine Telemetrie und überträgt von sich aus nichts an Dritte.",
+  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
+  "settingsSectionLimits": "Bekannte Einschränkungen",
+  "settingsLimitTimer": "Läuft ein Timer ab, während die App geschlossen oder im Hintergrund ist, gibt es keine Benachrichtigung. Die Restzeit wird korrekt weitergerechnet, der Alarm erscheint aber erst, wenn du die App wieder öffnest.",
+  "settingsLimitOcr": "Die Texterkennung bei Fotos und das Lesen von PDFs arbeiten heuristisch. Prüfe importierte Rezepte immer, bevor du sie speicherst.",
+  "settingsLimitBring": "Bring! wird über seine inoffizielle Schnittstelle angesprochen. Ändert Bring! sie, kann das Senden ausfallen; dann hilft das Teilen-Menü. Bring! nimmt von anderen Apps sonst nur Rezept-Links an.",
+  "settingsLimitBackup": "Es gibt keine automatische Sicherung und keine Synchronisierung zwischen Geräten. Erstelle regelmäßig ein Backup.",
+  "settingsSectionAbout": "Über neXart cook",
+  "settingsAboutTagline": "Rezepte, Wochenplan und Einkaufsliste – offline auf deinem Gerät.",
+  "settingsAboutVersion": "Version {version}",
+  "@settingsAboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLicenses": "Open-Source-Lizenzen",
+  "settingsLicensesHint": "Verwendete Bibliotheken, darunter Tesseract für die Texterkennung.",
+  "settingsWebConsent": "Weblink-Import ohne Rückfrage",
+  "settingsWebConsentHint": "Wenn aktiv, lädt der Weblink-Import die Webseite direkt, ohne vorher zu fragen. Sonst bestätigst du jeden Abruf.",
+  "settingsPrivacyScanner": "Strichcodes und Texte auf Verpackungen liest die App aus Fotos, die du mit der Kamera-App deines Telefons machst, vollständig auf dem Gerät. Die App braucht dafür keine Kamera-Berechtigung und schickt weder Fotos noch Nutzungsdaten irgendwohin.",
+  "settingsProductConsent": "Produktsuche ohne Rückfrage",
+  "settingsProductConsentHint": "Wenn aktiv, schlägt der Produkt-Import die Nummer direkt bei Open Food Facts nach, ohne vorher zu fragen. Sonst bestätigst du jede Suche.",
+  "settingsLimitProduct": "Open Food Facts kennt nicht jedes Produkt und liefert keine Zubereitung. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.",
+  "shoppingTitle": "Einkauf",
+  "shoppingWeekLabel": "KW {week}",
+  "@shoppingWeekLabel": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingWeekRange": "{start} – {end}",
+  "@shoppingWeekRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingWeekCurrent": "Aktuelle Woche",
+  "shoppingWeekPrevious": "Vorherige Woche",
+  "shoppingWeekNext": "Nächste Woche",
+  "shoppingWeekFollowPlan": "Wie Wochenplan",
+  "shoppingWeekInfo": "Reste aus früheren Mahlzeiten der aktuellen Woche werden angerechnet. Du kaufst nur, was wirklich fehlt.",
+  "shoppingProgress": "{done} von {total} erledigt",
+  "@shoppingProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingProgressAllDone": "Alles erledigt",
+  "shoppingPantryButton": "Vorrat verwalten",
+  "shoppingAddItem": "Artikel hinzufügen",
+  "shoppingMenuClearChecked": "Abgehakte entfernen",
+  "shoppingMenuUncheckAll": "Alle Haken zurücksetzen",
+  "shoppingClearCheckedTitle": "Abgehakte Artikel entfernen?",
+  "shoppingClearCheckedMessage": "Abgehakte manuelle Artikel werden gelöscht. Abgehakte Artikel aus dem Wochenplan werden wieder als offen markiert, weil sie aus dem Wochenplan berechnet werden.",
+  "shoppingNothingChecked": "Es ist nichts abgehakt.",
+  "shoppingClearedSnack": "Abgehakte Artikel entfernt.",
+  "shoppingUncheckedSnack": "Alle Haken zurückgesetzt.",
+  "shoppingSourceAuto": "Aus dem Wochenplan",
+  "shoppingSourceManual": "Manuell hinzugefügt",
+  "shoppingStatusOpen": "offen",
+  "shoppingStatusDone": "erledigt",
+  "shoppingLineSemantics": "{item}, {status}",
+  "@shoppingLineSemantics": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingGroupOpen": "{count} offen",
+  "@shoppingGroupOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingEmptyTitle": "Nichts zu kaufen",
+  "shoppingEmptyMessage": "Plane Mahlzeiten im Wochenplan – dann erscheint hier, was dir fehlt.",
+  "shoppingEmptyManualHint": "Du kannst auch eigene Artikel von Hand hinzufügen, zum Beispiel Zahnpasta oder Getränke.",
+  "shoppingShareHeader": "Einkaufsliste {weekLabel} ({range})",
+  "@shoppingShareHeader": {
+    "placeholders": {
+      "weekLabel": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingShareSubject": "Einkaufsliste",
+  "shoppingShareNothing": "Es gibt nichts zu teilen: Alle Artikel sind erledigt.",
+  "shoppingShareFailed": "Die Liste konnte nicht geteilt werden. Bitte versuche es noch einmal.",
+  "shoppingDialogEditTitle": "Artikel bearbeiten",
+  "shoppingFieldName": "Name",
+  "shoppingFieldAmount": "Menge (optional)",
+  "shoppingFieldAmountRequired": "Menge",
+  "shoppingFieldAmountHint": "z. B. 500 oder 1,5",
+  "shoppingFieldUnit": "Einheit",
+  "shoppingFieldCategory": "Warengruppe",
+  "shoppingErrorName": "Bitte gib einen Namen ein.",
+  "shoppingErrorAmount": "Bitte gib eine Zahl größer als 0 ein, z. B. 1,5 oder 1/2.",
+  "shoppingErrorAmountRequired": "Bitte gib eine Menge größer als 0 ein.",
+  "shoppingItemAdded": "„{name}“ hinzugefügt.",
+  "@shoppingItemAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingItemDeleted": "„{name}“ gelöscht.",
+  "@shoppingItemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingItemActions": "Aktionen für {name}",
+  "@shoppingItemActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPantryTitle": "Vorrat",
+  "shoppingPantryInfo": "Hier steht, was du zu Hause hast. Was du auf der Einkaufsliste abhakst, landet automatisch hier; beim Kochen wird es wieder abgezogen. Vorhandene Zutaten mindern den Einkaufsbedarf, wenn Name und Einheit zum Rezept passen (kg und g ja, Stück und g nein).",
+  "shoppingPantryEmptyTitle": "Dein Vorrat ist leer",
+  "shoppingPantryEmptyMessage": "Hier landet, was du auf der Einkaufsliste abhakst. Du kannst auch von Hand Zutaten hinzufügen, zum Beispiel 1 kg Mehl. Dann kaufst du sie nur, wenn sie wirklich fehlen.",
+  "shoppingPantryAdd": "Zutat hinzufügen",
+  "shoppingPantryEditTitle": "Vorrat bearbeiten",
+  "shoppingPantryNameHint": "Wie in der Zutatenliste, z. B. „Mehl“",
+  "shoppingPantryRemoved": "„{name}“ aus dem Vorrat entfernt.",
+  "@shoppingPantryRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPantryBought": "gekauft",
+  "shoppingSuggestIngredient": "Zutat",
+  "shoppingSuggestEarlier": "früher",
+  "shoppingSuggestRecipe": "Rezept"
+}

@@ -1,0 +1,87 @@
+{
+  "bringSendButton": "Send to Bring!",
+  "bringConnectTitle": "Connect to Bring!",
+  "bringConnectIntro": "Sign in with your Bring! account. Email and password go only to Bring! (api.getbring.com).",
+  "bringConnectGoogleHint": "If you created your account with Google or Apple, first set a password in the Bring! app.",
+  "bringEmailLabel": "Email",
+  "bringPasswordLabel": "Password",
+  "bringShowPassword": "Show password",
+  "bringHidePassword": "Hide password",
+  "bringFieldRequired": "Please fill this in.",
+  "bringConnectAction": "Sign in",
+  "bringConnecting": "Signing in …",
+  "bringListsTitle": "Choose a Bring! list",
+  "bringListsHint": "neXart cook adds the items to this list.",
+  "bringListsLoading": "Loading lists …",
+  "bringListsEmpty": "No list was found in your Bring! account. Create a list in the Bring! app.",
+  "bringSending": "Sending to Bring! (“{list}”) …",
+  "bringSent": "{count, plural, =1{1 item} other{{count} items}} sent to Bring! (“{list}”).",
+  "@bringSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSendFailedTitle": "Sending to Bring! failed",
+  "bringShareInstead": "Share instead",
+  "bringErrorInvalidCredentials": "Email or password is wrong. Check both in the Bring! app.",
+  "bringErrorInvalidEmail": "The email address is not valid.",
+  "bringErrorAuthExpired": "Your Bring! sign-in has expired. Please sign in again.",
+  "bringErrorOffline": "No internet connection. Bring! can only be reached online.",
+  "bringErrorTimeout": "Bring! is not responding. Please try again later.",
+  "bringErrorSecure": "The secure connection to Bring! failed. Check your device date and time and the network.",
+  "bringErrorRateLimited": "Too many requests to Bring!. Wait a moment and try again.",
+  "bringErrorServer": "Bring! is having a problem right now. Please try again later.",
+  "bringErrorUnexpected": "Bring! did not accept the request. Bring! may have changed its interface. You can send the list through the share menu instead.",
+  "bringErrorUnexpectedCode": "Bring! did not accept the request (error code {code}). Bring! may have changed its interface. You can send the list through the share menu instead.",
+  "@bringErrorUnexpectedCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "bringSettingsTitle": "Bring!",
+  "bringSettingsIntro": "Send your shopping list into a Bring! list with one tap. You sign in once with your Bring! account and the connection then stays. Bring! is only contacted when you ask for it.",
+  "bringSettingsConnectedAs": "Connected as {email}",
+  "@bringSettingsConnectedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsList": "List: {list}",
+  "@bringSettingsList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsNoList": "No list chosen yet.",
+  "bringSettingsConnect": "Connect to Bring!",
+  "bringSettingsChooseList": "Choose list",
+  "bringSettingsDisconnect": "Sign out",
+  "bringDisconnectTitle": "Sign out of Bring!?",
+  "bringDisconnectMessage": "The account is removed from this device. Your Bring! lists stay unchanged.",
+  "bringDisconnected": "Signed out of Bring!.",
+  "bringRememberLabel": "Stay connected",
+  "bringRememberHint": "The password is stored encrypted on this device (not in backups) so the connection never drops. You can remove it any time in the settings.",
+  "bringChangeListShort": "Change list",
+  "@bringSending": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringSettingsPasswordStored": "Stay connected: the password is stored encrypted on this device.",
+  "bringSettingsPasswordNotStored": "The password is not stored. If the sign-in ever expires, you have to sign in again.",
+  "bringSettingsForgetPassword": "Remove password",
+  "bringPasswordForgotten": "Password removed. The connection stays until Bring! ends the sign-in."
+}

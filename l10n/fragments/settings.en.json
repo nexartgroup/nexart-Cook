@@ -1,0 +1,101 @@
+{
+  "settingsTitle": "Settings",
+  "settingsSectionLanguage": "Language",
+  "settingsLanguageSystem": "System default",
+  "settingsLanguageGerman": "Deutsch",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageHint": "The language changes immediately and is saved.",
+  "settingsSectionTheme": "Appearance",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsSectionCooking": "Cooking mode",
+  "settingsVisualAlert": "Visual timer alert",
+  "settingsVisualAlertHint": "When a timer finishes, the alert is also shown in coral and teal. Helpful in noisy kitchens or if you have trouble hearing.",
+  "settingsReduceMotion": "Reduce motion",
+  "settingsReduceMotionHint": "The app avoids unnecessary animations. The visual timer alert stays visible but no longer flashes. The system setting “Remove animations” is respected as well.",
+  "settingsHaptics": "Haptic feedback",
+  "settingsHapticsHint": "A short vibration when moving on in cooking mode and when a timer alert goes off, if your device supports it.",
+  "settingsKeepScreenOn": "Keep screen on",
+  "settingsKeepScreenOnHint": "The screen stays on in cooking mode so it does not go dark while you cook.",
+  "settingsSectionCategories": "Categories",
+  "settingsCategoriesHint": "Shopping items are sorted by category. The default categories are fixed; you can add your own and delete them again.",
+  "settingsCategoriesSystem": "Default categories",
+  "settingsCategoriesCustom": "Your categories",
+  "settingsCategoriesNoCustom": "No categories of your own yet.",
+  "settingsCategoryAdd": "Add your own category",
+  "settingsCategoryAddTitle": "New category",
+  "settingsCategoryName": "Category name",
+  "settingsCategoryErrorEmpty": "Please enter a name.",
+  "settingsCategoryErrorDuplicate": "A category with this name already exists.",
+  "settingsCategoryDeleteTitle": "Delete category “{name}”?",
+  "@settingsCategoryDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleteMessage": "Items you added by hand to this category move to “Other”. Recipes stay unchanged.",
+  "settingsCategoryAdded": "Category “{name}” added.",
+  "@settingsCategoryAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleted": "Category “{name}” deleted.",
+  "@settingsCategoryDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategoryDeleteTooltip": "Delete category “{name}”",
+  "@settingsCategoryDeleteTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCategorySystemSemantics": "{name}, default category",
+  "@settingsCategorySystemSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionData": "Data",
+  "settingsBackupTile": "Backup and restore",
+  "settingsBackupTileHint": "Save your data as a file, optionally encrypted with a password, or restore it from a file.",
+  "settingsSectionPrivacy": "Privacy",
+  "settingsPrivacyOffline": "All data stays on your device. neXart cook works offline, collects no telemetry and sends nothing to third parties on its own.",
+  "settingsPrivacyInternet": "The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts) and when sending the shopping list to your Bring! account. Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.",
+  "settingsSectionLimits": "Known limitations",
+  "settingsLimitTimer": "There is no notification when a timer finishes while the app is closed or in the background. The remaining time keeps being calculated correctly, but the alert only appears once you reopen the app.",
+  "settingsLimitOcr": "Text recognition for photos and reading PDFs are heuristic. Always check imported recipes before you save them.",
+  "settingsLimitBring": "Bring! is reached through its unofficial interface. If Bring! changes it, sending may stop working; the share menu still helps then. Otherwise Bring! only accepts recipe links from other apps.",
+  "settingsLimitBackup": "There is no automatic backup and no synchronisation between devices. Create a backup regularly.",
+  "settingsSectionAbout": "About neXart cook",
+  "settingsAboutTagline": "Recipes, meal plan and shopping list – offline on your device.",
+  "settingsAboutVersion": "Version {version}",
+  "@settingsAboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLicenses": "Open-source licenses",
+  "settingsLicensesHint": "Libraries in use, including Tesseract for text recognition.",
+  "settingsWebConsent": "Web link import without asking",
+  "settingsWebConsentHint": "When on, importing a web link loads the page right away without asking first. Otherwise you confirm every request.",
+  "settingsPrivacyScanner": "The app reads barcodes and texts on packages from photos you take with your phone's camera app, entirely on the device. It needs no camera permission and sends neither photos nor usage data anywhere.",
+  "settingsProductConsent": "Product lookup without asking",
+  "settingsProductConsentHint": "When on, the product import looks the number up at Open Food Facts right away without asking first. Otherwise you confirm every lookup.",
+  "settingsLimitProduct": "Open Food Facts does not know every product and provides no preparation. It comes from text recognition of a photo of the back and has to be checked. The app reads barcodes from photos; for blurry shots, typing the number helps."
+}

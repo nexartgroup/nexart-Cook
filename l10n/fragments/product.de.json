@@ -1,0 +1,126 @@
+{
+  "productHubTitle": "Produkt",
+  "productHubSubtitle": "Strichcode, Vorder- und Rückseite einer Verpackung fotografieren. Daraus entsteht ein Rezept mit der Zubereitung von der Packung.",
+  "productScreenTitle": "Produkt importieren",
+  "productIntro": "Fotografiere den Strichcode einer Verpackung und dazu Vorder- und Rückseite. Daraus entsteht ein Rezept: die Packung als Zutat, dazu die Zutaten, die du laut Packung brauchst, und die Zubereitung mit Timer. Du prüfst alles, bevor es gespeichert wird.",
+  "productSectionBarcode": "Strichcode",
+  "productSectionPhotos": "Fotos der Packung",
+  "productSectionRecipe": "Rezept",
+  "productNumberLabel": "Nummer unter dem Strichcode",
+  "productNumberHint": "z. B. 4006381333931",
+  "productLookup": "Nachschlagen",
+  "productLookupPrivacy": "Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Fotos und Texte bleiben auf deinem Gerät.",
+  "productFoundSource": "Quelle: Open Food Facts (offene Datenbank, ODbL)",
+  "productNotFound": "Bei Open Food Facts gibt es zu dieser Nummer kein Produkt. Fotografiere Vorder- und Rückseite oder gib den Namen selbst ein.",
+  "productPhotoFront": "Vorderseite",
+  "productPhotoBack": "Rückseite",
+  "productPhotoFrontHint": "für den Namen des Produkts",
+  "productPhotoBackHint": "für Zubereitung und Zutaten",
+  "productPhotoNone": "Noch kein Foto",
+  "productPhotoRead": "Text erkannt ({count, plural, =1{1 Zeile} other{{count} Zeilen}})",
+  "@productPhotoRead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productPhotoOnlyCode": "Nur der Strichcode wurde erkannt",
+  "productFrontCamera": "Vorderseite fotografieren",
+  "productFrontGallery": "Vorderseite aus der Galerie wählen",
+  "productFrontRemove": "Erkannten Text der Vorderseite entfernen",
+  "productBackCamera": "Rückseite fotografieren",
+  "productBackGallery": "Rückseite aus der Galerie wählen",
+  "productBackRemove": "Erkannten Text der Rückseite entfernen",
+  "productPhotosTip": "Halte die Rückseite gerade und bei guter Beleuchtung: Dort steht die Zubereitung. Die Texterkennung läuft auf deinem Gerät, die Fotos werden nirgendwohin gesendet und nicht gespeichert.",
+  "productBarcodeInPhoto": "Strichcode im Foto erkannt: {code}",
+  "@productBarcodeInPhoto": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productNameLabel": "Name des Rezepts",
+  "productNameHint": "z. B. Maggi Fix für Tomaten-Bolognese",
+  "productStepsFound": "Zubereitung: {count, plural, =1{1 Schritt} other{{count} Schritte}} erkannt",
+  "@productStepsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productStepsMissing": "Keine Zubereitung erkannt. Fotografiere die Rückseite oder ergänze die Schritte im Editor.",
+  "productNeedsFound": "Zutaten, die du dazu brauchst: {count} erkannt",
+  "@productNeedsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productNeedsNone": "Keine zusätzlichen Zutaten erkannt. Du kannst sie im Editor ergänzen.",
+  "productCreate": "Rezept anlegen",
+  "productToPantry": "Packung in den Vorrat legen",
+  "productPantrySaved": "{name} liegt jetzt im Vorrat.",
+  "@productPantrySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productNothingYet": "Scanne einen Strichcode, fotografiere die Packung oder gib einen Namen ein.",
+  "productProgressLookup": "Produkt wird nachgeschlagen …",
+  "productProgressPhoto": "Foto wird gelesen …",
+  "productDraftMissingStep": "Zubereitung laut Packung. Schritte hier ergänzen.",
+  "productDraftServings": "Laut Packung für {count} Portionen.",
+  "@productDraftServings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productDraftIngredients": "Zutaten des Produkts: {text}",
+  "@productDraftIngredients": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "productDraftSourceOff": "Open Food Facts, Strichcode {code}",
+  "@productDraftSourceOff": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productDraftSourcePhoto": "Produktverpackung (Fotos)",
+  "productConsentTitle": "Produkt bei Open Food Facts nachschlagen?",
+  "productConsentMessage": "Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Es wird nur die Nummer übertragen, keine Fotos und keine Texte.",
+  "@productConsentMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "productConsentRemember": "Nicht mehr fragen",
+  "productConsentConfirm": "Nachschlagen",
+  "productErrorInvalidBarcode": "Die Nummer ist nicht gültig. Prüfe die Ziffern unter dem Strichcode (8 oder 13 Stellen).",
+  "productErrorOffline": "Keine Verbindung zu Open Food Facts. Prüfe dein Netz oder fotografiere stattdessen Vorder- und Rückseite.",
+  "productErrorTimeout": "Open Food Facts hat nicht rechtzeitig geantwortet. Versuche es noch einmal.",
+  "productErrorSecure": "Die sichere Verbindung zu Open Food Facts ist fehlgeschlagen. Prüfe Datum und Uhrzeit deines Geräts und das Netzwerk.",
+  "productErrorRateLimited": "Open Food Facts ist gerade überlastet. Versuche es in einer Minute noch einmal.",
+  "productErrorServer": "Open Food Facts meldet einen Fehler. Versuche es später noch einmal.",
+  "productErrorUnexpected": "Open Food Facts hat unerwartet geantwortet. Versuche es später noch einmal.",
+  "productBarcodeCamera": "Strichcode fotografieren",
+  "productBarcodeGallery": "Foto des Strichcodes aus der Galerie wählen",
+  "productBarcodeTip": "Halte die Kamera etwa 15 cm vor den Strichcode: scharf, gut beleuchtet und möglichst groß im Bild. Die Kamera bedient die Kamera-App deines Telefons, das Foto bleibt auf dem Gerät. Klappt es nicht, tippe die Nummer unter dem Strichcode ein.",
+  "productProgressBarcode": "Strichcode wird gelesen …",
+  "productErrorNoBarcode": "Im Foto wurde kein Strichcode erkannt. Versuche es noch einmal aus etwa 15 cm, scharf und gut beleuchtet, oder tippe die Nummer unter dem Strichcode ein."
+}

@@ -1,0 +1,205 @@
+{
+  "cookingScreenLabel": "Cooking mode",
+  "cookingStepOf": "Step {step} of {total}",
+  "@cookingStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingProgressLabel": "Cooking progress",
+  "cookingProgressValue": "{percent}%",
+  "@cookingProgressValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingMinimize": "Minimize – cooking continues",
+  "cookingMenuTooltip": "Cooking mode menu",
+  "cookingMenuServings": "Change servings",
+  "cookingMenuPause": "Pause cooking",
+  "cookingMenuResume": "Resume cooking",
+  "cookingMenuOverview": "Step overview",
+  "cookingMenuCancel": "End cooking",
+  "cookingQuickTapHint": "Tap for the next step",
+  "cookingNextStepSemantics": "Go to the next step",
+  "cookingLastStepHint": "Last step – tap “Done” below to finish.",
+  "cookingIngredientsTitle": "Ingredients for this step",
+  "cookingTimerTitle": "Timer",
+  "cookingTimerStart": "Start timer",
+  "cookingTimerPause": "Pause",
+  "cookingTimerResume": "Resume",
+  "cookingTimerReset": "Reset",
+  "cookingTimerPlusMinute": "+1 min",
+  "cookingTimerPlusMinuteSemantics": "Add one minute",
+  "cookingTimerRestart": "Restart",
+  "cookingTimerStatusIdle": "Ready",
+  "cookingTimerStatusRunning": "Running",
+  "cookingTimerStatusPaused": "Paused",
+  "cookingTimerStatusFinished": "Time is up",
+  "cookingTimerExpiredConfirm": "Time is up – confirm",
+  "cookingTimerRemaining": "Time left {time}",
+  "@cookingTimerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingTimerBarLabel": "Other timers",
+  "cookingTimerChipStep": "Step {step}",
+  "@cookingTimerChipStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingTimerChipJump": "Jump to step {step}",
+  "@cookingTimerChipJump": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPausedLabel": "Paused",
+  "cookingPausedTitle": "Cooking paused",
+  "cookingPausedMessage": "Running timers stand still until you resume.",
+  "cookingAlertTitle": "Timer finished!",
+  "cookingAlertMore": "{count, plural, =1{1 more timer is waiting for confirmation} other{{count} more timers are waiting for confirmation}}",
+  "@cookingAlertMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingAlertSemantics": "Timer finished. Step {step}: {text}",
+  "@cookingAlertSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTitle": "Steps",
+  "cookingOverviewDone": "Done",
+  "cookingOverviewCurrent": "Current step",
+  "cookingOverviewUpcoming": "Still to do",
+  "cookingOverviewTimerIdle": "Timer {duration}",
+  "@cookingOverviewTimerIdle": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerRunning": "Timer running · {time}",
+  "@cookingOverviewTimerRunning": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerPaused": "Timer paused · {time}",
+  "@cookingOverviewTimerPaused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingOverviewTimerFinished": "Timer finished",
+  "cookingServingsTitle": "Adjust amount",
+  "cookingServingsQuestion": "How much do you want to cook?",
+  "cookingServingsRecipeYield": "The recipe makes {amount}.",
+  "@cookingServingsRecipeYield": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingServingsLess": "Less",
+  "cookingServingsMore": "More",
+  "cookingServingsCurrent": "Amount: {amount}",
+  "@cookingServingsCurrent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingStartTitle": "Start cooking",
+  "cookingStartConfirm": "Start cooking",
+  "cookingNoStepsTitle": "No preparation steps",
+  "cookingNoStepsMessage": "“{recipe}” has no steps yet. Add the preparation to the recipe first, then you can cook step by step.",
+  "@cookingNoStepsMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingRunningTitle": "You are already cooking",
+  "cookingRunningMessage": "You are cooking “{current}” right now (step {step} of {total}). If you start “{recipe}” instead, the progress and timers of the running session are lost.",
+  "@cookingRunningMessage": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingRunningContinue": "Continue current",
+  "cookingRunningRestart": "Discard and start new",
+  "cookingCancelTitle": "End cooking?",
+  "cookingCancelMessage": "Progress and all timers of “{recipe}” are discarded. The recipe is not marked as cooked.",
+  "@cookingCancelMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingCancelConfirm": "End",
+  "cookingFinishTitle": "Enjoy your meal!",
+  "cookingFinishMessage": "“{recipe}” is done and has been marked as cooked.",
+  "@cookingFinishMessage": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      }
+    }
+  },
+  "cookingFinishBack": "Back to the app",
+  "cookingPantryUsed": "Pantry updated: {count, plural, =1{1 ingredient} other{{count} ingredients}} deducted.",
+  "@cookingPantryUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cookingPantryUndo": "Restore pantry",
+  "cookingPantryRestored": "Pantry restored."
+}

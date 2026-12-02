@@ -1,0 +1,79 @@
+{
+  "importTitle": "Rezept hinzufügen",
+  "importHubIntro": "Wie möchtest du dein Rezept erfassen? Egal welchen Weg du wählst: Du prüfst und bearbeitest das Ergebnis, bevor etwas gespeichert wird.",
+  "importTextTitle": "Text einfügen",
+  "importTextSubtitle": "Rezepttext eintippen oder aus der Zwischenablage einfügen.",
+  "importPdfTitle": "PDF-Datei",
+  "importPdfSubtitle": "Rezept aus einer PDF-Datei mit Text lesen.",
+  "importWebTitle": "Weblink",
+  "importWebSubtitle": "Rezeptseite aus dem Internet laden. Dieser Weg braucht eine Verbindung.",
+  "importPhotoTitle": "Foto",
+  "importPhotoSubtitle": "Rezept abfotografieren oder ein Bild aus der Galerie wählen.",
+  "importPhotoUnavailableShort": "Nicht verfügbar: Auf diesem Gerät steht keine Texterkennung bereit. Nutze Text, PDF oder die manuelle Eingabe.",
+  "importManualTitle": "Lieber selbst eintippen?",
+  "importManualMessage": "Du kannst jedes Rezept auch manuell erfassen.",
+  "importManualButton": "Rezept manuell erfassen",
+  "importAsText": "Als Text einfügen",
+  "importCancelled": "Import abgebrochen.",
+  "importProgressNote": "Das kann einen Moment dauern. Du kannst jederzeit abbrechen.",
+  "importProgressText": "Text wird gelesen …",
+  "importProgressPdf": "PDF wird gelesen …",
+  "importProgressWeb": "Webseite wird geladen …",
+  "importProgressPhoto": "Text im Foto wird erkannt …",
+  "importNothingFound": "Es wurde kein Rezept erkannt. Prüfe die Quelle oder erfasse das Rezept manuell.",
+  "importTextScreenTitle": "Text einfügen",
+  "importTextIntro": "Füge den Text eines Rezepts ein, zum Beispiel aus einer Nachricht, einer Notiz oder von einer Webseite. Name, Zutaten, Mengen, Schritte und Zeiten werden automatisch erkannt. Du prüfst alles, bevor es gespeichert wird.",
+  "importTextFieldLabel": "Rezepttext",
+  "importTextFieldHint": "Rezept hier einfügen oder eintippen …",
+  "importPasteClipboard": "Aus Zwischenablage einfügen",
+  "importClipboardEmpty": "Die Zwischenablage enthält keinen Text.",
+  "importTextAnalyze": "Rezept erkennen",
+  "importSourceLine": "Quelle: {source}",
+  "@importSourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "importFormatTitle": "So erkennt die App dein Rezept",
+  "importFormatBody": "Die erste Zeile ist der Rezeptname. Zutaten stehen zeilenweise unter „Zutaten“, die Schritte unter „Zubereitung“. Auch kopierter Webseiten-Text mit HTML wird erkannt.",
+  "importFormatExample": "Spaghetti Carbonara\nPortionen: 2\n\nZutaten\n200 g Spaghetti\n100 g Speck\n2 Eier\n\nZubereitung\n1. Spaghetti 10 Minuten kochen.\n2. Speck anbraten.\n3. Alles mit den Eiern vermengen.",
+  "importFormatUseExample": "Beispiel einsetzen",
+  "importPdfScreenTitle": "PDF importieren",
+  "importPdfIntro": "Wähle eine PDF-Datei mit einem Rezept. Der Text im PDF wird direkt auf deinem Gerät gelesen. Du prüfst das Ergebnis, bevor es gespeichert wird.",
+  "importPdfPick": "PDF-Datei wählen",
+  "importPdfScanHint": "Gescannte PDFs bestehen oft nur aus Bildern und enthalten keinen Text. Dafür eignet sich der Foto-Import.",
+  "importPdfToPhoto": "Stattdessen Foto-Import",
+  "importWebScreenTitle": "Weblink importieren",
+  "importWebIntro": "Gib die Adresse einer Rezeptseite ein. Die Seite wird nur auf deinen Wunsch aus dem Internet geladen. Du prüfst das Ergebnis, bevor es gespeichert wird.",
+  "importWebFieldLabel": "Webadresse",
+  "importWebFieldHint": "https://www.beispiel.de/rezept",
+  "importWebLoad": "Rezept laden",
+  "importWebOfflineNote": "Dieser Weg braucht Internet. Es wird nur die Anfrage an die Webseite gesendet, es gibt keinen eigenen Server. Ohne Verbindung kopierst du den Text der Seite und fügst ihn als Text ein.",
+  "importConsentTitle": "Webseite aus dem Internet laden?",
+  "importConsentMessage": "Die Seite {host} wird aus dem Internet geladen. Dabei wird nur die Anfrage an die Webseite gesendet. Aus der App werden keine Daten übertragen.",
+  "@importConsentMessage": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "importConsentRemember": "Nicht mehr fragen",
+  "importConsentConfirm": "Seite laden",
+  "importPhotoScreenTitle": "Foto importieren",
+  "importPhotoIntro": "Fotografiere ein Rezept aus einem Kochbuch oder einer Zeitschrift, oder wähle ein Bild aus der Galerie. Du prüfst das erkannte Rezept, bevor es gespeichert wird.",
+  "importPhotoPrivacy": "Die Texterkennung läuft vollständig auf deinem Gerät. Das Foto wird nirgendwohin gesendet und nicht als Rezeptbild gespeichert.",
+  "importPhotoCamera": "Foto aufnehmen",
+  "importPhotoGallery": "Aus Galerie wählen",
+  "importPhotoTipsTitle": "Tipps für ein gutes Ergebnis",
+  "importPhotoTip1": "Gute Beleuchtung ohne Schatten und Spiegelungen.",
+  "importPhotoTip2": "Die Seite gerade und flach halten.",
+  "importPhotoTip3": "Nah genug herangehen, sodass der Text das Bild füllt.",
+  "importPhotoTip4": "Ein Rezept pro Foto.",
+  "importPhotoErrorTip": "Tipp: Mache ein schärferes Foto bei guter Beleuchtung und halte die Seite gerade.",
+  "importPhotoUnavailableBody": "Auf diesem Gerät steht keine Texterkennung bereit. Du kannst das Rezept stattdessen als Text einfügen oder manuell erfassen.",
+  "importFileTitle": "Rezeptdatei",
+  "importFileSubtitle": "Rezepte aus einer neXart-cook-Datei übernehmen (nexartcook-recipes.json)."
+}

@@ -1,0 +1,85 @@
+{
+  "householdNameLabel": "Name des Haushalts",
+  "householdRenameTooltip": "Haushalt umbenennen",
+  "householdRenameTitle": "Haushalt umbenennen",
+  "householdNameRequired": "Bitte gib einen Namen ein.",
+  "householdPersonsTitle": "Personen",
+  "householdAddPerson": "Person hinzufügen",
+  "householdEditPerson": "Person bearbeiten",
+  "householdEmptyTitle": "Lege die Personen an, die mitessen",
+  "householdEmptyMessage": "Mit Personen kannst du Mahlzeiten zuordnen, auch verschiedene Rezepte für verschiedene Leute am selben Tisch.",
+  "householdPersonName": "Name",
+  "householdPersonNameRequired": "Bitte gib einen Namen ein.",
+  "householdPhotoTitle": "Foto",
+  "householdPhotoCamera": "Kamera",
+  "householdPhotoGallery": "Galerie",
+  "householdPhotoRemove": "Foto entfernen",
+  "householdDietsTitle": "Ernährungsform",
+  "householdDietsHelp": "Mehrfachauswahl möglich.",
+  "householdRestrictionsTitle": "Einschränkungen",
+  "householdRestrictionsHelp": "Zum Beispiel Allergien oder Zutaten, die jemand nicht isst.",
+  "householdRestrictionsHint": "z. B. Erdnüsse",
+  "householdRestrictionAdd": "Einschränkung hinzufügen",
+  "householdTagsTitle": "Tags",
+  "householdTagsHint": "z. B. Eltern",
+  "householdTagAdd": "Tag hinzufügen",
+  "householdChipRemove": "„{label}“ entfernen",
+  "@householdChipRemove": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "householdActiveTitle": "Aktiv",
+  "householdActiveHelp": "Aktive Personen werden bei neuen Mahlzeiten automatisch vorausgewählt.",
+  "householdStatusActive": "Aktiv",
+  "householdStatusInactive": "Inaktiv",
+  "householdActiveSwitchLabel": "{name} aktiv",
+  "@householdActiveSwitchLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdPersonSemantics": "{name}, {status}",
+  "@householdPersonSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "householdPersonEditHint": "Tippen, um die Person zu bearbeiten",
+  "householdNoDetails": "Keine Angaben",
+  "householdDeletePerson": "Person löschen",
+  "householdDeleteTitle": "{name} löschen?",
+  "@householdDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdDeleteMessage": "{name} wird auch aus allen geplanten Mahlzeiten entfernt. Die Mahlzeiten und Rezepte selbst bleiben erhalten.",
+  "@householdDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdDeletedSnack": "{name} wurde gelöscht.",
+  "@householdDeletedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdSaveFailed": "Die Person konnte nicht gespeichert werden."
+}

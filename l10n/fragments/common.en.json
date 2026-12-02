@@ -1,0 +1,155 @@
+{
+  "appName": "neXart cook",
+  "navRecipes": "Recipes",
+  "navPlan": "Week plan",
+  "navShopping": "Shopping",
+  "navHousehold": "Household",
+  "navSettings": "Settings",
+  "actionSave": "Save",
+  "actionCancel": "Cancel",
+  "actionDelete": "Delete",
+  "actionEdit": "Edit",
+  "actionClose": "Close",
+  "actionOk": "OK",
+  "actionBack": "Back",
+  "actionNext": "Next",
+  "actionAdd": "Add",
+  "actionDone": "Done",
+  "actionRetry": "Try again",
+  "actionShare": "Share",
+  "actionContinue": "Continue",
+  "actionUndo": "Undo",
+  "actionSearch": "Search",
+  "actionRemove": "Remove",
+  "actionApply": "Apply",
+  "actionReset": "Reset",
+  "actionCopy": "Copy",
+  "actionOpen": "Open",
+  "actionImport": "Import",
+  "actionExport": "Export",
+  "actionConfirm": "Confirm",
+  "actionYes": "Yes",
+  "actionNo": "No",
+  "actionSelect": "Select",
+  "actionMore": "More",
+  "actionClear": "Clear",
+  "actionPaste": "Paste",
+  "actionDiscard": "Discard",
+  "commonLoading": "Loading …",
+  "commonOptional": "optional",
+  "commonNone": "None",
+  "commonAll": "All",
+  "commonToday": "Today",
+  "commonTomorrow": "Tomorrow",
+  "commonYesterday": "Yesterday",
+  "commonUnsavedChangesTitle": "Discard changes?",
+  "commonUnsavedChangesMessage": "You have unsaved changes. If you leave this page, they will be lost.",
+  "commonKeepEditing": "Keep editing",
+  "commonDiscardChanges": "Discard",
+  "commonSavedSnack": "Saved.",
+  "commonDeletedSnack": "Deleted.",
+  "commonCopiedSnack": "Copied to clipboard.",
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationSeconds": "{seconds} s",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "durationClock": "{time}",
+  "@durationClock": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "description": "Countdown im Format MM:SS oder H:MM:SS"
+  },
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorStorage": "The data could not be saved. Please check your free storage and try again.",
+  "errorStorageFull": "Your device storage is full. Please free up some space and try again.",
+  "errorDatabaseTooNew": "The stored data comes from a newer version of neXart cook. Please update the app.",
+  "errorDatabaseOpen": "The data could not be opened. Restart the app. If the problem persists, restore a backup.",
+  "errorImage": "The image could not be processed. Please choose a different image.",
+  "errorFileRead": "The file could not be read.",
+  "errorFileTooLarge": "The file is too large.",
+  "errorBackupUnreadable": "The backup file is damaged or incomplete and cannot be read.",
+  "errorBackupNotABackup": "This file is not a neXart cook backup.",
+  "errorBackupUnsupportedVersion": "This backup comes from an unsupported version. Please update the app.",
+  "errorBackupPasswordRequired": "This backup is encrypted. Please enter the password.",
+  "errorBackupWrongPassword": "The password is wrong, or the backup has been modified.",
+  "errorBackupInvalidData": "The backup contains invalid or inconsistent data. Nothing was changed.",
+  "errorExchangeUnreadable": "The recipe file cannot be read.",
+  "errorExchangeNotARecipeFile": "This file does not contain neXart cook recipes.",
+  "errorExchangeUnsupportedVersion": "This recipe file comes from an unsupported version.",
+  "errorExchangeEncrypted": "Encrypted files are only supported for backups. Please import them under Settings > Backup.",
+  "errorWebOffline": "No internet connection. You can paste the recipe as text or enter it manually instead.",
+  "errorWebTimeout": "The website is not responding. Please try again later.",
+  "errorWebInvalidUrl": "That is not a valid web address.",
+  "errorWebHttp": "The website could not be loaded (error {code}).",
+  "@errorWebHttp": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "errorWebTooLarge": "The website is too large to import.",
+  "errorWebNotHtml": "There is no web page at this address.",
+  "errorWebSecure": "The secure connection to the website failed.",
+  "errorPdfEncrypted": "This PDF is password protected and cannot be read.",
+  "errorPdfNoText": "No text was found in this PDF. It probably consists of images only. Take a photo of the recipe instead.",
+  "errorPdfInvalid": "This file is not a readable PDF.",
+  "errorOcrUnavailable": "Text recognition is not available on this device.",
+  "errorOcrFailed": "Text recognition failed. Please try again with a sharper photo.",
+  "errorOcrNoText": "No text was recognized in the photo.",
+  "errorImportEmpty": "No text to import was found.",
+  "errorRecipeInvalid": "The recipe contains errors and cannot be saved like this.",
+  "shellResumeCooking": "Resume cooking",
+  "shellResumeCookingSubtitle": "{recipe} · step {step} of {total}",
+  "@shellResumeCookingSubtitle": {
+    "placeholders": {
+      "recipe": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shellStartupError": "neXart cook could not be started.",
+  "semanticsTimerTape": "Tape decoration",
+  "navHome": "Home",
+  "navMore": "More"
+}
