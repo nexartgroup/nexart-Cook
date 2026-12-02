@@ -1,9 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- INTERNET is used only for things the user starts explicitly: the web recipe import (one
          HTTPS request for the entered URL), looking up a product by its barcode at Open Food Facts
-         (only the number is sent, after the user agreed) and handing the shopping list to the
-         user's own Bring! account (api.getbring.com). There is no background network traffic, no
-         analytics and no tracking. All other data (recipes, photos, OCR) stays on the device.
+         (only the number is sent, after the user agreed), handing the shopping list to the user's
+         own Bring! account (api.getbring.com) and the encrypted sync with another phone in the
+         same Wi-Fi (only while the sync screen waits or connects). There is no background network
+         traffic, no analytics and no tracking. All other data (recipes, photos, OCR) stays on the
+         device.
 
          There is deliberately NO CAMERA permission: image_picker hands photo capture over to the
          system camera app via an intent, so this app never accesses the camera itself. Barcodes

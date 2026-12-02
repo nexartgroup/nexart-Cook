@@ -4143,4 +4143,155 @@ class AppLocalizationsDe extends AppLocalizations {
   String pantryLeftoversInPlan(String names) {
     return 'Schon eingeplant: $names';
   }
+
+  @override
+  String get syncTitle => 'Abgleich im WLAN';
+
+  @override
+  String get syncSubtitle => 'Mit einem anderen Handy im Haushalt';
+
+  @override
+  String get syncIntro =>
+      'Gleicht Rezepte, Wochenplan, Einkauf, Vorrat und Personen mit einem anderen Handy ab. Beide müssen im selben WLAN sein; nichts geht ins Internet.';
+
+  @override
+  String get syncDeviceName => 'Name dieses Handys';
+
+  @override
+  String get syncWait => 'Auf das andere Handy warten';
+
+  @override
+  String get syncWaitHint => 'Auf einem der beiden Handys.';
+
+  @override
+  String get syncJoin => 'Mit wartendem Handy verbinden';
+
+  @override
+  String get syncJoinHint => 'Auf dem anderen Handy.';
+
+  @override
+  String get syncRules =>
+      'Beim ersten Mal wird alles zusammengelegt. Danach wandern Änderungen und Löschungen mit. Wurde dasselbe auf beiden geändert, gilt beim Rezept die neuere Fassung, sonst im Zweifel das wartende Handy. Einstellungen bleiben auf jedem Handy.';
+
+  @override
+  String get syncWaiting => 'Warte auf das andere Handy …';
+
+  @override
+  String get syncWaitingHint =>
+      'Wähle dort „Mit wartendem Handy verbinden“. Erscheint dieses Handy dort nicht, tippe dort diese Adresse ein:';
+
+  @override
+  String get syncNoAddress => 'Keine WLAN-Adresse gefunden. Ist das WLAN an?';
+
+  @override
+  String get syncSearching => 'Suche wartende Handys …';
+
+  @override
+  String get syncUnnamed => 'Handy';
+
+  @override
+  String get syncManualLabel => 'Adresse des anderen Handys';
+
+  @override
+  String get syncAddressError =>
+      'Gib die Adresse so ein, wie sie das andere Handy zeigt, z. B. 192.168.1.23.';
+
+  @override
+  String get syncConnect => 'Verbinden';
+
+  @override
+  String get syncConnecting => 'Verbinde …';
+
+  @override
+  String get syncCompare => 'Zeigt das andere Handy dieselbe Zahl?';
+
+  @override
+  String get syncCompareHint =>
+      'Nur wenn die Zahlen gleich sind, hört niemand mit.';
+
+  @override
+  String get syncCompareYes => 'Ja, abgleichen';
+
+  @override
+  String get syncCompareNo => 'Nein, abbrechen';
+
+  @override
+  String get syncWaitingConfirm =>
+      'Warte auf die Bestätigung am anderen Handy …';
+
+  @override
+  String get syncRunning => 'Gleiche ab …';
+
+  @override
+  String syncDone(String name) {
+    return 'Abgeglichen mit $name.';
+  }
+
+  @override
+  String get syncNoChanges => 'Auf diesem Handy hat sich nichts geändert.';
+
+  @override
+  String get syncChangesHere => 'Auf diesem Handy:';
+
+  @override
+  String syncAdded(int count) {
+    return '$count neu';
+  }
+
+  @override
+  String syncChanged(int count) {
+    return '$count geändert';
+  }
+
+  @override
+  String syncRemoved(int count) {
+    return '$count entfernt';
+  }
+
+  @override
+  String get syncKindCategories => 'Warengruppen';
+
+  @override
+  String get syncKindPersons => 'Personen';
+
+  @override
+  String get syncKindRecipes => 'Rezepte';
+
+  @override
+  String get syncKindMeals => 'Mahlzeiten';
+
+  @override
+  String get syncKindShopping => 'Einkaufsartikel';
+
+  @override
+  String get syncKindChecks => 'Abgehakt';
+
+  @override
+  String get syncKindPantry => 'Vorrat';
+
+  @override
+  String get syncErrorUnreachable =>
+      'Das andere Handy ist nicht erreichbar. Sind beide im selben WLAN, und wartet es noch?';
+
+  @override
+  String get syncErrorLost =>
+      'Die Verbindung ist abgebrochen. Starte den Abgleich einfach noch einmal.';
+
+  @override
+  String get syncErrorCancelled => 'Das andere Handy hat abgebrochen.';
+
+  @override
+  String get syncErrorTimeout =>
+      'Das andere Handy hat zu lange nicht geantwortet.';
+
+  @override
+  String get syncErrorProtocol =>
+      'Die Gegenstelle versteht diesen Abgleich nicht. Haben beide Handys dieselbe Version von neXart cook?';
+
+  @override
+  String get syncErrorData =>
+      'Die Daten ließen sich nicht zusammenführen. Auf diesem Handy wurde nichts geändert.';
+
+  @override
+  String get syncErrorFailed => 'Der Abgleich hat nicht geklappt.';
 }

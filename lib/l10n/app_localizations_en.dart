@@ -4126,4 +4126,154 @@ class AppLocalizationsEn extends AppLocalizations {
   String pantryLeftoversInPlan(String names) {
     return 'Already planned: $names';
   }
+
+  @override
+  String get syncTitle => 'Wi-Fi sync';
+
+  @override
+  String get syncSubtitle => 'With another phone in your household';
+
+  @override
+  String get syncIntro =>
+      'Syncs recipes, the week plan, shopping, pantry and people with another phone. Both must be on the same Wi-Fi; nothing goes to the internet.';
+
+  @override
+  String get syncDeviceName => 'Name of this phone';
+
+  @override
+  String get syncWait => 'Wait for the other phone';
+
+  @override
+  String get syncWaitHint => 'On one of the two phones.';
+
+  @override
+  String get syncJoin => 'Connect to the waiting phone';
+
+  @override
+  String get syncJoinHint => 'On the other phone.';
+
+  @override
+  String get syncRules =>
+      'The first time everything is combined. After that, changes and deletions travel along. If both changed the same thing, the newer recipe wins, otherwise the waiting phone when in doubt. Settings stay on each phone.';
+
+  @override
+  String get syncWaiting => 'Waiting for the other phone …';
+
+  @override
+  String get syncWaitingHint =>
+      'Choose “Connect to the waiting phone” there. If this phone does not appear, type this address there:';
+
+  @override
+  String get syncNoAddress => 'No Wi-Fi address found. Is Wi-Fi on?';
+
+  @override
+  String get syncSearching => 'Looking for waiting phones …';
+
+  @override
+  String get syncUnnamed => 'Phone';
+
+  @override
+  String get syncManualLabel => 'Address of the other phone';
+
+  @override
+  String get syncAddressError =>
+      'Enter the address as shown on the other phone, e.g. 192.168.1.23.';
+
+  @override
+  String get syncConnect => 'Connect';
+
+  @override
+  String get syncConnecting => 'Connecting …';
+
+  @override
+  String get syncCompare => 'Does the other phone show the same number?';
+
+  @override
+  String get syncCompareHint =>
+      'Only if the numbers match is nobody listening in.';
+
+  @override
+  String get syncCompareYes => 'Yes, sync';
+
+  @override
+  String get syncCompareNo => 'No, cancel';
+
+  @override
+  String get syncWaitingConfirm =>
+      'Waiting for confirmation on the other phone …';
+
+  @override
+  String get syncRunning => 'Syncing …';
+
+  @override
+  String syncDone(String name) {
+    return 'Synced with $name.';
+  }
+
+  @override
+  String get syncNoChanges => 'Nothing changed on this phone.';
+
+  @override
+  String get syncChangesHere => 'On this phone:';
+
+  @override
+  String syncAdded(int count) {
+    return '$count new';
+  }
+
+  @override
+  String syncChanged(int count) {
+    return '$count changed';
+  }
+
+  @override
+  String syncRemoved(int count) {
+    return '$count removed';
+  }
+
+  @override
+  String get syncKindCategories => 'Categories';
+
+  @override
+  String get syncKindPersons => 'People';
+
+  @override
+  String get syncKindRecipes => 'Recipes';
+
+  @override
+  String get syncKindMeals => 'Meals';
+
+  @override
+  String get syncKindShopping => 'Shopping items';
+
+  @override
+  String get syncKindChecks => 'Ticked';
+
+  @override
+  String get syncKindPantry => 'Pantry';
+
+  @override
+  String get syncErrorUnreachable =>
+      'The other phone cannot be reached. Are both on the same Wi-Fi, and is it still waiting?';
+
+  @override
+  String get syncErrorLost =>
+      'The connection was lost. Just start the sync again.';
+
+  @override
+  String get syncErrorCancelled => 'The other phone cancelled.';
+
+  @override
+  String get syncErrorTimeout => 'The other phone did not answer in time.';
+
+  @override
+  String get syncErrorProtocol =>
+      'The other side does not understand this sync. Do both phones run the same version of neXart cook?';
+
+  @override
+  String get syncErrorData =>
+      'The data could not be combined. Nothing was changed on this phone.';
+
+  @override
+  String get syncErrorFailed => 'The sync did not work.';
 }

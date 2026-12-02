@@ -6646,6 +6646,270 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Schon eingeplant: {names}'**
   String pantryLeftoversInPlan(String names);
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgleich im WLAN'**
+  String get syncTitle;
+
+  /// No description provided for @syncSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit einem anderen Handy im Haushalt'**
+  String get syncSubtitle;
+
+  /// No description provided for @syncIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleicht Rezepte, Wochenplan, Einkauf, Vorrat und Personen mit einem anderen Handy ab. Beide müssen im selben WLAN sein; nichts geht ins Internet.'**
+  String get syncIntro;
+
+  /// No description provided for @syncDeviceName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name dieses Handys'**
+  String get syncDeviceName;
+
+  /// No description provided for @syncWait.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf das andere Handy warten'**
+  String get syncWait;
+
+  /// No description provided for @syncWaitHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf einem der beiden Handys.'**
+  String get syncWaitHint;
+
+  /// No description provided for @syncJoin.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit wartendem Handy verbinden'**
+  String get syncJoin;
+
+  /// No description provided for @syncJoinHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem anderen Handy.'**
+  String get syncJoinHint;
+
+  /// No description provided for @syncRules.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim ersten Mal wird alles zusammengelegt. Danach wandern Änderungen und Löschungen mit. Wurde dasselbe auf beiden geändert, gilt beim Rezept die neuere Fassung, sonst im Zweifel das wartende Handy. Einstellungen bleiben auf jedem Handy.'**
+  String get syncRules;
+
+  /// No description provided for @syncWaiting.
+  ///
+  /// In de, this message translates to:
+  /// **'Warte auf das andere Handy …'**
+  String get syncWaiting;
+
+  /// No description provided for @syncWaitingHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle dort „Mit wartendem Handy verbinden“. Erscheint dieses Handy dort nicht, tippe dort diese Adresse ein:'**
+  String get syncWaitingHint;
+
+  /// No description provided for @syncNoAddress.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine WLAN-Adresse gefunden. Ist das WLAN an?'**
+  String get syncNoAddress;
+
+  /// No description provided for @syncSearching.
+  ///
+  /// In de, this message translates to:
+  /// **'Suche wartende Handys …'**
+  String get syncSearching;
+
+  /// No description provided for @syncUnnamed.
+  ///
+  /// In de, this message translates to:
+  /// **'Handy'**
+  String get syncUnnamed;
+
+  /// No description provided for @syncManualLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Adresse des anderen Handys'**
+  String get syncManualLabel;
+
+  /// No description provided for @syncAddressError.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib die Adresse so ein, wie sie das andere Handy zeigt, z. B. 192.168.1.23.'**
+  String get syncAddressError;
+
+  /// No description provided for @syncConnect.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get syncConnect;
+
+  /// No description provided for @syncConnecting.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinde …'**
+  String get syncConnecting;
+
+  /// No description provided for @syncCompare.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigt das andere Handy dieselbe Zahl?'**
+  String get syncCompare;
+
+  /// No description provided for @syncCompareHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur wenn die Zahlen gleich sind, hört niemand mit.'**
+  String get syncCompareHint;
+
+  /// No description provided for @syncCompareYes.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, abgleichen'**
+  String get syncCompareYes;
+
+  /// No description provided for @syncCompareNo.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein, abbrechen'**
+  String get syncCompareNo;
+
+  /// No description provided for @syncWaitingConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Warte auf die Bestätigung am anderen Handy …'**
+  String get syncWaitingConfirm;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleiche ab …'**
+  String get syncRunning;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgeglichen mit {name}.'**
+  String syncDone(String name);
+
+  /// No description provided for @syncNoChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Handy hat sich nichts geändert.'**
+  String get syncNoChanges;
+
+  /// No description provided for @syncChangesHere.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf diesem Handy:'**
+  String get syncChangesHere;
+
+  /// No description provided for @syncAdded.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} neu'**
+  String syncAdded(int count);
+
+  /// No description provided for @syncChanged.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} geändert'**
+  String syncChanged(int count);
+
+  /// No description provided for @syncRemoved.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} entfernt'**
+  String syncRemoved(int count);
+
+  /// No description provided for @syncKindCategories.
+  ///
+  /// In de, this message translates to:
+  /// **'Warengruppen'**
+  String get syncKindCategories;
+
+  /// No description provided for @syncKindPersons.
+  ///
+  /// In de, this message translates to:
+  /// **'Personen'**
+  String get syncKindPersons;
+
+  /// No description provided for @syncKindRecipes.
+  ///
+  /// In de, this message translates to:
+  /// **'Rezepte'**
+  String get syncKindRecipes;
+
+  /// No description provided for @syncKindMeals.
+  ///
+  /// In de, this message translates to:
+  /// **'Mahlzeiten'**
+  String get syncKindMeals;
+
+  /// No description provided for @syncKindShopping.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufsartikel'**
+  String get syncKindShopping;
+
+  /// No description provided for @syncKindChecks.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgehakt'**
+  String get syncKindChecks;
+
+  /// No description provided for @syncKindPantry.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorrat'**
+  String get syncKindPantry;
+
+  /// No description provided for @syncErrorUnreachable.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Handy ist nicht erreichbar. Sind beide im selben WLAN, und wartet es noch?'**
+  String get syncErrorUnreachable;
+
+  /// No description provided for @syncErrorLost.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Verbindung ist abgebrochen. Starte den Abgleich einfach noch einmal.'**
+  String get syncErrorLost;
+
+  /// No description provided for @syncErrorCancelled.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Handy hat abgebrochen.'**
+  String get syncErrorCancelled;
+
+  /// No description provided for @syncErrorTimeout.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Handy hat zu lange nicht geantwortet.'**
+  String get syncErrorTimeout;
+
+  /// No description provided for @syncErrorProtocol.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Gegenstelle versteht diesen Abgleich nicht. Haben beide Handys dieselbe Version von neXart cook?'**
+  String get syncErrorProtocol;
+
+  /// No description provided for @syncErrorData.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Daten ließen sich nicht zusammenführen. Auf diesem Handy wurde nichts geändert.'**
+  String get syncErrorData;
+
+  /// No description provided for @syncErrorFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Abgleich hat nicht geklappt.'**
+  String get syncErrorFailed;
 }
 
 class _AppLocalizationsDelegate

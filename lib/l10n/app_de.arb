@@ -2679,5 +2679,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "syncTitle": "Abgleich im WLAN",
+  "syncSubtitle": "Mit einem anderen Handy im Haushalt",
+  "syncIntro": "Gleicht Rezepte, Wochenplan, Einkauf, Vorrat und Personen mit einem anderen Handy ab. Beide müssen im selben WLAN sein; nichts geht ins Internet.",
+  "syncDeviceName": "Name dieses Handys",
+  "syncWait": "Auf das andere Handy warten",
+  "syncWaitHint": "Auf einem der beiden Handys.",
+  "syncJoin": "Mit wartendem Handy verbinden",
+  "syncJoinHint": "Auf dem anderen Handy.",
+  "syncRules": "Beim ersten Mal wird alles zusammengelegt. Danach wandern Änderungen und Löschungen mit. Wurde dasselbe auf beiden geändert, gilt beim Rezept die neuere Fassung, sonst im Zweifel das wartende Handy. Einstellungen bleiben auf jedem Handy.",
+  "syncWaiting": "Warte auf das andere Handy …",
+  "syncWaitingHint": "Wähle dort „Mit wartendem Handy verbinden“. Erscheint dieses Handy dort nicht, tippe dort diese Adresse ein:",
+  "syncNoAddress": "Keine WLAN-Adresse gefunden. Ist das WLAN an?",
+  "syncSearching": "Suche wartende Handys …",
+  "syncUnnamed": "Handy",
+  "syncManualLabel": "Adresse des anderen Handys",
+  "syncAddressError": "Gib die Adresse so ein, wie sie das andere Handy zeigt, z. B. 192.168.1.23.",
+  "syncConnect": "Verbinden",
+  "syncConnecting": "Verbinde …",
+  "syncCompare": "Zeigt das andere Handy dieselbe Zahl?",
+  "syncCompareHint": "Nur wenn die Zahlen gleich sind, hört niemand mit.",
+  "syncCompareYes": "Ja, abgleichen",
+  "syncCompareNo": "Nein, abbrechen",
+  "syncWaitingConfirm": "Warte auf die Bestätigung am anderen Handy …",
+  "syncRunning": "Gleiche ab …",
+  "syncDone": "Abgeglichen mit {name}.",
+  "@syncDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNoChanges": "Auf diesem Handy hat sich nichts geändert.",
+  "syncChangesHere": "Auf diesem Handy:",
+  "syncAdded": "{count} neu",
+  "@syncAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncChanged": "{count} geändert",
+  "@syncChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRemoved": "{count} entfernt",
+  "@syncRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncKindCategories": "Warengruppen",
+  "syncKindPersons": "Personen",
+  "syncKindRecipes": "Rezepte",
+  "syncKindMeals": "Mahlzeiten",
+  "syncKindShopping": "Einkaufsartikel",
+  "syncKindChecks": "Abgehakt",
+  "syncKindPantry": "Vorrat",
+  "syncErrorUnreachable": "Das andere Handy ist nicht erreichbar. Sind beide im selben WLAN, und wartet es noch?",
+  "syncErrorLost": "Die Verbindung ist abgebrochen. Starte den Abgleich einfach noch einmal.",
+  "syncErrorCancelled": "Das andere Handy hat abgebrochen.",
+  "syncErrorTimeout": "Das andere Handy hat zu lange nicht geantwortet.",
+  "syncErrorProtocol": "Die Gegenstelle versteht diesen Abgleich nicht. Haben beide Handys dieselbe Version von neXart cook?",
+  "syncErrorData": "Die Daten ließen sich nicht zusammenführen. Auf diesem Handy wurde nichts geändert.",
+  "syncErrorFailed": "Der Abgleich hat nicht geklappt."
 }

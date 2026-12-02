@@ -13,6 +13,8 @@ import 'package:nexart_cook/data/services/platform_services.dart';
 import 'package:nexart_cook/data/services/product_lookup.dart';
 import 'package:nexart_cook/data/services/product_search.dart';
 import 'package:nexart_cook/data/services/web_fetcher.dart';
+import 'package:nexart_cook/data/sync/sync_link.dart';
+import 'package:nexart_cook/data/sync/sync_network.dart';
 import 'package:nexart_cook/domain/backup/auto_backup.dart';
 import 'package:nexart_cook/domain/products/online_photo.dart';
 import 'package:nexart_cook/domain/products/product_info.dart';
@@ -378,4 +380,89 @@ class FakeIncomingFiles implements IncomingFiles {
   @override
   Future<IncomingFile?> take() async =>
       queue.isEmpty ? null : queue.removeAt(0);
+}
+
+/// Netz im Arbeitsspeicher: wartende Handys sind sofort erreichbar.
+class MemorySyncNetwork implements SyncNetwork {
+  final List<MemorySyncServer> servers = <MemorySyncServer>[];
+
+  /// Was die Suche findet, zusätzlich zu den wartenden Handys hier.
+  final List<SyncAddress> others = <SyncAddress>[];
+
+  /// Ein anderes Netz, das mitbenutzt wird (das zweite Handy).
+  MemorySyncNetwork? peer;
+
+  @override
+  Future<SyncServer> serve(String name) async {
+    final server = MemorySyncServer(name, 47632 + servers.length);
+    servers.add(server);
+    return server;
+  }
+
+  @override
+  Future<SyncLink> connect(SyncAddress address) async {
+    for (final server in <MemorySyncServer>[...?peer?.servers, ...servers]) {
+      if (server.port == address.port && !server.closed) {
+        final (near, far) = memoryLinks();
+        server._incoming.add(far);
+        return near;
+      }
+    }
+    throw const SyncException(SyncError.unreachable);
+  }
+
+  @override
+  Stream<List<SyncAddress>> discover() =>
+      Stream<List<SyncAddress>>.value(<SyncAddress>[
+        for (final server in <MemorySyncServer>[...?peer?.servers, ...servers])
+          if (!server.closed)
+            SyncAddress(
+              host: '192.168.1.20',
+              port: server.port,
+              name: server.name,
+            ),
+        ...others,
+      ]);
+}
+
+class MemorySyncServer implements SyncServer {
+  MemorySyncServer(this.name, this.port);
+
+  final String name;
+  final StreamController<SyncLink> _incoming = StreamController<SyncLink>();
+  bool closed = false;
+
+  @override
+  final int port;
+
+  @override
+  List<String> get addresses => const <String>['192.168.1.20'];
+
+  @override
+  Stream<SyncLink> get connections => _incoming.stream;
+
+  @override
+  Future<void> close() async {
+    closed = true;
+    unawaited(_incoming.close());
+  }
+}
+
+/// Zwei verbundene Enden im Speicher.
+(SyncLink, SyncLink) memoryLinks() {
+  final toA = StreamController<List<int>>();
+  final toB = StreamController<List<int>>();
+  FramedSyncLink end(
+    StreamController<List<int>> input,
+    StreamController<List<int>> output,
+  ) => FramedSyncLink(
+    input: input.stream,
+    write: (bytes) async {
+      if (!output.isClosed) output.add(bytes);
+    },
+    close: () async {
+      if (!output.isClosed) unawaited(output.close());
+    },
+  );
+  return (end(toA, toB), end(toB, toA));
 }

@@ -2679,5 +2679,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "syncTitle": "Wi-Fi sync",
+  "syncSubtitle": "With another phone in your household",
+  "syncIntro": "Syncs recipes, the week plan, shopping, pantry and people with another phone. Both must be on the same Wi-Fi; nothing goes to the internet.",
+  "syncDeviceName": "Name of this phone",
+  "syncWait": "Wait for the other phone",
+  "syncWaitHint": "On one of the two phones.",
+  "syncJoin": "Connect to the waiting phone",
+  "syncJoinHint": "On the other phone.",
+  "syncRules": "The first time everything is combined. After that, changes and deletions travel along. If both changed the same thing, the newer recipe wins, otherwise the waiting phone when in doubt. Settings stay on each phone.",
+  "syncWaiting": "Waiting for the other phone …",
+  "syncWaitingHint": "Choose “Connect to the waiting phone” there. If this phone does not appear, type this address there:",
+  "syncNoAddress": "No Wi-Fi address found. Is Wi-Fi on?",
+  "syncSearching": "Looking for waiting phones …",
+  "syncUnnamed": "Phone",
+  "syncManualLabel": "Address of the other phone",
+  "syncAddressError": "Enter the address as shown on the other phone, e.g. 192.168.1.23.",
+  "syncConnect": "Connect",
+  "syncConnecting": "Connecting …",
+  "syncCompare": "Does the other phone show the same number?",
+  "syncCompareHint": "Only if the numbers match is nobody listening in.",
+  "syncCompareYes": "Yes, sync",
+  "syncCompareNo": "No, cancel",
+  "syncWaitingConfirm": "Waiting for confirmation on the other phone …",
+  "syncRunning": "Syncing …",
+  "syncDone": "Synced with {name}.",
+  "@syncDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNoChanges": "Nothing changed on this phone.",
+  "syncChangesHere": "On this phone:",
+  "syncAdded": "{count} new",
+  "@syncAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncChanged": "{count} changed",
+  "@syncChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRemoved": "{count} removed",
+  "@syncRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncKindCategories": "Categories",
+  "syncKindPersons": "People",
+  "syncKindRecipes": "Recipes",
+  "syncKindMeals": "Meals",
+  "syncKindShopping": "Shopping items",
+  "syncKindChecks": "Ticked",
+  "syncKindPantry": "Pantry",
+  "syncErrorUnreachable": "The other phone cannot be reached. Are both on the same Wi-Fi, and is it still waiting?",
+  "syncErrorLost": "The connection was lost. Just start the sync again.",
+  "syncErrorCancelled": "The other phone cancelled.",
+  "syncErrorTimeout": "The other phone did not answer in time.",
+  "syncErrorProtocol": "The other side does not understand this sync. Do both phones run the same version of neXart cook?",
+  "syncErrorData": "The data could not be combined. Nothing was changed on this phone.",
+  "syncErrorFailed": "The sync did not work."
 }

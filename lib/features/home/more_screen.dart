@@ -9,6 +9,7 @@ import '../import/import_hub_screen.dart';
 import '../settings/backup_screen.dart';
 import '../settings/settings_screen.dart';
 import '../shopping/pantry_screen.dart';
+import '../sync/sync_screen.dart';
 
 /// Menü "Mehr": Haushalt, Vorrat, Import, Einstellungen, Backup, Über die App.
 class MoreScreen extends StatelessWidget {
@@ -43,6 +44,13 @@ class MoreScreen extends StatelessWidget {
               title: l10n.moreImport,
               subtitle: l10n.moreImportSubtitle,
               builder: (_) => const ImportHubScreen(),
+            ),
+            _MoreTile(
+              key: const ValueKey<String>('more-sync'),
+              icon: Icons.sync,
+              title: l10n.syncTitle,
+              subtitle: l10n.syncSubtitle,
+              builder: (_) => const SyncScreen(),
             ),
             _MoreTile(
               key: const ValueKey<String>('more-backup'),

@@ -24,6 +24,7 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 | Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen in der Reihenfolge des eigenen Ladens, Schnelleingabe ("2 l Milch, Brot"), Einkaufsmodus (große Zeilen, Bildschirm bleibt an), Abgleich mit der Bring!-Liste, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab (zuerst, was zuerst abläuft); Haltbarkeitsdatum mit einem Tipp (auch gleich nach dem Einkauf), "Bald fällig" im Vorrat und auf der Startseite, Rezepte zum Verwerten der Reste, die auch der Wochenvorschlag bevorzugt |
 | Kochmodus | Vollbild, dunkel, Schrittnavigation, mehrere unabhängige Timer, visueller Alarm, Haptik, Schnell-Tipp, Fortschritt bleibt erhalten |
 | Backup | `nexartcook-backup.json` oder `.json.gz`, optional AES-256-GCM-verschlüsselt, Wiederherstellung mit Erkennung am Inhalt; **automatische Sicherung** täglich oder wöchentlich in einen selbst gewählten Ordner auf dem Handy (die letzten 7 bleiben, mit Zurückholen); Rezept-Export/-Import |
+| WLAN-Abgleich | zwei Handys im selben WLAN: eines wartet, das andere verbindet sich (wird gefunden oder per Adresse), beide vergleichen eine sechsstellige Zahl; abgeglichen werden Rezepte mit Fotos, Wochenplan, Einkauf, Vorrat, Personen und eigene Warengruppen, verschlüsselt und ohne Internet |
 | Teilen | Rezepte als Datei; die **Woche samt Rezepten und Fotos** als Datei (z. B. über den Messenger), beim Übernehmen Zielwoche wählen, dazulegen oder ersetzen; Rezept- und Wochendateien aus anderen Apps direkt mit neXart cook öffnen |
 | Einstellungen | Theme (hell/dunkel/System), Sprache, visueller Alarm, Bewegung reduzieren, Haptik, Bildschirm anlassen |
 
@@ -64,12 +65,14 @@ lib/
     planning/   StockPlanner, ShoppingCalculator, NextMealFinder
     cooking/    CookingSession, StepTimer (zeitstempelbasiert)
     backup/     BackupData, Codec, Kryptografie, Migrationen, Validator
+    sync/       Abgleich zweier Bestände (Zusammenführen gegen den letzten gemeinsamen Stand)
     exchange/   Austauschformate für Rezepte und geteilte Wochen
     importing/  Zutatenzeilen-, Text-, HTML/JSON-LD- und PDF-Parser, RecipeDraft
   data/       Persistenz und Plattformdienste
     database/   Schema-Migrationen, AppDatabase
     sqlite/     Repositories auf SQLite;  memory/  InMemoryStore für Tests
     images/     Bilder als Dateien (JPEG, EXIF-korrigiert, max. 1600 px)
+    sync/       Verbindung im WLAN (TCP, Auffinden per UDP), Verschlüsselung, Ablauf des Abgleichs
     services/   Backup, Teilen, Dateien, OCR, Ordnerzugriff und geöffnete Dateien (Kotlin-Kanäle), Web-Abruf, Bildschirm-Wachhalten, Import
   state/      ChangeNotifier-Controller (settings, catalog, household, recipes, plan, shopping, cooking, bring, auto backup)
   app/        AppServices (Dienste), AppState (Verdrahtung/Composition Root), NexartCookApp
@@ -212,6 +215,17 @@ Datei `nexartcook-backup.json` (UTF-8, lesbar) oder `nexartcook-backup.json.gz` 
   und sich der Bestand geändert hat, `nexartcook-auto-<Datum>_<Zeit>.json.gz` in den per Storage Access Framework gewählten Ordner geschrieben (`FolderChannel.kt`).
   Die Einstellungen dazu liegen in `auto_backup.json` außerhalb der Datenbank, also weder in Backups noch beim Wiederherstellen überschrieben.
 
+## WLAN-Abgleich
+
+* **Verbindung:** Das wartende Handy öffnet TCP-Port 47632 (sonst einen freien) und antwortet auf Suchanfragen per UDP (Port 47631). Nur während die
+  Abgleich-Seite wartet oder verbindet; kein Hintergrunddienst.
+* **Verschlüsselung:** X25519-Schlüsselaustausch, bei dem das verbindende Handy sich zuerst per SHA-256 auf seinen Schlüssel festlegt; aus dem Geheimnis
+  (HKDF) entstehen je Richtung ein AES-256-GCM-Schlüssel und eine sechsstellige Zahl, die beide vergleichen. Ohne Bestätigung auf beiden Seiten wird nichts übertragen.
+* **Zusammenführen** (`SyncMerger`): gegen den beim letzten Abgleich mit diesem Handy gespeicherten Stand; Änderungen und Löschungen einer Seite wandern mit,
+  Ändern geht vor Löschen, beim Rezept gewinnt die neuere Fassung, beim Vorrat addieren sich die Mengenänderungen, sonst Feld für Feld (im Zweifel das wartende Handy).
+  Beim ersten Mal wird alles vereinigt und Gleiches (Rezept, Person, Mahlzeit, Vorrat) zu einem Eintrag. Jeder neue Stand wird vollständig geprüft, bevor er den alten ersetzt.
+  Einstellungen, Haushaltsname und laufender Kochvorgang bleiben je Handy.
+
 ## Verschlüsselung
 
 AES-256-GCM mit einem per PBKDF2-HMAC-SHA256 (200 000 Iterationen) aus dem Passwort abgeleiteten Schlüssel. Aufbau der Datei (Big-Endian):
@@ -307,6 +321,8 @@ flutter test integration_test -d <gerät>   # derselbe Ablauf als Integrationste
 * **Automatische Sicherung** läuft nur, wenn die App geöffnet oder verlassen wird, und ist unverschlüsselt. Nach einer Neuinstallation muss der Ordner neu gewählt werden.
 * **Teilen** geht über Dateien; Links bräuchten einen Server, den die App bewusst nicht hat. Manche Apps reichen `.json`-Dateien mit anderem Typ weiter; dann über
   "Plan" › Menü › "Geteilte Woche übernehmen" die Datei wählen.
+* **WLAN-Abgleich** braucht ein Netz, in dem Geräte einander erreichen (Gast-Netze trennen sie oft). Geprüft zwischen Android-Emulator und Mac, noch nicht
+  zwischen zwei echten Handys.
 * **Haltbarkeit.** Die App schätzt keine Daten, man tippt sie an. Ablaufendes wird in der App angezeigt (Vorrat, Startseite), eine Benachrichtigung
   gibt es nicht. Vorrat und Zutat finden sich über den Namen ("Milch"), ein langer Produktname wie "Frische Vollmilch 3,5 %" passt nicht dazu.
 * **Bring!-Abgleich** liest die Liste über dieselbe inoffizielle Schnittstelle wie das Senden und lädt Bring!s öffentliche Artikelnamen (Katalogartikel heißen

@@ -25,6 +25,8 @@ import '../data/services/recipe_import_service.dart';
 import '../data/services/screen_awake.dart';
 import '../data/services/web_fetcher.dart';
 import '../data/sqlite/sqlite_repositories.dart';
+import '../data/sync/sync_network.dart';
+import '../data/sync/sync_store.dart';
 
 /// Alle Dienste der App an einer Stelle. Produktiv mit SQLite und
 /// Android-Diensten, in Tests mit Speicher-Varianten und Attrappen.
@@ -49,6 +51,8 @@ class AppServices {
     required this.folders,
     required this.autoBackupStore,
     required this.incoming,
+    required this.syncNetwork,
+    required this.syncStore,
     this.onClose,
   });
 
@@ -71,6 +75,8 @@ class AppServices {
   final FolderService folders;
   final AutoBackupStore autoBackupStore;
   final IncomingFiles incoming;
+  final SyncNetwork syncNetwork;
+  final SyncStore syncStore;
   final Future<void> Function()? onClose;
 
   /// Kopie mit einzelnen ausgetauschten Diensten (für Tests und Sonderfälle).
@@ -95,6 +101,8 @@ class AppServices {
     FolderService? folders,
     AutoBackupStore? autoBackupStore,
     IncomingFiles? incoming,
+    SyncNetwork? syncNetwork,
+    SyncStore? syncStore,
   }) => AppServices(
     clock: clock ?? this.clock,
     repositories: repositories ?? this.repositories,
@@ -115,6 +123,8 @@ class AppServices {
     folders: folders ?? this.folders,
     autoBackupStore: autoBackupStore ?? this.autoBackupStore,
     incoming: incoming ?? this.incoming,
+    syncNetwork: syncNetwork ?? this.syncNetwork,
+    syncStore: syncStore ?? this.syncStore,
   );
 
   /// Produktivstart: öffnet die Datenbank im App-Verzeichnis.
@@ -155,6 +165,8 @@ class AppServices {
         File(p.join(supportDir.path, 'auto_backup.json')),
       ),
       incoming: const MethodChannelIncomingFiles(),
+      syncNetwork: const IoSyncNetwork(),
+      syncStore: FileSyncStore(Directory(p.join(supportDir.path, 'sync'))),
       onClose: database.close,
     );
   }

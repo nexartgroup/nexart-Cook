@@ -13,6 +13,7 @@ import 'package:nexart_cook/data/services/backup_service.dart';
 import 'package:nexart_cook/data/services/product_import_service.dart';
 import 'package:nexart_cook/data/services/recipe_import_service.dart';
 import 'package:nexart_cook/data/services/screen_awake.dart';
+import 'package:nexart_cook/data/sync/sync_store.dart';
 import 'package:nexart_cook/domain/backup/backup_data.dart';
 import 'package:nexart_cook/l10n/app_localizations.dart';
 import 'package:nexart_cook/shared/theme/app_theme.dart';
@@ -41,6 +42,8 @@ class TestEnv {
     required this.folders,
     required this.autoBackupStore,
     required this.incoming,
+    required this.syncNetwork,
+    required this.syncStore,
     required this.services,
   });
 
@@ -60,6 +63,8 @@ class TestEnv {
   final FakeFolderService folders;
   final MemoryAutoBackupStore autoBackupStore;
   final FakeIncomingFiles incoming;
+  final MemorySyncNetwork syncNetwork;
+  final MemorySyncStore syncStore;
   final AppServices services;
 
   /// Wird bei [pumpScreen]/[pumpApp] erzeugt.
@@ -82,6 +87,8 @@ class TestEnv {
     final folders = FakeFolderService();
     final autoBackupStore = MemoryAutoBackupStore();
     final incoming = FakeIncomingFiles();
+    final syncNetwork = MemorySyncNetwork();
+    final syncStore = MemorySyncStore();
     if (seed != null) {
       await store.data.replaceAll(seed);
       for (final image in seed.images) {
@@ -117,6 +124,8 @@ class TestEnv {
       folders: folders,
       autoBackupStore: autoBackupStore,
       incoming: incoming,
+      syncNetwork: syncNetwork,
+      syncStore: syncStore,
     );
     return TestEnv._(
       store: store,
@@ -135,6 +144,8 @@ class TestEnv {
       folders: folders,
       autoBackupStore: autoBackupStore,
       incoming: incoming,
+      syncNetwork: syncNetwork,
+      syncStore: syncStore,
       services: services,
     );
   }
