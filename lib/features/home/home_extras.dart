@@ -2,17 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../../domain/models/recipe.dart';
 import '../../shared/formatting.dart';
-import '../../shared/widgets/common_widgets.dart';
 import '../../shared/widgets/image_widgets.dart';
+import '../../shared/widgets/nex_widgets.dart';
 import '../../shared/widgets/panel_card.dart';
 import '../../state/recipe_controller.dart';
 import 'home_actions.dart';
 
 /// Zuletzt gekochte Rezepte als waagerechte Liste.
 class HomeRecentRecipes extends StatelessWidget {
-  const HomeRecentRecipes({super.key, required this.recipes});
+  const HomeRecentRecipes({super.key, required this.recipes, this.number = 1});
 
   final RecipeController recipes;
+
+  /// Nummer des Abschnitts auf der Startseite.
+  final int number;
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +29,7 @@ class HomeRecentRecipes extends StatelessWidget {
       key: const ValueKey<String>('home-recent'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        SectionTitle(
-          l10n.homeRecentTitle,
-          padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
-        ),
+        NumberedTitle(number, l10n.homeRecentTitle),
         if (shown.isEmpty)
           PanelCard(child: Text(l10n.homeRecentEmpty))
         else
@@ -92,7 +92,9 @@ class _RecentTile extends StatelessWidget {
 
 /// Schnellaktionen: Rezept anlegen oder importieren.
 class HomeQuickActions extends StatelessWidget {
-  const HomeQuickActions({super.key});
+  const HomeQuickActions({super.key, this.number = 1});
+
+  final int number;
 
   @override
   Widget build(BuildContext context) {
@@ -100,10 +102,7 @@ class HomeQuickActions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        SectionTitle(
-          l10n.homeQuickActions,
-          padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-        ),
+        NumberedTitle(number, l10n.homeQuickActions),
         Wrap(
           spacing: 8,
           runSpacing: 8,

@@ -14,13 +14,14 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 
 | Bereich | Inhalt |
 |---|---|
-| Start | heutiger Tag, nächste Mahlzeit, heutige Mahlzeiten, Wochenübersicht, Einkaufsstand, zuletzt gekochte Rezepte, laufender Kochvorgang, Schnellaktionen |
+| Start | Wochenzentrale im Stil von nexart.de: Planen und Einkaufen mit Kennzahlen, "Woche vorschlagen" und "Einkaufen starten", dann nummerierte Abschnitte für heute, die Woche (Balken je Mahlzeit), den Einkauf, zuletzt Gekochtes und Schnellaktionen; Hell/Dunkel mit einem Tipp. Reiter: Start, Plan, Einkauf, Rezepte, Mehr |
+| Wochenvorschlag | Rezepte für die freien Mahlzeiten ab heute, passend zu den Ernährungsformen der Personen, mit Vorrang für Vorrat, Favoriten und werktags Schnelles, abwechslungsreich; je Vorschlag tauschen, weglassen, Menge ändern; geplant wird erst beim Übernehmen |
 | Rezepte | Liste mit Suche, Tags, Ernährungsformen, Profilfilter, Favoriten, Dauer; Detailansicht mit Skalierung; Editor mit strukturierten Zutaten und Schritten |
 | Import | manuell, Text einfügen, PDF, Weblink, Foto (Texterkennung offline), Rezeptdatei, **Produkt** (online nach Namen suchen, mit Foto und Packungsinhalt, oder Strichcode fotografieren oder eintippen und bei Open Food Facts nachschlagen, dazu Fotos von Vorder- und Rückseite der Packung: daraus entsteht ein Rezept mit der Packung als Zutat, den Zutaten, die man laut Packung braucht, und der Zubereitung samt Timern; auf Wunsch kommt die Packung in den Vorrat); das Ergebnis ist immer vor dem Speichern bearbeitbar |
 | Online-Suche | Produkte nach Namen (beim Anlegen eines Rezepts, einer Zutat, eines Einkaufs- oder Vorratsartikels) und Fotos fürs Rezept (Produktfotos aus Open Food Facts, freie Fotos aus Wikimedia Commons, mit Namensnennung) |
 | Wochenplan | Wochen ab Montag, mehrere Rezepte pro Mahlzeit, beim Einplanen Frage nach der Menge (vorbelegt passend zum Rezept: Portionen und Stück je Person, sonst ein Ansatz; Schnellwahl), Mengen und Personen je Eintrag, Verschieben per Drag & Drop oder Menü, Woche kopieren, Hinweise zu Bestand ("aus Vorrat", "neu einkaufen"); die Rezeptauswahl nennt zuerst Gerichte, die laut Plan und Vorrat noch ganz machbar sind, dann teilweise machbare mit dem Hinweis, was fehlt |
 | Haushalt | Haushalt, Personen mit Tags, Ernährungsformen und Einschränkungen, aktiv/inaktiv |
-| Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab |
+| Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen in der Reihenfolge des eigenen Ladens, Schnelleingabe ("2 l Milch, Brot"), Einkaufsmodus (große Zeilen, Bildschirm bleibt an), Abgleich mit der Bring!-Liste, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab |
 | Kochmodus | Vollbild, dunkel, Schrittnavigation, mehrere unabhängige Timer, visueller Alarm, Haptik, Schnell-Tipp, Fortschritt bleibt erhalten |
 | Backup | `nexartcook-backup.json` oder `.json.gz`, optional AES-256-GCM-verschlüsselt, Wiederherstellung mit Erkennung am Inhalt; Rezept-Export/-Import |
 | Einstellungen | Theme (hell/dunkel/System), Sprache, visueller Alarm, Bewegung reduzieren, Haptik, Bildschirm anlassen |
@@ -291,6 +292,9 @@ flutter test integration_test -d <gerät>   # derselbe Ablauf als Integrationste
   Lesereihenfolge verändern.
 * Läuft ein Timer ab, während die App geschlossen ist, gibt es keine Benachrichtigung (keine Hintergrunddienste/Benachrichtigungsrechte, bewusst offline und
   rechtefrei). Beim nächsten Öffnen erscheint der abgelaufene Timer sofort mit Alarm.
+* **Wochenvorschlag.** Zum Frühstück werden nur Rezepte mit dem Tag "frühstück" vorgeschlagen; Nachtisch, Kuchen und Snacks nicht als Hauptmahlzeit.
+* **Bring!-Abgleich** liest die Liste über dieselbe inoffizielle Schnittstelle wie das Senden und lädt Bring!s öffentliche Artikelnamen (Katalogartikel heißen
+  dort in Schweizer Schreibweise). Er ist bisher nur gegen Testserver und Attrappen geprüft, nicht mit einem echten Konto.
 * **Online-Suche.** Die Namenssuche (search.openfoodfacts.org) ist ein neuerer Dienst von Open Food Facts; ändert er sich, meldet die App einen Fehler, und
   Strichcode und Fotos funktionieren weiter. Produkte stehen dort teils unter anderer Schreibweise oder ohne Mengenangabe und Foto; alles wird vor dem
   Speichern im Editor geprüft. Eine Zubereitung liefert die Datenbank nicht. Allgemeine Fotos aus Wikimedia Commons passen nicht immer zum Gericht.

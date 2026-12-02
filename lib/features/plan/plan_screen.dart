@@ -14,6 +14,7 @@ import 'plan_actions.dart';
 import 'plan_day_card.dart';
 import 'plan_formatting.dart';
 import 'week_picker_sheet.dart';
+import 'week_suggestion_screen.dart';
 
 /// Wochenplan (Montag bis Sonntag): Wochenwechsel, sieben Tageskarten mit je
 /// drei Mahlzeiten, Slot-Editor, Drag & Drop und Kopieren in die Folgewoche.
@@ -382,6 +383,9 @@ class _PlanNotices extends StatelessWidget {
     final planEmpty = context.select<PlanController, bool>(
       (p) => p.entries.isEmpty,
     );
+    final past = context.select<PlanController, bool>(
+      (p) => p.weekEnd.isBefore(p.today),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -468,6 +472,16 @@ class _PlanNotices extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        if (!past)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
+            child: FilledButton.tonalIcon(
+              key: const ValueKey<String>('plan-suggest'),
+              onPressed: () => openWeekSuggestion(context),
+              icon: const Icon(Icons.auto_awesome_outlined),
+              label: Text(l10n.planSuggestButton),
             ),
           ),
       ],

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,12 +11,17 @@ import '../../domain/models/shopping.dart';
 import '../../shared/error_messages.dart';
 import '../../shared/formatting.dart';
 import '../../shared/widgets/common_widgets.dart';
+import '../../state/bring_controller.dart';
 import '../../state/catalog_controller.dart';
 import '../../state/plan_controller.dart';
 import '../../state/shopping_controller.dart';
+import '../bring/bring_compare_screen.dart';
 import '../bring/bring_send_flow.dart';
+import 'aisle_order_screen.dart';
 import 'item_dialog.dart';
 import 'pantry_screen.dart';
+import 'quick_add_field.dart';
+import 'shopping_mode_screen.dart';
 import 'shopping_widgets.dart';
 
 /// Einkaufsliste: aus dem Wochenplan berechnet (Bedarf minus Bestand/Vorrat),
@@ -26,7 +33,7 @@ class ShoppingScreen extends StatefulWidget {
   State<ShoppingScreen> createState() => _ShoppingScreenState();
 }
 
-enum _MenuAction { clearChecked, uncheckAll, pantry }
+enum _MenuAction { clearChecked, uncheckAll, pantry, aisles, compare }
 
 class _Group {
   _Group(this.id, this.name, this.lines);
@@ -68,10 +75,16 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
         onFollowPlan: shopping.followPlanWeek,
       ),
       if (lines.isNotEmpty) ShoppingProgress(done: done, total: lines.length),
+      const Padding(
+        padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+        child: QuickAddField(),
+      ),
       _ActionButtons(
         hasLines: lines.isNotEmpty,
+        onShop: _startShopping,
         onShare: _share,
         onBring: _sendToBring,
+        onCompare: context.watch<BringController>().hasList ? _compare : null,
         onPantry: _openPantry,
       ),
     ];
@@ -98,6 +111,22 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.remove_done),
                   title: Text(l10n.shoppingMenuUncheckAll),
+                ),
+              ),
+              PopupMenuItem<_MenuAction>(
+                value: _MenuAction.compare,
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.compare_arrows),
+                  title: Text(l10n.bringCompareMenu),
+                ),
+              ),
+              PopupMenuItem<_MenuAction>(
+                value: _MenuAction.aisles,
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.swap_vert),
+                  title: Text(l10n.shoppingAisleOrder),
                 ),
               ),
               PopupMenuItem<_MenuAction>(
@@ -227,7 +256,25 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
         _uncheckAll();
       case _MenuAction.pantry:
         _openPantry();
+      case _MenuAction.aisles:
+        _openAisles();
+      case _MenuAction.compare:
+        _compare();
     }
+  }
+
+  void _compare() => unawaited(openBringComparison(context));
+
+  void _openAisles() {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const AisleOrderScreen()));
+  }
+
+  void _startShopping() {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const ShoppingModeScreen()));
   }
 
   void _openPantry() {
@@ -437,14 +484,20 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
 class _ActionButtons extends StatelessWidget {
   const _ActionButtons({
     required this.hasLines,
+    required this.onShop,
     required this.onShare,
     required this.onBring,
+    required this.onCompare,
     required this.onPantry,
   });
 
   final bool hasLines;
+  final VoidCallback onShop;
   final VoidCallback onShare;
   final VoidCallback onBring;
+
+  /// Nur mit gewählter Bring!-Liste.
+  final VoidCallback? onCompare;
   final VoidCallback onPantry;
 
   @override
@@ -457,6 +510,12 @@ class _ActionButtons extends StatelessWidget {
         runSpacing: 8,
         children: <Widget>[
           if (hasLines) ...<Widget>[
+            FilledButton.icon(
+              key: const ValueKey<String>('shopping-start'),
+              onPressed: onShop,
+              icon: const Icon(Icons.shopping_cart_checkout),
+              label: Text(l10n.shoppingStartMode),
+            ),
             FilledButton.tonalIcon(
               onPressed: onShare,
               icon: const Icon(Icons.share_outlined),
@@ -469,6 +528,13 @@ class _ActionButtons extends StatelessWidget {
               label: Text(l10n.bringSendButton),
             ),
           ],
+          if (onCompare != null)
+            OutlinedButton.icon(
+              key: const ValueKey<String>('shopping-compare'),
+              onPressed: onCompare,
+              icon: const Icon(Icons.compare_arrows),
+              label: Text(l10n.bringCompareButton),
+            ),
           OutlinedButton.icon(
             onPressed: onPantry,
             icon: const Icon(Icons.kitchen_outlined),

@@ -70,10 +70,7 @@ void main() {
       expect(find.text('1 Packung · 1 Ansatz'), findsOneWidget);
       expect(find.text('2 Packungen · 2 Ansätze'), findsOneWidget);
       await confirmQuantity(tester);
-      expect(
-        env.state!.plan.entriesFor(wednesday, 'lunch').single.quantity,
-        1,
-      );
+      expect(env.state!.plan.entriesFor(wednesday, 'lunch').single.quantity, 1);
     });
 
     testWidgets('Vorschlag folgt den Personen, bis man selbst wählt', (
@@ -89,10 +86,7 @@ void main() {
       await tapVisible(tester, find.widgetWithText(FilterChip, 'Ben'));
       expect(_field(tester), '5');
       await confirmQuantity(tester);
-      expect(
-        env.state!.plan.entriesFor(wednesday, 'lunch').single.quantity,
-        5,
-      );
+      expect(env.state!.plan.entriesFor(wednesday, 'lunch').single.quantity, 5);
     });
 
     testWidgets('Abbrechen plant nichts ein', (tester) async {
@@ -126,7 +120,9 @@ void main() {
     });
   });
 
-  testWidgets('Packungen: ab drei Personen auch eine je Person', (tester) async {
+  testWidgets('Packungen: ab drei Personen auch eine je Person', (
+    tester,
+  ) async {
     final env = await envWithHousehold();
     await env.store.household.savePerson(
       const Person(id: 'p3', householdId: 'h1', name: 'Cora', sortOrder: 2),

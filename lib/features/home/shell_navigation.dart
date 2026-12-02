@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 /// Reiter der Hauptnavigation.
-enum ShellTab { home, recipes, plan, shopping, more }
+/// Planen und Einkaufen stehen gleich neben dem Start.
+enum ShellTab { home, plan, shopping, recipes, more }
 
 /// Erlaubt Unterseiten (z. B. der Startseite), den Reiter der Hauptnavigation zu
 /// wechseln, ohne die Shell zu kennen.

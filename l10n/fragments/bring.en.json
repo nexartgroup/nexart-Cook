@@ -83,5 +83,68 @@
   "bringSettingsPasswordStored": "Stay connected: the password is stored encrypted on this device.",
   "bringSettingsPasswordNotStored": "The password is not stored. If the sign-in ever expires, you have to sign in again.",
   "bringSettingsForgetPassword": "Remove password",
-  "bringPasswordForgotten": "Password removed. The connection stays until Bring! ends the sign-in."
+  "bringPasswordForgotten": "Password removed. The connection stays until Bring! ends the sign-in.",
+  "bringCompareMenu": "Compare with Bring!",
+  "bringCompareButton": "Compare",
+  "bringCompareTitle": "Bring! comparison",
+  "bringCompareList": "Bring! list “{list}”",
+  "@bringCompareList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringCompareSynced": "Both lists match.",
+  "bringCompareMissing": "Missing in Bring! ({count})",
+  "@bringCompareMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareSend": "Send to Bring!",
+  "bringCompareDone": "Already done in Bring! ({count})",
+  "@bringCompareDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareCheck": "Tick off here",
+  "bringCompareOnly": "Only in Bring! ({count})",
+  "@bringCompareOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareTake": "Add to my list",
+  "bringCompareBoth": "On both lists ({count})",
+  "@bringCompareBoth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareChecked": "{count, plural, =1{1 item ticked off.} other{{count} items ticked off.}}",
+  "@bringCompareChecked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareTaken": "{count, plural, =1{1 item added.} other{{count} items added.}}",
+  "@bringCompareTaken": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

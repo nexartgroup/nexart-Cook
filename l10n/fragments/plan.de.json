@@ -375,5 +375,48 @@
         "type": "String"
       }
     }
-  }
+  },
+  "planSuggestButton": "Woche vorschlagen",
+  "planSuggestTitle": "Wochenvorschlag",
+  "planSuggestIntro": "Vorschläge für die freien Mahlzeiten, passend zu Personen, Vorrat und Abwechslung. Geplant wird erst, wenn du übernimmst.",
+  "planSuggestMeals": "Mahlzeiten",
+  "planSuggestPersons": "Wer isst mit?",
+  "planSuggestPastWeek": "Diese Woche ist vorbei. Wechsle im Plan zu einer aktuellen Woche.",
+  "planSuggestNoFreeSlot": "Für die gewählten Mahlzeiten ist in dieser Woche nichts mehr frei.",
+  "planSuggestNoRecipe": "Kein passendes Rezept gefunden. Prüfe Mahlzeiten, Personen und Ernährungsformen.",
+  "planSuggestNoSlotChosen": "Wähle mindestens eine Mahlzeit.",
+  "planSuggestBreakfastHint": "Frühstück schlägt die App nur aus Rezepten mit dem Tag „frühstück“ vor.",
+  "planSuggestOther": "Anderes Gericht",
+  "planSuggestRemove": "Weglassen",
+  "planSuggestShuffle": "Neu mischen",
+  "planSuggestApply": "{count, plural, =0{Übernehmen} =1{1 Mahlzeit übernehmen} other{{count} Mahlzeiten übernehmen}}",
+  "@planSuggestApply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSuggestNoOther": "Es gibt kein anderes passendes Rezept.",
+  "planSuggestDone": "{count, plural, =1{1 Mahlzeit geplant.} other{{count} Mahlzeiten geplant.}}",
+  "@planSuggestDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSuggestChangeQuantity": "Menge ändern: {quantity}",
+  "@planSuggestChangeQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planReasonPantryFull": "alles da",
+  "planReasonPantryPartial": "teilweise da",
+  "planReasonFavorite": "Favorit",
+  "planReasonQuick": "schnell",
+  "planReasonLongAgo": "lange nicht"
 }

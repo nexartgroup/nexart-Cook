@@ -95,6 +95,20 @@ class BringController extends ChangeNotifier {
   Future<List<BringList>> fetchLists() =>
       _guard(() => _withSession((session) => _api.loadLists(session)));
 
+  /// Liest die gewählte Liste in der Sprache [locale].
+  Future<BringListContent> fetchItems(String locale) async {
+    final account = _account;
+    if (account == null || !account.hasList) {
+      throw const BringException(BringError.authExpired);
+    }
+    final listUuid = account.listUuid!;
+    return await _guard(
+      () => _withSession(
+        (session) => _api.loadItems(session, listUuid, locale: locale),
+      ),
+    );
+  }
+
   Future<void> selectList(BringList list) async {
     final account = _account;
     if (account == null) {

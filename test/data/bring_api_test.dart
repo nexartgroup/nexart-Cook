@@ -431,6 +431,83 @@ void main() {
     });
   });
 
+  group('Liste lesen', () {
+    test('übersetzt Katalogartikel und liest offen und erledigt', () async {
+      final server = await _serve(
+        (request) => request.path.endsWith('articles.de-DE.json')
+            ? const _Reply(
+                200,
+                '{"Poulet":"Hähnchen","Milch":"Milch"}',
+                'application/json; charset=utf-8',
+              )
+            : const _Reply.json(
+                '{"uuid":"l-home","status":"SHARED","items":{'
+                '"purchase":[{"uuid":"1","itemId":"Poulet","specification":"500 g"},'
+                '{"uuid":"2","itemId":"Mein Spezialmehl","specification":""}],'
+                '"recently":[{"uuid":"3","itemId":"Milch","specification":"1 l"}]}}',
+              ),
+      );
+      final api = HttpBringApi(
+        baseUrl: server.baseUrl,
+        catalogUrl: server.baseUrl,
+        now: () => _now,
+      );
+      final content = await api.loadItems(
+        _session(),
+        'l-home',
+        locale: 'de-DE',
+      );
+      expect(content.purchase.map((e) => '${e.name}|${e.spec}'), <String>[
+        'Hähnchen|500 g',
+        'Mein Spezialmehl|',
+      ]);
+      expect(content.recently.single.name, 'Milch');
+      final list = server.requests.first;
+      expect(list.method, 'GET');
+      expect(list.path, '/rest/v2/bringlists/l-home');
+      expect(list.headers.value('Authorization'), 'Bearer acc-1');
+      // Der Katalog ist öffentlich: ohne Anmeldedaten und nur einmal.
+      final catalog = server.requests.last;
+      expect(catalog.headers.value('Authorization'), isNull);
+      await api.loadItems(_session(), 'l-home', locale: 'de-DE');
+      expect(
+        server.requests.where((r) => r.path.endsWith('.json')),
+        hasLength(1),
+      );
+    });
+
+    test('ohne Katalog bleiben die Namen, alte Antwortform geht auch', () async {
+      final server = await _serve(
+        (request) => request.path.endsWith('.json')
+            ? const _Reply(404)
+            : const _Reply.json(
+                '{"purchase":[{"name":"Poulet","specification":"2"}],'
+                '"recently":[]}',
+              ),
+      );
+      final content = await HttpBringApi(
+        baseUrl: server.baseUrl,
+        catalogUrl: server.baseUrl,
+        now: () => _now,
+      ).loadItems(_session(), 'l', locale: 'de-DE');
+      expect(content.purchase.single.name, 'Poulet');
+    });
+
+    test('unbekannte Form ist ein verständlicher Fehler', () async {
+      final server = await _serve((_) => const _Reply.json('{"x":1}'));
+      await expectLater(
+        _api(server).loadItems(_session(), 'l', locale: 'de-CH'),
+        throwsA(
+          isA<BringException>().having(
+            (e) => e.error,
+            'error',
+            BringError.unexpectedResponse,
+          ),
+        ),
+      );
+    });
+  });
+
   group('BringSession', () {
     test('wird verlustfrei serialisiert; kaputte Daten ergeben null', () {
       final session = _session();

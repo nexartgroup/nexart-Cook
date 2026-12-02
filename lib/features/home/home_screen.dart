@@ -12,20 +12,24 @@ import '../../shared/formatting.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../shared/widgets/brand_logo.dart';
 import '../../shared/widgets/image_widgets.dart';
+import '../../shared/widgets/nex_widgets.dart';
 import '../../shared/widgets/panel_card.dart';
 import '../../state/catalog_controller.dart';
 import '../../state/cooking_controller.dart';
 import '../../state/plan_controller.dart';
 import '../../state/recipe_controller.dart';
+import '../../state/settings_controller.dart';
 import '../../state/shopping_controller.dart';
 import '../cooking/cooking_screen.dart';
 import 'home_actions.dart';
 import 'home_extras.dart';
+import 'home_hero.dart';
 import 'home_week_card.dart';
 import 'shell_navigation.dart';
 
-/// Startseite: laufender Kochvorgang, nächste Mahlzeit, heutige Mahlzeiten,
-/// Wochenübersicht, Einkauf, zuletzt gekochte Rezepte und Schnellaktionen.
+/// Startseite als Wochenzentrale: laufender Kochvorgang, Planen und Einkaufen
+/// mit Kennzahlen, dann nummerierte Abschnitte für heute, die Woche, den
+/// Einkauf, zuletzt Gekochtes und Schnellaktionen.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -54,6 +58,7 @@ class HomeScreen extends StatelessWidget {
             Text(dateText, style: context.metaStyle),
           ],
         ),
+        actions: const <Widget>[_ThemeToggle(), SizedBox(width: 4)],
       ),
       body: GridBackground(
         child: ListView(
@@ -61,16 +66,21 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: <Widget>[
             const _CookingNowCard(),
-            if (recipes.recipes.isEmpty)
-              const _FirstRunCard()
-            else ...<Widget>[
+            if (recipes.recipes.isEmpty) ...<Widget>[
+              const _FirstRunCard(),
+              const HomeQuickActions(),
+            ] else ...<Widget>[
+              const HomeHero(),
+              NumberedTitle(1, l10n.homeToday),
               _NextMealCard(plan: plan, recipes: recipes, catalog: catalog),
               _TodayCard(plan: plan, recipes: recipes, catalog: catalog),
+              NumberedTitle(2, l10n.homeSectionPlan),
               HomeWeekCard(plan: plan, catalog: catalog),
+              NumberedTitle(3, l10n.homeShoppingTitle),
               const _ShoppingCard(),
-              HomeRecentRecipes(recipes: recipes),
+              HomeRecentRecipes(recipes: recipes, number: 4),
+              const HomeQuickActions(number: 5),
             ],
-            const HomeQuickActions(),
           ],
         ),
       ),
@@ -230,7 +240,7 @@ class _NextMealCard extends StatelessWidget {
     final recipe = recipes.byId(next.recipeId)!;
     final slot = catalog.slotById(next.slotId).names.resolve(lang);
     return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 12),
+      padding: const EdgeInsets.only(bottom: 12),
       child: PanelCard(
         key: const ValueKey<String>('home-next-meal'),
         onTap: () => openRecipeDetail(context, recipe),
@@ -299,45 +309,37 @@ class _TodayCard extends StatelessWidget {
         .entriesOnDay(today)
         .where((e) => recipes.byId(e.recipeId) != null);
     final hasAny = entries.isNotEmpty;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: PanelCard(
-        key: const ValueKey<String>('home-today'),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              l10n.homeToday,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            if (!hasAny)
-              Text(l10n.homeNothingPlannedToday)
-            else
-              for (final slot in catalog.slots) ...<Widget>[
-                _SlotRow(
-                  slotName: slot.names.resolve(lang),
-                  entries: plan
-                      .entriesFor(today, slot.id)
-                      .where((e) => recipes.byId(e.recipeId) != null)
-                      .toList(),
-                  recipes: recipes,
-                ),
-              ],
-            const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton.icon(
-                onPressed: () {
-                  plan.goToWeekOf(today);
-                  ShellNavigation.go(context, ShellTab.plan);
-                },
-                icon: const Icon(Icons.calendar_month_outlined),
-                label: Text(l10n.homePlanMeal),
+    return PanelCard(
+      key: const ValueKey<String>('home-today'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (!hasAny)
+            Text(l10n.homeNothingPlannedToday)
+          else
+            for (final slot in catalog.slots) ...<Widget>[
+              _SlotRow(
+                slotName: slot.names.resolve(lang),
+                entries: plan
+                    .entriesFor(today, slot.id)
+                    .where((e) => recipes.byId(e.recipeId) != null)
+                    .toList(),
+                recipes: recipes,
               ),
+            ],
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              onPressed: () {
+                plan.goToWeekOf(today);
+                ShellNavigation.go(context, ShellTab.plan);
+              },
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: Text(l10n.homePlanMeal),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -447,41 +449,75 @@ class _EntryTile extends StatelessWidget {
 class _ShoppingCard extends StatelessWidget {
   const _ShoppingCard();
 
+  /// So viele Abteilungen werden mit ihrer Anzahl genannt.
+  static const int _departments = 3;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
     final shopping = context.watch<ShoppingController>();
+    final catalog = context.read<CatalogController>();
     final lines = shopping.result.lines;
     final open = shopping.result.openCount;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: PanelCard(
-        key: const ValueKey<String>('home-shopping'),
-        onTap: () => ShellNavigation.go(context, ShellTab.shopping),
-        child: Row(
-          children: <Widget>[
-            const Icon(Icons.shopping_basket_outlined, size: 28),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    l10n.homeShoppingTitle,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  Text(
-                    lines.isEmpty
-                        ? l10n.homeShoppingEmpty
-                        : l10n.homeShoppingOpen(open),
-                  ),
+    final counts = <String, int>{};
+    for (final line in lines.where((l) => !l.checked)) {
+      counts[line.categoryId] = (counts[line.categoryId] ?? 0) + 1;
+    }
+    final order = catalog.categoryOrder;
+    final ids = counts.keys.toList()
+      ..sort((a, b) => (order[a] ?? 999).compareTo(order[b] ?? 999));
+    final summary = <String>[
+      for (final id in ids.take(_departments))
+        '${catalog.categoryName(id, context.languageCode)} ${counts[id]}',
+      if (ids.length > _departments) '…',
+    ].join(' · ');
+    return PanelCard(
+      key: const ValueKey<String>('home-shopping'),
+      onTap: () => ShellNavigation.go(context, ShellTab.shopping),
+      child: Row(
+        children: <Widget>[
+          const Icon(Icons.shopping_basket_outlined, size: 28),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  lines.isEmpty
+                      ? l10n.homeShoppingEmpty
+                      : l10n.homeShoppingOpen(open),
+                  style: theme.textTheme.titleMedium,
+                ),
+                if (summary.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 2),
+                  Text(summary, style: context.metaStyle),
                 ],
-              ),
+              ],
             ),
-            const Icon(Icons.chevron_right),
-          ],
-        ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
       ),
+    );
+  }
+}
+
+/// Wechselt mit einem Tipp zwischen hellem und dunklem Design.
+class _ThemeToggle extends StatelessWidget {
+  const _ThemeToggle();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return IconButton(
+      key: const ValueKey<String>('home-theme'),
+      tooltip: dark ? l10n.homeThemeToLight : l10n.homeThemeToDark,
+      onPressed: () => context.read<SettingsController>().setThemeMode(
+        dark ? ThemeMode.light : ThemeMode.dark,
+      ),
+      icon: Icon(dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
     );
   }
 }

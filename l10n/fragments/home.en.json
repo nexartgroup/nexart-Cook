@@ -91,5 +91,23 @@
   "moreBackupSubtitle": "Save and restore your data, exchange recipes",
   "moreAbout": "About neXart cook",
   "moreAboutSubtitle": "Version and licenses",
-  "moreAboutLegalese": "neXart cook works offline. Your data stays on this device. It only goes online when you ask it to: when importing from a web page and when sending the shopping list to Bring!."
+  "moreAboutLegalese": "neXart cook works offline. Your data stays on this device. It only goes online when you ask it to: when importing from a web page and when sending the shopping list to Bring!.",
+  "homeHeroCommand": "cat week.md",
+  "homeHeroPlan": "Plan",
+  "homeHeroShop": "Shop",
+  "homeStatMeals": "Meals",
+  "homeStatShopping": "Shopping",
+  "homeStatPantry": "Pantry",
+  "homeStatOpen": "{count} open",
+  "@homeStatOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSectionPlan": "Planning",
+  "homeThemeToLight": "Light theme",
+  "homeThemeToDark": "Dark theme",
+  "homeSlotsLegend": "Bars: breakfast, lunch, dinner"
 }

@@ -38,9 +38,9 @@ class _HomeShellState extends State<HomeShell> {
 
   static const List<Widget> _pages = <Widget>[
     HomeScreen(),
-    RecipesScreen(),
     PlanScreen(),
     ShoppingScreen(),
+    RecipesScreen(),
     MoreScreen(),
   ];
 
@@ -87,11 +87,6 @@ class _HomeShellState extends State<HomeShell> {
                   label: l10n.navHome,
                 ),
                 NavigationDestination(
-                  icon: const Icon(Icons.menu_book_outlined),
-                  selectedIcon: const Icon(Icons.menu_book),
-                  label: l10n.navRecipes,
-                ),
-                NavigationDestination(
                   icon: const Icon(Icons.calendar_month_outlined),
                   selectedIcon: const Icon(Icons.calendar_month),
                   label: l10n.navPlan,
@@ -100,6 +95,11 @@ class _HomeShellState extends State<HomeShell> {
                   icon: const Icon(Icons.shopping_basket_outlined),
                   selectedIcon: const Icon(Icons.shopping_basket),
                   label: l10n.navShopping,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.menu_book_outlined),
+                  selectedIcon: const Icon(Icons.menu_book),
+                  label: l10n.navRecipes,
                 ),
                 NavigationDestination(
                   icon: const Icon(Icons.more_horiz),

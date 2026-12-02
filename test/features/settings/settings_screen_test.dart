@@ -12,7 +12,7 @@ import '../../support/fakes.dart';
 import '../../support/test_app.dart';
 import 'settings_host.dart';
 
-const Size _tall = Size(420, 6000);
+const Size _tall = Size(420, 7000);
 
 Future<(TestEnv, AppState)> _pump(
   WidgetTester tester, {

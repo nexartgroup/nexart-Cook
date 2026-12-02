@@ -444,6 +444,74 @@ class AppLocalizationsEn extends AppLocalizations {
       'Password removed. The connection stays until Bring! ends the sign-in.';
 
   @override
+  String get bringCompareMenu => 'Compare with Bring!';
+
+  @override
+  String get bringCompareButton => 'Compare';
+
+  @override
+  String get bringCompareTitle => 'Bring! comparison';
+
+  @override
+  String bringCompareList(String list) {
+    return 'Bring! list “$list”';
+  }
+
+  @override
+  String get bringCompareSynced => 'Both lists match.';
+
+  @override
+  String bringCompareMissing(int count) {
+    return 'Missing in Bring! ($count)';
+  }
+
+  @override
+  String get bringCompareSend => 'Send to Bring!';
+
+  @override
+  String bringCompareDone(int count) {
+    return 'Already done in Bring! ($count)';
+  }
+
+  @override
+  String get bringCompareCheck => 'Tick off here';
+
+  @override
+  String bringCompareOnly(int count) {
+    return 'Only in Bring! ($count)';
+  }
+
+  @override
+  String get bringCompareTake => 'Add to my list';
+
+  @override
+  String bringCompareBoth(int count) {
+    return 'On both lists ($count)';
+  }
+
+  @override
+  String bringCompareChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items ticked off.',
+      one: '1 item ticked off.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bringCompareTaken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items added.',
+      one: '1 item added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get appName => 'neXart cook';
 
   @override
@@ -1642,6 +1710,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'neXart cook works offline. Your data stays on this device. It only goes online when you ask it to: when importing from a web page and when sending the shopping list to Bring!.';
 
   @override
+  String get homeHeroCommand => 'cat week.md';
+
+  @override
+  String get homeHeroPlan => 'Plan';
+
+  @override
+  String get homeHeroShop => 'Shop';
+
+  @override
+  String get homeStatMeals => 'Meals';
+
+  @override
+  String get homeStatShopping => 'Shopping';
+
+  @override
+  String get homeStatPantry => 'Pantry';
+
+  @override
+  String homeStatOpen(int count) {
+    return '$count open';
+  }
+
+  @override
+  String get homeSectionPlan => 'Planning';
+
+  @override
+  String get homeThemeToLight => 'Light theme';
+
+  @override
+  String get homeThemeToDark => 'Dark theme';
+
+  @override
+  String get homeSlotsLegend => 'Bars: breakfast, lunch, dinner';
+
+  @override
   String get householdNameLabel => 'Household name';
 
   @override
@@ -2490,6 +2593,96 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get planSuggestButton => 'Suggest week';
+
+  @override
+  String get planSuggestTitle => 'Week suggestion';
+
+  @override
+  String get planSuggestIntro =>
+      'Suggestions for the free meals, matching the people, your pantry and some variety. Nothing is planned until you accept.';
+
+  @override
+  String get planSuggestMeals => 'Meals';
+
+  @override
+  String get planSuggestPersons => 'Who is eating?';
+
+  @override
+  String get planSuggestPastWeek =>
+      'This week is over. Switch to a current week in the plan.';
+
+  @override
+  String get planSuggestNoFreeSlot =>
+      'There is no free slot left this week for the chosen meals.';
+
+  @override
+  String get planSuggestNoRecipe =>
+      'No matching recipe found. Check meals, people and diets.';
+
+  @override
+  String get planSuggestNoSlotChosen => 'Choose at least one meal.';
+
+  @override
+  String get planSuggestBreakfastHint =>
+      'Breakfast is only suggested from recipes tagged “breakfast”.';
+
+  @override
+  String get planSuggestOther => 'Different dish';
+
+  @override
+  String get planSuggestRemove => 'Leave out';
+
+  @override
+  String get planSuggestShuffle => 'Shuffle';
+
+  @override
+  String planSuggestApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Accept $count meals',
+      one: 'Accept 1 meal',
+      zero: 'Nothing to add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSuggestNoOther => 'There is no other matching recipe.';
+
+  @override
+  String planSuggestDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals planned.',
+      one: '1 meal planned.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planSuggestChangeQuantity(String quantity) {
+    return 'Change amount: $quantity';
+  }
+
+  @override
+  String get planReasonPantryFull => 'all in stock';
+
+  @override
+  String get planReasonPantryPartial => 'partly in stock';
+
+  @override
+  String get planReasonFavorite => 'favourite';
+
+  @override
+  String get planReasonQuick => 'quick';
+
+  @override
+  String get planReasonLongAgo => 'not for a while';
+
+  @override
   String get productHubTitle => 'Product';
 
   @override
@@ -3335,7 +3528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyInternet =>
-      'The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account. Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.';
+      'The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account or comparing it with your Bring! list (the app then also loads Bring!\'s public item names). Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.';
 
   @override
   String get settingsSectionLimits => 'Known limitations';
@@ -3604,4 +3797,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shoppingSuggestRecipe => 'recipe';
+
+  @override
+  String get shoppingQuickAddHint => 'Quick add, e.g. 2 l milk';
+
+  @override
+  String get shoppingQuickAdd => 'Quick add';
+
+  @override
+  String shoppingQuickAddedOne(String name) {
+    return '“$name” added.';
+  }
+
+  @override
+  String shoppingQuickAddedMany(int count) {
+    return '$count items added.';
+  }
+
+  @override
+  String get shoppingStartMode => 'Start shopping';
+
+  @override
+  String get shoppingModeTitle => 'Shopping mode';
+
+  @override
+  String shoppingModeProgress(int done, int total) {
+    return '$done of $total in the cart';
+  }
+
+  @override
+  String get shoppingModeAllDone => 'Everything is in the cart!';
+
+  @override
+  String shoppingModeDone(int count) {
+    return 'In the cart ($count)';
+  }
+
+  @override
+  String get shoppingModeFinish => 'Done';
+
+  @override
+  String get shoppingModeEmpty => 'There is nothing on the list for this week.';
+
+  @override
+  String get shoppingAisleOrder => 'Aisle order';
+
+  @override
+  String get shoppingAisleOrderHint =>
+      'Put the departments in the order you walk through your shop. The list and shopping mode follow it.';
+
+  @override
+  String shoppingAisleUp(String name) {
+    return 'Move $name up';
+  }
+
+  @override
+  String shoppingAisleDown(String name) {
+    return 'Move $name down';
+  }
+
+  @override
+  String get shoppingAisleReset => 'Default';
 }

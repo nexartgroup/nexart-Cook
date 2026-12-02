@@ -137,5 +137,66 @@
   "shoppingPantryBought": "gekauft",
   "shoppingSuggestIngredient": "Zutat",
   "shoppingSuggestEarlier": "früher",
-  "shoppingSuggestRecipe": "Rezept"
+  "shoppingSuggestRecipe": "Rezept",
+  "shoppingQuickAddHint": "Schnell hinzufügen, z. B. 2 l Milch",
+  "shoppingQuickAdd": "Schnell hinzufügen",
+  "shoppingQuickAddedOne": "„{name}“ hinzugefügt.",
+  "@shoppingQuickAddedOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingQuickAddedMany": "{count} Artikel hinzugefügt.",
+  "@shoppingQuickAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingStartMode": "Einkaufen starten",
+  "shoppingModeTitle": "Einkaufsmodus",
+  "shoppingModeProgress": "{done} von {total} im Wagen",
+  "@shoppingModeProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeAllDone": "Alles im Wagen!",
+  "shoppingModeDone": "Im Wagen ({count})",
+  "@shoppingModeDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeFinish": "Fertig",
+  "shoppingModeEmpty": "Für diese Woche steht nichts auf der Liste.",
+  "shoppingAisleOrder": "Reihenfolge im Laden",
+  "shoppingAisleOrderHint": "Bring die Abteilungen in die Reihenfolge, in der du durch deinen Laden gehst. Liste und Einkaufsmodus folgen ihr.",
+  "shoppingAisleUp": "{name} nach oben",
+  "@shoppingAisleUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAisleDown": "{name} nach unten",
+  "@shoppingAisleDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAisleReset": "Standard"
 }

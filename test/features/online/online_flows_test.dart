@@ -258,13 +258,19 @@ void main() {
       await _tap(tester, _consent);
       expect(env.commons.requested, <String>['Vier Käse Pizza']);
       // Produktfoto und freies Foto.
-      expect(find.byKey(const ValueKey<String>('photoProduct-0')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('photoProduct-0')),
+        findsOneWidget,
+      );
       await _tap(tester, const ValueKey<String>('photoCommons-0'));
       expect(find.textContaining('Nick, CC BY-SA 4.0'), findsOneWidget);
       await _tap(tester, const ValueKey<String>('photoUse'));
 
       expect(find.byType(PhotoSearchScreen), findsNothing);
-      expect(env.photos.requested, contains(env.commons.photos.single.imageUrl));
+      expect(
+        env.photos.requested,
+        contains(env.commons.photos.single.imageUrl),
+      );
       expect(
         find.byKey(const ValueKey<String>('image-credit')),
         findsOneWidget,
@@ -284,7 +290,10 @@ void main() {
       await _pump(tester, env, const PhotoSearchScreen(initialQuery: 'pizza'));
       await _tap(tester, const ValueKey<String>('photoSearchRun'));
       await _tap(tester, _consent);
-      expect(find.byKey(const ValueKey<String>('photoProduct-0')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('photoProduct-0')),
+        findsOneWidget,
+      );
       expect(
         find.textContaining('Wikimedia Commons hat nicht rechtzeitig'),
         findsOneWidget,

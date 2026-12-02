@@ -375,5 +375,48 @@
         "type": "String"
       }
     }
-  }
+  },
+  "planSuggestButton": "Suggest week",
+  "planSuggestTitle": "Week suggestion",
+  "planSuggestIntro": "Suggestions for the free meals, matching the people, your pantry and some variety. Nothing is planned until you accept.",
+  "planSuggestMeals": "Meals",
+  "planSuggestPersons": "Who is eating?",
+  "planSuggestPastWeek": "This week is over. Switch to a current week in the plan.",
+  "planSuggestNoFreeSlot": "There is no free slot left this week for the chosen meals.",
+  "planSuggestNoRecipe": "No matching recipe found. Check meals, people and diets.",
+  "planSuggestNoSlotChosen": "Choose at least one meal.",
+  "planSuggestBreakfastHint": "Breakfast is only suggested from recipes tagged “breakfast”.",
+  "planSuggestOther": "Different dish",
+  "planSuggestRemove": "Leave out",
+  "planSuggestShuffle": "Shuffle",
+  "planSuggestApply": "{count, plural, =0{Nothing to add} =1{Accept 1 meal} other{Accept {count} meals}}",
+  "@planSuggestApply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSuggestNoOther": "There is no other matching recipe.",
+  "planSuggestDone": "{count, plural, =1{1 meal planned.} other{{count} meals planned.}}",
+  "@planSuggestDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSuggestChangeQuantity": "Change amount: {quantity}",
+  "@planSuggestChangeQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planReasonPantryFull": "all in stock",
+  "planReasonPantryPartial": "partly in stock",
+  "planReasonFavorite": "favourite",
+  "planReasonQuick": "quick",
+  "planReasonLongAgo": "not for a while"
 }

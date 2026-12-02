@@ -225,6 +225,69 @@
   "bringSettingsPasswordNotStored": "Das Passwort ist nicht gespeichert. Läuft die Anmeldung irgendwann ab, musst du dich neu anmelden.",
   "bringSettingsForgetPassword": "Passwort entfernen",
   "bringPasswordForgotten": "Passwort entfernt. Die Verbindung bleibt, bis Bring! die Anmeldung beendet.",
+  "bringCompareMenu": "Mit Bring! abgleichen",
+  "bringCompareButton": "Abgleichen",
+  "bringCompareTitle": "Bring!-Abgleich",
+  "bringCompareList": "Bring!-Liste „{list}“",
+  "@bringCompareList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringCompareSynced": "Beide Listen passen zusammen.",
+  "bringCompareMissing": "Fehlt in Bring! ({count})",
+  "@bringCompareMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareSend": "An Bring! senden",
+  "bringCompareDone": "In Bring! schon erledigt ({count})",
+  "@bringCompareDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareCheck": "Hier abhaken",
+  "bringCompareOnly": "Nur in Bring! ({count})",
+  "@bringCompareOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareTake": "In meine Liste übernehmen",
+  "bringCompareBoth": "Auf beiden Listen ({count})",
+  "@bringCompareBoth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareChecked": "{count, plural, =1{1 Artikel abgehakt.} other{{count} Artikel abgehakt.}}",
+  "@bringCompareChecked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareTaken": "{count, plural, =1{1 Artikel übernommen.} other{{count} Artikel übernommen.}}",
+  "@bringCompareTaken": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "appName": "neXart cook",
   "navRecipes": "Rezepte",
   "navPlan": "Plan",
@@ -1012,6 +1075,24 @@
   "moreAbout": "Über neXart cook",
   "moreAboutSubtitle": "Version und Lizenzen",
   "moreAboutLegalese": "neXart cook arbeitet offline. Deine Daten bleiben auf diesem Gerät. Nur auf deinen Wunsch geht es online: beim Import von einer Webseite und beim Senden der Einkaufsliste an Bring!.",
+  "homeHeroCommand": "cat woche.md",
+  "homeHeroPlan": "Planen",
+  "homeHeroShop": "Einkaufen",
+  "homeStatMeals": "Mahlzeiten",
+  "homeStatShopping": "Einkauf",
+  "homeStatPantry": "Vorrat",
+  "homeStatOpen": "{count} offen",
+  "@homeStatOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSectionPlan": "Planung",
+  "homeThemeToLight": "Helles Design",
+  "homeThemeToDark": "Dunkles Design",
+  "homeSlotsLegend": "Balken: Frühstück, Mittag, Abendbrot",
   "householdNameLabel": "Name des Haushalts",
   "householdRenameTooltip": "Haushalt umbenennen",
   "householdRenameTitle": "Haushalt umbenennen",
@@ -1620,6 +1701,49 @@
       }
     }
   },
+  "planSuggestButton": "Woche vorschlagen",
+  "planSuggestTitle": "Wochenvorschlag",
+  "planSuggestIntro": "Vorschläge für die freien Mahlzeiten, passend zu Personen, Vorrat und Abwechslung. Geplant wird erst, wenn du übernimmst.",
+  "planSuggestMeals": "Mahlzeiten",
+  "planSuggestPersons": "Wer isst mit?",
+  "planSuggestPastWeek": "Diese Woche ist vorbei. Wechsle im Plan zu einer aktuellen Woche.",
+  "planSuggestNoFreeSlot": "Für die gewählten Mahlzeiten ist in dieser Woche nichts mehr frei.",
+  "planSuggestNoRecipe": "Kein passendes Rezept gefunden. Prüfe Mahlzeiten, Personen und Ernährungsformen.",
+  "planSuggestNoSlotChosen": "Wähle mindestens eine Mahlzeit.",
+  "planSuggestBreakfastHint": "Frühstück schlägt die App nur aus Rezepten mit dem Tag „frühstück“ vor.",
+  "planSuggestOther": "Anderes Gericht",
+  "planSuggestRemove": "Weglassen",
+  "planSuggestShuffle": "Neu mischen",
+  "planSuggestApply": "{count, plural, =0{Übernehmen} =1{1 Mahlzeit übernehmen} other{{count} Mahlzeiten übernehmen}}",
+  "@planSuggestApply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSuggestNoOther": "Es gibt kein anderes passendes Rezept.",
+  "planSuggestDone": "{count, plural, =1{1 Mahlzeit geplant.} other{{count} Mahlzeiten geplant.}}",
+  "@planSuggestDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSuggestChangeQuantity": "Menge ändern: {quantity}",
+  "@planSuggestChangeQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planReasonPantryFull": "alles da",
+  "planReasonPantryPartial": "teilweise da",
+  "planReasonFavorite": "Favorit",
+  "planReasonQuick": "schnell",
+  "planReasonLongAgo": "lange nicht",
   "productHubTitle": "Produkt",
   "productHubSubtitle": "Strichcode, Vorder- und Rückseite einer Verpackung fotografieren. Daraus entsteht ein Rezept mit der Zubereitung von der Packung.",
   "productScreenTitle": "Produkt importieren",
@@ -2138,7 +2262,7 @@
   "settingsBackupTileHint": "Daten als Datei sichern, optional mit Passwort verschlüsselt, oder aus einer Datei wiederherstellen.",
   "settingsSectionPrivacy": "Datenschutz",
   "settingsPrivacyOffline": "Alle Daten bleiben auf deinem Gerät. neXart cook arbeitet offline, sammelt keine Telemetrie und überträgt von sich aus nichts an Dritte.",
-  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
+  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
   "settingsSectionLimits": "Bekannte Einschränkungen",
   "settingsLimitTimer": "Läuft ein Timer ab, während die App geschlossen oder im Hintergrund ist, gibt es keine Benachrichtigung. Die Restzeit wird korrekt weitergerechnet, der Alarm erscheint aber erst, wenn du die App wieder öffnest.",
   "settingsLimitOcr": "Die Texterkennung bei Fotos und das Lesen von PDFs arbeiten heuristisch. Prüfe importierte Rezepte immer, bevor du sie speicherst.",
@@ -2302,5 +2426,66 @@
   "shoppingPantryBought": "gekauft",
   "shoppingSuggestIngredient": "Zutat",
   "shoppingSuggestEarlier": "früher",
-  "shoppingSuggestRecipe": "Rezept"
+  "shoppingSuggestRecipe": "Rezept",
+  "shoppingQuickAddHint": "Schnell hinzufügen, z. B. 2 l Milch",
+  "shoppingQuickAdd": "Schnell hinzufügen",
+  "shoppingQuickAddedOne": "„{name}“ hinzugefügt.",
+  "@shoppingQuickAddedOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingQuickAddedMany": "{count} Artikel hinzugefügt.",
+  "@shoppingQuickAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingStartMode": "Einkaufen starten",
+  "shoppingModeTitle": "Einkaufsmodus",
+  "shoppingModeProgress": "{done} von {total} im Wagen",
+  "@shoppingModeProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeAllDone": "Alles im Wagen!",
+  "shoppingModeDone": "Im Wagen ({count})",
+  "@shoppingModeDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeFinish": "Fertig",
+  "shoppingModeEmpty": "Für diese Woche steht nichts auf der Liste.",
+  "shoppingAisleOrder": "Reihenfolge im Laden",
+  "shoppingAisleOrderHint": "Bring die Abteilungen in die Reihenfolge, in der du durch deinen Laden gehst. Liste und Einkaufsmodus folgen ihr.",
+  "shoppingAisleUp": "{name} nach oben",
+  "@shoppingAisleUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAisleDown": "{name} nach unten",
+  "@shoppingAisleDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAisleReset": "Standard"
 }

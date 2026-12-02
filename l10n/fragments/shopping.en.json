@@ -137,5 +137,66 @@
   "shoppingPantryBought": "bought",
   "shoppingSuggestIngredient": "ingredient",
   "shoppingSuggestEarlier": "earlier",
-  "shoppingSuggestRecipe": "recipe"
+  "shoppingSuggestRecipe": "recipe",
+  "shoppingQuickAddHint": "Quick add, e.g. 2 l milk",
+  "shoppingQuickAdd": "Quick add",
+  "shoppingQuickAddedOne": "“{name}” added.",
+  "@shoppingQuickAddedOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingQuickAddedMany": "{count} items added.",
+  "@shoppingQuickAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingStartMode": "Start shopping",
+  "shoppingModeTitle": "Shopping mode",
+  "shoppingModeProgress": "{done} of {total} in the cart",
+  "@shoppingModeProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeAllDone": "Everything is in the cart!",
+  "shoppingModeDone": "In the cart ({count})",
+  "@shoppingModeDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingModeFinish": "Done",
+  "shoppingModeEmpty": "There is nothing on the list for this week.",
+  "shoppingAisleOrder": "Aisle order",
+  "shoppingAisleOrderHint": "Put the departments in the order you walk through your shop. The list and shopping mode follow it.",
+  "shoppingAisleUp": "Move {name} up",
+  "@shoppingAisleUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAisleDown": "Move {name} down",
+  "@shoppingAisleDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingAisleReset": "Default"
 }

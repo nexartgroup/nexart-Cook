@@ -12,21 +12,44 @@ class CatalogController extends ChangeNotifier {
 
   final SettingsRepository _repository;
 
+  static const String keyCategoryOrder = 'categoryOrder';
+
   List<FoodCategory> _custom = const <FoodCategory>[];
+
+  /// Reihenfolge der Abteilungen im Laden (leer: Standard).
+  List<String> _order = const <String>[];
 
   /// Mahlzeitenslots (Frühstück, Mittag, Abendbrot).
   List<MealSlot> get slots => MealSlot.defaults;
 
   List<FoodCategory> get customCategories => _custom;
 
-  /// Systemgruppen gefolgt von eigenen Gruppen, nach Sortierung.
-  List<FoodCategory> get categories =>
-      <FoodCategory>[...FoodCategory.defaults, ..._custom]
-        ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+  /// Systemgruppen und eigene Gruppen in der Reihenfolge des Ladens, sonst
+  /// nach Standardsortierung (neue Gruppen stehen hinten).
+  List<FoodCategory> get categories {
+    final all = <FoodCategory>[...FoodCategory.defaults, ..._custom]
+      ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    if (_order.isEmpty) return all;
+    final position = <String, int>{
+      for (var i = 0; i < _order.length; i++) _order[i]: i,
+    };
+    int rank(FoodCategory c) => position[c.id] ?? _order.length + c.sortOrder;
+    return all..sort((a, b) => rank(a).compareTo(rank(b)));
+  }
 
-  Map<String, int> get categoryOrder => <String, int>{
-    for (final c in categories) c.id: c.sortOrder,
-  };
+  Map<String, int> get categoryOrder {
+    final list = categories;
+    return <String, int>{for (var i = 0; i < list.length; i++) list[i].id: i};
+  }
+
+  bool get hasCustomOrder => _order.isNotEmpty;
+
+  /// Legt die Reihenfolge der Abteilungen fest; leer stellt den Standard her.
+  Future<void> setCategoryOrder(List<String> ids) async {
+    _order = List<String>.unmodifiable(ids);
+    notifyListeners();
+    await _repository.set(keyCategoryOrder, ids.isEmpty ? null : ids);
+  }
 
   Map<String, int> get slotOrder => <String, int>{
     for (final s in slots) s.id: s.sortOrder,
@@ -45,6 +68,10 @@ class CatalogController extends ChangeNotifier {
 
   Future<void> load() async {
     _custom = await _repository.loadCustomCategories();
+    final stored = (await _repository.loadAll())[keyCategoryOrder];
+    _order = stored is List
+        ? stored.whereType<String>().toList(growable: false)
+        : const <String>[];
     notifyListeners();
   }
 

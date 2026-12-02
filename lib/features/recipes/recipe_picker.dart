@@ -255,8 +255,12 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                         return _PickerRow(
                           key: ValueKey<String>('picker-${recipe.id}'),
                           recipe: recipe,
-                          suggestion: context.read<PlanController>()
-                              .suggestQuantity(recipe, widget.forPersons.length),
+                          suggestion: context
+                              .read<PlanController>()
+                              .suggestQuantity(
+                                recipe,
+                                widget.forPersons.length,
+                              ),
                           availability: _of(recipe),
                           onTap: () => Navigator.pop(context, recipe),
                         );

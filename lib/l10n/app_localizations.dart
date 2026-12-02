@@ -758,6 +758,90 @@ abstract class AppLocalizations {
   /// **'Passwort entfernt. Die Verbindung bleibt, bis Bring! die Anmeldung beendet.'**
   String get bringPasswordForgotten;
 
+  /// No description provided for @bringCompareMenu.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Bring! abgleichen'**
+  String get bringCompareMenu;
+
+  /// No description provided for @bringCompareButton.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgleichen'**
+  String get bringCompareButton;
+
+  /// No description provided for @bringCompareTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring!-Abgleich'**
+  String get bringCompareTitle;
+
+  /// No description provided for @bringCompareList.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring!-Liste „{list}“'**
+  String bringCompareList(String list);
+
+  /// No description provided for @bringCompareSynced.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Listen passen zusammen.'**
+  String get bringCompareSynced;
+
+  /// No description provided for @bringCompareMissing.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehlt in Bring! ({count})'**
+  String bringCompareMissing(int count);
+
+  /// No description provided for @bringCompareSend.
+  ///
+  /// In de, this message translates to:
+  /// **'An Bring! senden'**
+  String get bringCompareSend;
+
+  /// No description provided for @bringCompareDone.
+  ///
+  /// In de, this message translates to:
+  /// **'In Bring! schon erledigt ({count})'**
+  String bringCompareDone(int count);
+
+  /// No description provided for @bringCompareCheck.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier abhaken'**
+  String get bringCompareCheck;
+
+  /// No description provided for @bringCompareOnly.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur in Bring! ({count})'**
+  String bringCompareOnly(int count);
+
+  /// No description provided for @bringCompareTake.
+  ///
+  /// In de, this message translates to:
+  /// **'In meine Liste übernehmen'**
+  String get bringCompareTake;
+
+  /// No description provided for @bringCompareBoth.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf beiden Listen ({count})'**
+  String bringCompareBoth(int count);
+
+  /// No description provided for @bringCompareChecked.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Artikel abgehakt.} other{{count} Artikel abgehakt.}}'**
+  String bringCompareChecked(int count);
+
+  /// No description provided for @bringCompareTaken.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Artikel übernommen.} other{{count} Artikel übernommen.}}'**
+  String bringCompareTaken(int count);
+
   /// No description provided for @appName.
   ///
   /// In de, this message translates to:
@@ -2736,6 +2820,72 @@ abstract class AppLocalizations {
   /// **'neXart cook arbeitet offline. Deine Daten bleiben auf diesem Gerät. Nur auf deinen Wunsch geht es online: beim Import von einer Webseite und beim Senden der Einkaufsliste an Bring!.'**
   String get moreAboutLegalese;
 
+  /// No description provided for @homeHeroCommand.
+  ///
+  /// In de, this message translates to:
+  /// **'cat woche.md'**
+  String get homeHeroCommand;
+
+  /// No description provided for @homeHeroPlan.
+  ///
+  /// In de, this message translates to:
+  /// **'Planen'**
+  String get homeHeroPlan;
+
+  /// No description provided for @homeHeroShop.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufen'**
+  String get homeHeroShop;
+
+  /// No description provided for @homeStatMeals.
+  ///
+  /// In de, this message translates to:
+  /// **'Mahlzeiten'**
+  String get homeStatMeals;
+
+  /// No description provided for @homeStatShopping.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkauf'**
+  String get homeStatShopping;
+
+  /// No description provided for @homeStatPantry.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorrat'**
+  String get homeStatPantry;
+
+  /// No description provided for @homeStatOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} offen'**
+  String homeStatOpen(int count);
+
+  /// No description provided for @homeSectionPlan.
+  ///
+  /// In de, this message translates to:
+  /// **'Planung'**
+  String get homeSectionPlan;
+
+  /// No description provided for @homeThemeToLight.
+  ///
+  /// In de, this message translates to:
+  /// **'Helles Design'**
+  String get homeThemeToLight;
+
+  /// No description provided for @homeThemeToDark.
+  ///
+  /// In de, this message translates to:
+  /// **'Dunkles Design'**
+  String get homeThemeToDark;
+
+  /// No description provided for @homeSlotsLegend.
+  ///
+  /// In de, this message translates to:
+  /// **'Balken: Frühstück, Mittag, Abendbrot'**
+  String get homeSlotsLegend;
+
   /// No description provided for @householdNameLabel.
   ///
   /// In de, this message translates to:
@@ -4127,6 +4277,138 @@ abstract class AppLocalizations {
   /// **'Vorschlag: {quantity}'**
   String planPickerSuggestion(String quantity);
 
+  /// No description provided for @planSuggestButton.
+  ///
+  /// In de, this message translates to:
+  /// **'Woche vorschlagen'**
+  String get planSuggestButton;
+
+  /// No description provided for @planSuggestTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wochenvorschlag'**
+  String get planSuggestTitle;
+
+  /// No description provided for @planSuggestIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschläge für die freien Mahlzeiten, passend zu Personen, Vorrat und Abwechslung. Geplant wird erst, wenn du übernimmst.'**
+  String get planSuggestIntro;
+
+  /// No description provided for @planSuggestMeals.
+  ///
+  /// In de, this message translates to:
+  /// **'Mahlzeiten'**
+  String get planSuggestMeals;
+
+  /// No description provided for @planSuggestPersons.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer isst mit?'**
+  String get planSuggestPersons;
+
+  /// No description provided for @planSuggestPastWeek.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Woche ist vorbei. Wechsle im Plan zu einer aktuellen Woche.'**
+  String get planSuggestPastWeek;
+
+  /// No description provided for @planSuggestNoFreeSlot.
+  ///
+  /// In de, this message translates to:
+  /// **'Für die gewählten Mahlzeiten ist in dieser Woche nichts mehr frei.'**
+  String get planSuggestNoFreeSlot;
+
+  /// No description provided for @planSuggestNoRecipe.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein passendes Rezept gefunden. Prüfe Mahlzeiten, Personen und Ernährungsformen.'**
+  String get planSuggestNoRecipe;
+
+  /// No description provided for @planSuggestNoSlotChosen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle mindestens eine Mahlzeit.'**
+  String get planSuggestNoSlotChosen;
+
+  /// No description provided for @planSuggestBreakfastHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Frühstück schlägt die App nur aus Rezepten mit dem Tag „frühstück“ vor.'**
+  String get planSuggestBreakfastHint;
+
+  /// No description provided for @planSuggestOther.
+  ///
+  /// In de, this message translates to:
+  /// **'Anderes Gericht'**
+  String get planSuggestOther;
+
+  /// No description provided for @planSuggestRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Weglassen'**
+  String get planSuggestRemove;
+
+  /// No description provided for @planSuggestShuffle.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu mischen'**
+  String get planSuggestShuffle;
+
+  /// No description provided for @planSuggestApply.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Übernehmen} =1{1 Mahlzeit übernehmen} other{{count} Mahlzeiten übernehmen}}'**
+  String planSuggestApply(int count);
+
+  /// No description provided for @planSuggestNoOther.
+  ///
+  /// In de, this message translates to:
+  /// **'Es gibt kein anderes passendes Rezept.'**
+  String get planSuggestNoOther;
+
+  /// No description provided for @planSuggestDone.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Mahlzeit geplant.} other{{count} Mahlzeiten geplant.}}'**
+  String planSuggestDone(int count);
+
+  /// No description provided for @planSuggestChangeQuantity.
+  ///
+  /// In de, this message translates to:
+  /// **'Menge ändern: {quantity}'**
+  String planSuggestChangeQuantity(String quantity);
+
+  /// No description provided for @planReasonPantryFull.
+  ///
+  /// In de, this message translates to:
+  /// **'alles da'**
+  String get planReasonPantryFull;
+
+  /// No description provided for @planReasonPantryPartial.
+  ///
+  /// In de, this message translates to:
+  /// **'teilweise da'**
+  String get planReasonPantryPartial;
+
+  /// No description provided for @planReasonFavorite.
+  ///
+  /// In de, this message translates to:
+  /// **'Favorit'**
+  String get planReasonFavorite;
+
+  /// No description provided for @planReasonQuick.
+  ///
+  /// In de, this message translates to:
+  /// **'schnell'**
+  String get planReasonQuick;
+
+  /// No description provided for @planReasonLongAgo.
+  ///
+  /// In de, this message translates to:
+  /// **'lange nicht'**
+  String get planReasonLongAgo;
+
   /// No description provided for @productHubTitle.
   ///
   /// In de, this message translates to:
@@ -5420,7 +5702,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyInternet.
   ///
   /// In de, this message translates to:
-  /// **'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.'**
+  /// **'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.'**
   String get settingsPrivacyInternet;
 
   /// No description provided for @settingsSectionLimits.
@@ -5872,6 +6154,102 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Rezept'**
   String get shoppingSuggestRecipe;
+
+  /// No description provided for @shoppingQuickAddHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnell hinzufügen, z. B. 2 l Milch'**
+  String get shoppingQuickAddHint;
+
+  /// No description provided for @shoppingQuickAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnell hinzufügen'**
+  String get shoppingQuickAdd;
+
+  /// No description provided for @shoppingQuickAddedOne.
+  ///
+  /// In de, this message translates to:
+  /// **'„{name}“ hinzugefügt.'**
+  String shoppingQuickAddedOne(String name);
+
+  /// No description provided for @shoppingQuickAddedMany.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Artikel hinzugefügt.'**
+  String shoppingQuickAddedMany(int count);
+
+  /// No description provided for @shoppingStartMode.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufen starten'**
+  String get shoppingStartMode;
+
+  /// No description provided for @shoppingModeTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufsmodus'**
+  String get shoppingModeTitle;
+
+  /// No description provided for @shoppingModeProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'{done} von {total} im Wagen'**
+  String shoppingModeProgress(int done, int total);
+
+  /// No description provided for @shoppingModeAllDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles im Wagen!'**
+  String get shoppingModeAllDone;
+
+  /// No description provided for @shoppingModeDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Wagen ({count})'**
+  String shoppingModeDone(int count);
+
+  /// No description provided for @shoppingModeFinish.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get shoppingModeFinish;
+
+  /// No description provided for @shoppingModeEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Für diese Woche steht nichts auf der Liste.'**
+  String get shoppingModeEmpty;
+
+  /// No description provided for @shoppingAisleOrder.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihenfolge im Laden'**
+  String get shoppingAisleOrder;
+
+  /// No description provided for @shoppingAisleOrderHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring die Abteilungen in die Reihenfolge, in der du durch deinen Laden gehst. Liste und Einkaufsmodus folgen ihr.'**
+  String get shoppingAisleOrderHint;
+
+  /// No description provided for @shoppingAisleUp.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} nach oben'**
+  String shoppingAisleUp(String name);
+
+  /// No description provided for @shoppingAisleDown.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} nach unten'**
+  String shoppingAisleDown(String name);
+
+  /// No description provided for @shoppingAisleReset.
+  ///
+  /// In de, this message translates to:
+  /// **'Standard'**
+  String get shoppingAisleReset;
 }
 
 class _AppLocalizationsDelegate

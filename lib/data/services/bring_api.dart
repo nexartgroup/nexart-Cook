@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import '../../core/ids.dart';
+import 'http_get.dart';
 
 /// Anmeldung bei Bring!: Zugriffs- und Erneuerungsschlüssel, nie das Passwort.
 class BringSession {
@@ -124,6 +125,20 @@ class BringException implements Exception {
       'BringException($error${statusCode == null ? '' : ', $statusCode'})';
 }
 
+/// Inhalt einer Bring!-Liste.
+class BringListContent {
+  const BringListContent({
+    this.purchase = const <BringEntry>[],
+    this.recently = const <BringEntry>[],
+  });
+
+  /// Offene Artikel.
+  final List<BringEntry> purchase;
+
+  /// Zuletzt in Bring! Erledigtes.
+  final List<BringEntry> recently;
+}
+
 /// Ergebnis des Hinzufügens: wie viele Artikel Bring! angenommen hat.
 class BringAddResult {
   const BringAddResult({required this.added});
@@ -144,6 +159,14 @@ abstract interface class BringApi {
 
   Future<List<BringList>> loadLists(BringSession session);
 
+  /// Liest die Liste. Artikel aus Bring!s Katalog tragen dort Schweizer Namen
+  /// und werden in die Sprache [locale] (`de-DE`, `en-US`) übersetzt.
+  Future<BringListContent> loadItems(
+    BringSession session,
+    String listUuid, {
+    required String locale,
+  });
+
   Future<BringAddResult> addItems(
     BringSession session,
     String listUuid,
@@ -154,14 +177,21 @@ abstract interface class BringApi {
 class HttpBringApi implements BringApi {
   HttpBringApi({
     Uri? baseUrl,
+    Uri? catalogUrl,
     this.timeout = const Duration(seconds: 20),
     DateTime Function()? now,
   }) : baseUrl = baseUrl ?? Uri.parse('https://api.getbring.com/rest/'),
+       catalogUrl = catalogUrl ?? Uri.parse('https://web.getbring.com/locale/'),
        _now = now ?? DateTime.now;
 
   final Uri baseUrl;
+
+  /// Ort der öffentlichen Übersetzungen des Artikelkatalogs.
+  final Uri catalogUrl;
   final Duration timeout;
   final DateTime Function() _now;
+  final Map<String, Map<String, String>> _catalogs =
+      <String, Map<String, String>>{};
 
   /// Öffentlicher Client-Schlüssel der Bring!-Weboberfläche (nicht geheim, von
   /// offenen Bring!-Clients so verwendet).
@@ -267,6 +297,72 @@ class HttpBringApi implements BringApi {
       }
     }
     return result;
+  }
+
+  @override
+  Future<BringListContent> loadItems(
+    BringSession session,
+    String listUuid, {
+    required String locale,
+  }) async {
+    final response = await _send(
+      'GET',
+      'v2/bringlists/${Uri.encodeComponent(listUuid)}',
+      headers: _authHeaders(session),
+    );
+    final json = _decodeObject(response);
+    // Neuere Antworten fassen beides unter "items" zusammen.
+    final items = json['items'] is Map ? json['items']! as Map : json;
+    final purchase = items['purchase'];
+    final recently = items['recently'];
+    if (purchase is! List) {
+      throw const BringException(BringError.unexpectedResponse);
+    }
+    final names = await _catalog(locale);
+    List<BringEntry> read(Object? list) => <BringEntry>[
+      if (list is List)
+        for (final entry in list.whereType<Map<Object?, Object?>>())
+          if ((entry['itemId'] ?? entry['name']) case final String id
+              when id.isNotEmpty)
+            BringEntry(
+              name: names[id] ?? id,
+              spec: entry['specification'] is String
+                  ? entry['specification']! as String
+                  : '',
+            ),
+    ];
+    return BringListContent(purchase: read(purchase), recently: read(recently));
+  }
+
+  /// Katalognamen in der Sprache [locale]. Fehlen sie, bleiben die Namen von
+  /// Bring! stehen (selbst angelegte Artikel stimmen ohnehin).
+  Future<Map<String, String>> _catalog(String locale) async {
+    final known = _catalogs[locale];
+    if (known != null || locale == 'de-CH') {
+      return known ?? const <String, String>{};
+    }
+    try {
+      final result = await httpGet(
+        catalogUrl.resolve('articles.$locale.json'),
+        userAgent: appUserAgent,
+        timeout: timeout,
+        maxBytes: 1024 * 1024,
+        accept: 'application/json',
+        allow: (uri) => uri.host == catalogUrl.host,
+      );
+      if (!result.isOk) return const <String, String>{};
+      final json = jsonDecode(utf8.decode(result.bytes));
+      if (json is! Map) return const <String, String>{};
+      return _catalogs[locale] = <String, String>{
+        for (final e in json.entries)
+          if (e.key is String && e.value is String)
+            e.key as String: e.value as String,
+      };
+    } on HttpGetException {
+      return const <String, String>{};
+    } on FormatException {
+      return const <String, String>{};
+    }
   }
 
   @override

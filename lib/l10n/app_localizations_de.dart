@@ -445,6 +445,74 @@ class AppLocalizationsDe extends AppLocalizations {
       'Passwort entfernt. Die Verbindung bleibt, bis Bring! die Anmeldung beendet.';
 
   @override
+  String get bringCompareMenu => 'Mit Bring! abgleichen';
+
+  @override
+  String get bringCompareButton => 'Abgleichen';
+
+  @override
+  String get bringCompareTitle => 'Bring!-Abgleich';
+
+  @override
+  String bringCompareList(String list) {
+    return 'Bring!-Liste „$list“';
+  }
+
+  @override
+  String get bringCompareSynced => 'Beide Listen passen zusammen.';
+
+  @override
+  String bringCompareMissing(int count) {
+    return 'Fehlt in Bring! ($count)';
+  }
+
+  @override
+  String get bringCompareSend => 'An Bring! senden';
+
+  @override
+  String bringCompareDone(int count) {
+    return 'In Bring! schon erledigt ($count)';
+  }
+
+  @override
+  String get bringCompareCheck => 'Hier abhaken';
+
+  @override
+  String bringCompareOnly(int count) {
+    return 'Nur in Bring! ($count)';
+  }
+
+  @override
+  String get bringCompareTake => 'In meine Liste übernehmen';
+
+  @override
+  String bringCompareBoth(int count) {
+    return 'Auf beiden Listen ($count)';
+  }
+
+  @override
+  String bringCompareChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel abgehakt.',
+      one: '1 Artikel abgehakt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bringCompareTaken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel übernommen.',
+      one: '1 Artikel übernommen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get appName => 'neXart cook';
 
   @override
@@ -1654,6 +1722,41 @@ class AppLocalizationsDe extends AppLocalizations {
       'neXart cook arbeitet offline. Deine Daten bleiben auf diesem Gerät. Nur auf deinen Wunsch geht es online: beim Import von einer Webseite und beim Senden der Einkaufsliste an Bring!.';
 
   @override
+  String get homeHeroCommand => 'cat woche.md';
+
+  @override
+  String get homeHeroPlan => 'Planen';
+
+  @override
+  String get homeHeroShop => 'Einkaufen';
+
+  @override
+  String get homeStatMeals => 'Mahlzeiten';
+
+  @override
+  String get homeStatShopping => 'Einkauf';
+
+  @override
+  String get homeStatPantry => 'Vorrat';
+
+  @override
+  String homeStatOpen(int count) {
+    return '$count offen';
+  }
+
+  @override
+  String get homeSectionPlan => 'Planung';
+
+  @override
+  String get homeThemeToLight => 'Helles Design';
+
+  @override
+  String get homeThemeToDark => 'Dunkles Design';
+
+  @override
+  String get homeSlotsLegend => 'Balken: Frühstück, Mittag, Abendbrot';
+
+  @override
   String get householdNameLabel => 'Name des Haushalts';
 
   @override
@@ -2504,6 +2607,96 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get planSuggestButton => 'Woche vorschlagen';
+
+  @override
+  String get planSuggestTitle => 'Wochenvorschlag';
+
+  @override
+  String get planSuggestIntro =>
+      'Vorschläge für die freien Mahlzeiten, passend zu Personen, Vorrat und Abwechslung. Geplant wird erst, wenn du übernimmst.';
+
+  @override
+  String get planSuggestMeals => 'Mahlzeiten';
+
+  @override
+  String get planSuggestPersons => 'Wer isst mit?';
+
+  @override
+  String get planSuggestPastWeek =>
+      'Diese Woche ist vorbei. Wechsle im Plan zu einer aktuellen Woche.';
+
+  @override
+  String get planSuggestNoFreeSlot =>
+      'Für die gewählten Mahlzeiten ist in dieser Woche nichts mehr frei.';
+
+  @override
+  String get planSuggestNoRecipe =>
+      'Kein passendes Rezept gefunden. Prüfe Mahlzeiten, Personen und Ernährungsformen.';
+
+  @override
+  String get planSuggestNoSlotChosen => 'Wähle mindestens eine Mahlzeit.';
+
+  @override
+  String get planSuggestBreakfastHint =>
+      'Frühstück schlägt die App nur aus Rezepten mit dem Tag „frühstück“ vor.';
+
+  @override
+  String get planSuggestOther => 'Anderes Gericht';
+
+  @override
+  String get planSuggestRemove => 'Weglassen';
+
+  @override
+  String get planSuggestShuffle => 'Neu mischen';
+
+  @override
+  String planSuggestApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mahlzeiten übernehmen',
+      one: '1 Mahlzeit übernehmen',
+      zero: 'Übernehmen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSuggestNoOther => 'Es gibt kein anderes passendes Rezept.';
+
+  @override
+  String planSuggestDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Mahlzeiten geplant.',
+      one: '1 Mahlzeit geplant.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String planSuggestChangeQuantity(String quantity) {
+    return 'Menge ändern: $quantity';
+  }
+
+  @override
+  String get planReasonPantryFull => 'alles da';
+
+  @override
+  String get planReasonPantryPartial => 'teilweise da';
+
+  @override
+  String get planReasonFavorite => 'Favorit';
+
+  @override
+  String get planReasonQuick => 'schnell';
+
+  @override
+  String get planReasonLongAgo => 'lange nicht';
+
+  @override
   String get productHubTitle => 'Produkt';
 
   @override
@@ -3350,7 +3543,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsPrivacyInternet =>
-      'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.';
+      'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto bzw. beim Abgleich mit deiner Bring!-Liste (dabei lädt die App auch Bring!s öffentliche Artikelnamen). Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.';
 
   @override
   String get settingsSectionLimits => 'Bekannte Einschränkungen';
@@ -3619,4 +3812,65 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shoppingSuggestRecipe => 'Rezept';
+
+  @override
+  String get shoppingQuickAddHint => 'Schnell hinzufügen, z. B. 2 l Milch';
+
+  @override
+  String get shoppingQuickAdd => 'Schnell hinzufügen';
+
+  @override
+  String shoppingQuickAddedOne(String name) {
+    return '„$name“ hinzugefügt.';
+  }
+
+  @override
+  String shoppingQuickAddedMany(int count) {
+    return '$count Artikel hinzugefügt.';
+  }
+
+  @override
+  String get shoppingStartMode => 'Einkaufen starten';
+
+  @override
+  String get shoppingModeTitle => 'Einkaufsmodus';
+
+  @override
+  String shoppingModeProgress(int done, int total) {
+    return '$done von $total im Wagen';
+  }
+
+  @override
+  String get shoppingModeAllDone => 'Alles im Wagen!';
+
+  @override
+  String shoppingModeDone(int count) {
+    return 'Im Wagen ($count)';
+  }
+
+  @override
+  String get shoppingModeFinish => 'Fertig';
+
+  @override
+  String get shoppingModeEmpty => 'Für diese Woche steht nichts auf der Liste.';
+
+  @override
+  String get shoppingAisleOrder => 'Reihenfolge im Laden';
+
+  @override
+  String get shoppingAisleOrderHint =>
+      'Bring die Abteilungen in die Reihenfolge, in der du durch deinen Laden gehst. Liste und Einkaufsmodus folgen ihr.';
+
+  @override
+  String shoppingAisleUp(String name) {
+    return '$name nach oben';
+  }
+
+  @override
+  String shoppingAisleDown(String name) {
+    return '$name nach unten';
+  }
+
+  @override
+  String get shoppingAisleReset => 'Standard';
 }

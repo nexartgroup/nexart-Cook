@@ -218,7 +218,7 @@ void main() {
           tester,
           env,
           const HomeScreen(),
-          size: phone,
+          size: const Size(360, 3200),
         );
         await state.plan.addEntry(
           date: DateTime(2026, 10, 7),

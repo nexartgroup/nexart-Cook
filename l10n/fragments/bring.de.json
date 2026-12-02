@@ -83,5 +83,68 @@
   "bringSettingsPasswordStored": "Verbunden bleiben: Das Passwort ist verschlüsselt auf diesem Gerät gespeichert.",
   "bringSettingsPasswordNotStored": "Das Passwort ist nicht gespeichert. Läuft die Anmeldung irgendwann ab, musst du dich neu anmelden.",
   "bringSettingsForgetPassword": "Passwort entfernen",
-  "bringPasswordForgotten": "Passwort entfernt. Die Verbindung bleibt, bis Bring! die Anmeldung beendet."
+  "bringPasswordForgotten": "Passwort entfernt. Die Verbindung bleibt, bis Bring! die Anmeldung beendet.",
+  "bringCompareMenu": "Mit Bring! abgleichen",
+  "bringCompareButton": "Abgleichen",
+  "bringCompareTitle": "Bring!-Abgleich",
+  "bringCompareList": "Bring!-Liste „{list}“",
+  "@bringCompareList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "bringCompareSynced": "Beide Listen passen zusammen.",
+  "bringCompareMissing": "Fehlt in Bring! ({count})",
+  "@bringCompareMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareSend": "An Bring! senden",
+  "bringCompareDone": "In Bring! schon erledigt ({count})",
+  "@bringCompareDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareCheck": "Hier abhaken",
+  "bringCompareOnly": "Nur in Bring! ({count})",
+  "@bringCompareOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareTake": "In meine Liste übernehmen",
+  "bringCompareBoth": "Auf beiden Listen ({count})",
+  "@bringCompareBoth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareChecked": "{count, plural, =1{1 Artikel abgehakt.} other{{count} Artikel abgehakt.}}",
+  "@bringCompareChecked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bringCompareTaken": "{count, plural, =1{1 Artikel übernommen.} other{{count} Artikel übernommen.}}",
+  "@bringCompareTaken": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

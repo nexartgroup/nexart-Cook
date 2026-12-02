@@ -91,5 +91,23 @@
   "moreBackupSubtitle": "Daten sichern, wiederherstellen und Rezepte austauschen",
   "moreAbout": "Über neXart cook",
   "moreAboutSubtitle": "Version und Lizenzen",
-  "moreAboutLegalese": "neXart cook arbeitet offline. Deine Daten bleiben auf diesem Gerät. Nur auf deinen Wunsch geht es online: beim Import von einer Webseite und beim Senden der Einkaufsliste an Bring!."
+  "moreAboutLegalese": "neXart cook arbeitet offline. Deine Daten bleiben auf diesem Gerät. Nur auf deinen Wunsch geht es online: beim Import von einer Webseite und beim Senden der Einkaufsliste an Bring!.",
+  "homeHeroCommand": "cat woche.md",
+  "homeHeroPlan": "Planen",
+  "homeHeroShop": "Einkaufen",
+  "homeStatMeals": "Mahlzeiten",
+  "homeStatShopping": "Einkauf",
+  "homeStatPantry": "Vorrat",
+  "homeStatOpen": "{count} offen",
+  "@homeStatOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSectionPlan": "Planung",
+  "homeThemeToLight": "Helles Design",
+  "homeThemeToDark": "Dunkles Design",
+  "homeSlotsLegend": "Balken: Frühstück, Mittag, Abendbrot"
 }

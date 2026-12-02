@@ -262,6 +262,22 @@ class FakeBringApi implements BringApi {
     return lists;
   }
 
+  /// Inhalt der gelesenen Liste.
+  BringListContent content = const BringListContent();
+  final List<String> readLocales = <String>[];
+
+  @override
+  Future<BringListContent> loadItems(
+    BringSession session,
+    String listUuid, {
+    required String locale,
+  }) async {
+    _throwPending();
+    _requireValid(session);
+    readLocales.add(locale);
+    return content;
+  }
+
   @override
   Future<BringAddResult> addItems(
     BringSession session,
