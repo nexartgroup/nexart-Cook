@@ -70,15 +70,23 @@ Stream<LicenseEntry> _bundledLicenses() async* {
   );
   yield const LicenseEntryWithLineBreaks(
     <String>['Open Food Facts'],
-    'Product data of the product import (name, brand, quantity, ingredients) '
-    'come from Open Food Facts (https://world.openfoodfacts.org), a database '
-    'made by volunteers. The database is available under the Open Database '
-    'License (ODbL) 1.0, the individual contents under the Database Contents '
-    'License (DbCL) 1.0 and the product images under CC BY-SA 3.0. The app '
-    'looks products up one at a time by barcode, stores the result only as '
-    'part of a recipe you save, and names the source in that recipe.\n\n'
-    'Licenses: https://opendatacommons.org/licenses/odbl/1-0/ and '
-    'https://opendatacommons.org/licenses/dbcl/1-0/',
+    'Product data (name, brand, quantity, ingredients) and product photos come '
+    'from Open Food Facts (https://world.openfoodfacts.org), a database made '
+    'by volunteers. The database is available under the Open Database License '
+    '(ODbL) 1.0, the individual contents under the Database Contents License '
+    '(DbCL) 1.0 and the product images under CC BY-SA 3.0. The app searches '
+    'and looks products up only when you ask for it, stores the result only as '
+    'part of what you save, and names the source of a photo next to it.\n\n'
+    'Licenses: https://opendatacommons.org/licenses/odbl/1-0/, '
+    'https://opendatacommons.org/licenses/dbcl/1-0/ and '
+    'https://creativecommons.org/licenses/by-sa/3.0/',
+  );
+  yield const LicenseEntryWithLineBreaks(
+    <String>['Wikimedia Commons'],
+    'Photos found with the online photo search can come from Wikimedia Commons '
+    '(https://commons.wikimedia.org). Each photo has its own free license and '
+    'author; the app stores both with the recipe and shows them next to the '
+    'photo.',
   );
   yield LicenseEntryWithLineBreaks(
     <String>['IBM Plex Sans, IBM Plex Mono'],

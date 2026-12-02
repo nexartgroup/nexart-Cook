@@ -11,6 +11,8 @@ import '../../data/services/platform_services.dart';
 import '../../domain/importing/recipe_draft.dart';
 import '../../domain/models/catalog.dart';
 import '../../domain/models/recipe.dart';
+import '../../domain/products/product_info.dart';
+import '../../domain/products/product_ingredient.dart';
 import '../../domain/recipes/consumption_assigner.dart';
 import '../../domain/recipes/recipe_validation.dart';
 import '../../domain/units/unit_converter.dart';
@@ -21,6 +23,8 @@ import '../../shared/widgets/panel_card.dart';
 import '../../state/catalog_controller.dart';
 import '../../state/recipe_controller.dart';
 import '../../state/settings_controller.dart';
+import '../online/photo_search_screen.dart';
+import '../online/product_search_screen.dart';
 import 'editor/basics_section.dart';
 import 'editor/consumption_panel.dart';
 import 'editor/editor_bars.dart';
@@ -41,6 +45,7 @@ class RecipeEditorScreen extends StatefulWidget {
     this.recipe,
     this.importWarnings = const <ImportWarning>[],
     this.initialImage,
+    this.initialImageCredit,
   });
 
   /// `null` = neues leeres Rezept.
@@ -51,6 +56,9 @@ class RecipeEditorScreen extends StatefulWidget {
 
   /// Vorbelegtes Bild (Bytes aus Kamera/Galerie/Datei).
   final Uint8List? initialImage;
+
+  /// Namensnennung zu [initialImage], wenn es aus einer offenen Quelle kommt.
+  final String? initialImageCredit;
 
   @override
   State<RecipeEditorScreen> createState() => _RecipeEditorScreenState();
@@ -75,6 +83,7 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
   final GlobalKey _panelKey = GlobalKey();
 
   Uint8List? _newImage;
+  String? _imageCredit;
   bool _removeImage = false;
 
   // Zwischenspeicher: Rezept, Prüfbericht und Signatur je Änderungsstand.
@@ -111,6 +120,9 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
       flaggedIngredientNames: flagged,
     );
     _newImage = widget.initialImage;
+    _imageCredit = widget.initialImage != null
+        ? widget.initialImageCredit
+        : _base.imageCredit;
     _syncControllers();
     _evaluate();
     _baseline = _cachedSignature;
@@ -192,6 +204,26 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
   void _addIngredient() {
     _form.ingredients.add(IngredientForm.blank());
     _touch();
+  }
+
+  /// Sucht ein Produkt und fügt es als Zutat hinzu (1 Packung). Eine noch
+  /// leere letzte Zeile wird dabei ersetzt.
+  Future<void> _addIngredientOnline() async {
+    final ProductInfo? product = await openProductSearch(context);
+    if (product == null || !mounted) return;
+    final found = ProductIngredient.of(product);
+    final list = _form.ingredients;
+    if (list.isNotEmpty &&
+        list.last.name.trim().isEmpty &&
+        list.last.amount.isEmpty) {
+      final blank = list.removeLast();
+      for (final step in _form.steps) {
+        step.uses.removeWhere((u) => u.ingredientId == blank.id);
+      }
+    }
+    list.add(IngredientForm.fromProduct(found, context.languageCode));
+    _touch();
+    showSnack(context, context.l10n.onlineIngredientAdded(found.name));
   }
 
   void _ingredientAction(IngredientForm form, RowAction action) {
@@ -398,19 +430,34 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
     try {
       final picked = await picker();
       if (picked == null || !mounted) return;
-      setState(() {
-        _newImage = picked.bytes;
-        _removeImage = false;
-        _version++;
-      });
+      _setImage(picked.bytes, credit: null);
     } on Object catch (e) {
       if (mounted) showSnack(context, errorMessage(context, e));
     }
   }
 
+  Future<void> _searchPhoto() async {
+    final picked = await openPhotoSearch(
+      context,
+      initialQuery: _form.name.trim(),
+    );
+    if (picked == null || !mounted) return;
+    _setImage(picked.bytes, credit: picked.credit);
+  }
+
+  void _setImage(Uint8List bytes, {required String? credit}) {
+    setState(() {
+      _newImage = bytes;
+      _imageCredit = credit;
+      _removeImage = false;
+      _version++;
+    });
+  }
+
   void _removeImageTapped() {
     setState(() {
       _newImage = null;
+      _imageCredit = null;
       _removeImage = _base.imageId != null;
       _version++;
     });
@@ -451,7 +498,11 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
     setState(() => _saving = true);
     try {
       final saved = await _recipes.save(
-        recipe,
+        // Die Namensnennung gehört zum Bild, das gespeichert wird.
+        recipe.copyWith(
+          imageCredit: _imageCredit,
+          clearImageCredit: _imageCredit == null,
+        ),
         newImage: _newImage,
         removeImage: _removeImage,
       );
@@ -581,7 +632,9 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
                 removed: _removeImage,
                 onPick: _pickImage,
                 onPickFile: _pickImageFile,
+                onSearchOnline: _searchPhoto,
                 onRemove: _removeImageTapped,
+                credit: _imageCredit,
               ),
             ),
             SectionTitle(
@@ -658,14 +711,23 @@ class _RecipeEditorScreenState extends State<RecipeEditorScreen> {
               ),
             for (var i = 0; i < _form.ingredients.length; i++)
               _ingredientRow(i, catalog.categories),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FilledButton.tonalIcon(
-                key: const ValueKey<String>('add-ingredient'),
-                onPressed: _addIngredient,
-                icon: const Icon(Icons.add),
-                label: Text(l10n.editorIngredientAdd),
-              ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                FilledButton.tonalIcon(
+                  key: const ValueKey<String>('add-ingredient'),
+                  onPressed: _addIngredient,
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.editorIngredientAdd),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey<String>('add-ingredient-online'),
+                  onPressed: _addIngredientOnline,
+                  icon: const Icon(Icons.travel_explore),
+                  label: Text(l10n.onlineAddIngredient),
+                ),
+              ],
             ),
             SectionTitle(
               l10n.editorSteps,

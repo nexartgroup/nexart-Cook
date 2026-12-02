@@ -43,6 +43,17 @@ class RecipeHeaderCard extends StatelessWidget {
                 ),
               ),
             ),
+          if (recipe.imageId != null && recipe.imageCredit != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Text(
+                l10n.onlinePhotoCredit(recipe.imageCredit!),
+                key: const ValueKey<String>('recipe-photo-credit'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
           Padding(
             padding: EdgeInsets.fromLTRB(
               16,

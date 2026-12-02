@@ -34,6 +34,9 @@ class TestEnv {
     required this.bringApi,
     required this.bringStore,
     required this.productLookup,
+    required this.productSearch,
+    required this.commons,
+    required this.photos,
     required this.services,
   });
 
@@ -47,6 +50,9 @@ class TestEnv {
   final FakeBringApi bringApi;
   final MemoryBringAccountStore bringStore;
   final FakeProductLookup productLookup;
+  final FakeProductSearch productSearch;
+  final FakeCommonsSearch commons;
+  final FakeImageFetcher photos;
   final AppServices services;
 
   /// Wird bei [pumpScreen]/[pumpApp] erzeugt.
@@ -63,6 +69,9 @@ class TestEnv {
     final bringApi = FakeBringApi(clock.now);
     final bringStore = MemoryBringAccountStore();
     final productLookup = FakeProductLookup();
+    final productSearch = FakeProductSearch();
+    final commons = FakeCommonsSearch();
+    final photos = FakeImageFetcher();
     if (seed != null) {
       await store.data.replaceAll(seed);
       for (final image in seed.images) {
@@ -92,6 +101,9 @@ class TestEnv {
         ocr: ocr,
         runner: inlineRunner,
       ),
+      productSearch: productSearch,
+      commonsSearch: commons,
+      imageFetcher: photos,
     );
     return TestEnv._(
       store: store,
@@ -104,6 +116,9 @@ class TestEnv {
       bringApi: bringApi,
       bringStore: bringStore,
       productLookup: productLookup,
+      productSearch: productSearch,
+      commons: commons,
+      photos: photos,
       services: services,
     );
   }

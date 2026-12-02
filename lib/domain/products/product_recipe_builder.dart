@@ -3,6 +3,7 @@ import '../importing/ingredient_line_parser.dart';
 import '../importing/recipe_draft.dart';
 import '../importing/recipe_text_parser.dart';
 import '../recipes/ingredient_key.dart';
+import '../units/quantity.dart';
 import '../units/unit_def.dart';
 import 'product_info.dart';
 import 'product_text_analyzer.dart';
@@ -167,17 +168,29 @@ class ProductRecipeBuilder {
     ];
     final seconds = steps.fold<int>(0, (sum, s) => sum + (s.timerSeconds ?? 0));
 
+    final amount = yieldOf(product);
+
     return RecipeDraft(
       name: name,
       notes: notes.isEmpty ? null : notes.join('\n'),
       source: source,
-      yieldAmount: 1,
-      yieldUnitId: UnitIds.pack,
+      yieldAmount: amount.amount,
+      yieldUnitId: amount.unitId,
       durationMinutes: seconds > 0 ? (seconds / 60).ceil() : null,
       ingredients: ingredients,
       steps: steps,
       warnings: warnings,
     );
+  }
+
+  /// Was eine Packung hergibt: so viele Stück, wie die Mengenangabe nennt
+  /// ("2 x 340 g" ergibt 2 Stück), sonst 1 Packung. Aus Art oder Gewicht wird
+  /// keine Stückzahl geraten: Hinter einer "Pizza" mit 480 g können auch 19
+  /// Pizzabrötchen stecken.
+  static Quantity yieldOf(ProductInfo? product) {
+    final count = product?.pack.count;
+    if (count != null) return Quantity(count.toDouble(), UnitIds.piece);
+    return const Quantity(1, UnitIds.pack);
   }
 
   /// Die Zutatenliste des Produkts, gekürzt, damit die Notiz lesbar bleibt.

@@ -5,9 +5,9 @@ Rezepte verwalten und importieren, die Woche planen, eine Einkaufsliste mit Vorr
 im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 
 * **Offline zuerst.** Alle Daten liegen auf dem Gerät (SQLite + Bilddateien). Es gibt keine eigene Cloud, kein App-Konto, keine Telemetrie.
-  Das Netz wird nur auf ausdrückliche Benutzeraktion genutzt, und nur für drei Dinge: ein Rezept von einem Weblink laden, ein Produkt über seinen Strichcode
-  bei Open Food Facts nachschlagen (nur die Nummer geht hinaus) und die Einkaufsliste an das eigene Bring!-Konto senden (ausdrückliche Ausnahmen vom
-  Offline-Prinzip, vom Auftraggeber so festgelegt).
+  Das Netz wird nur auf ausdrückliche Benutzeraktion genutzt, und nur für vier Dinge: ein Rezept von einem Weblink laden, ein Produkt über seinen Strichcode
+  bei Open Food Facts nachschlagen (nur die Nummer geht hinaus), Produkte nach Namen und Fotos online suchen (nur die Suchwörter gehen an Open Food Facts bzw.
+  Wikimedia Commons, ohne Anmeldung) und die Einkaufsliste an das eigene Bring!-Konto senden (ausdrückliche Ausnahmen vom Offline-Prinzip, vom Auftraggeber so festgelegt).
 * **Datenintegrität zuerst.** Fachregeln werden in der Domäne und über Fremdschlüssel in der Datenbank erzwungen, nicht nur in der Oberfläche.
 
 ## Funktionen
@@ -16,8 +16,9 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 |---|---|
 | Start | heutiger Tag, nächste Mahlzeit, heutige Mahlzeiten, Wochenübersicht, Einkaufsstand, zuletzt gekochte Rezepte, laufender Kochvorgang, Schnellaktionen |
 | Rezepte | Liste mit Suche, Tags, Ernährungsformen, Profilfilter, Favoriten, Dauer; Detailansicht mit Skalierung; Editor mit strukturierten Zutaten und Schritten |
-| Import | manuell, Text einfügen, PDF, Weblink, Foto (Texterkennung offline), Rezeptdatei, **Produkt** (Strichcode fotografieren oder eintippen und bei Open Food Facts nachschlagen, dazu Fotos von Vorder- und Rückseite der Packung: daraus entsteht ein Rezept mit der Packung als Zutat, den Zutaten, die man laut Packung braucht, und der Zubereitung samt Timern; auf Wunsch kommt die Packung in den Vorrat); das Ergebnis ist immer vor dem Speichern bearbeitbar |
-| Wochenplan | Wochen ab Montag, mehrere Rezepte pro Mahlzeit, Mengen und Personen je Eintrag, Verschieben per Drag & Drop oder Menü, Woche kopieren, Hinweise zu Bestand ("aus Vorrat", "neu einkaufen"); die Rezeptauswahl nennt zuerst Gerichte, die laut Plan und Vorrat noch ganz machbar sind, dann teilweise machbare mit dem Hinweis, was fehlt |
+| Import | manuell, Text einfügen, PDF, Weblink, Foto (Texterkennung offline), Rezeptdatei, **Produkt** (online nach Namen suchen, mit Foto und Packungsinhalt, oder Strichcode fotografieren oder eintippen und bei Open Food Facts nachschlagen, dazu Fotos von Vorder- und Rückseite der Packung: daraus entsteht ein Rezept mit der Packung als Zutat, den Zutaten, die man laut Packung braucht, und der Zubereitung samt Timern; auf Wunsch kommt die Packung in den Vorrat); das Ergebnis ist immer vor dem Speichern bearbeitbar |
+| Online-Suche | Produkte nach Namen (beim Anlegen eines Rezepts, einer Zutat, eines Einkaufs- oder Vorratsartikels) und Fotos fürs Rezept (Produktfotos aus Open Food Facts, freie Fotos aus Wikimedia Commons, mit Namensnennung) |
+| Wochenplan | Wochen ab Montag, mehrere Rezepte pro Mahlzeit, beim Einplanen Frage nach der Menge (vorbelegt passend zum Rezept: Portionen und Stück je Person, sonst ein Ansatz; Schnellwahl), Mengen und Personen je Eintrag, Verschieben per Drag & Drop oder Menü, Woche kopieren, Hinweise zu Bestand ("aus Vorrat", "neu einkaufen"); die Rezeptauswahl nennt zuerst Gerichte, die laut Plan und Vorrat noch ganz machbar sind, dann teilweise machbare mit dem Hinweis, was fehlt |
 | Haushalt | Haushalt, Personen mit Tags, Ernährungsformen und Einschränkungen, aktiv/inaktiv |
 | Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab |
 | Kochmodus | Vollbild, dunkel, Schrittnavigation, mehrere unabhängige Timer, visueller Alarm, Haptik, Schnell-Tipp, Fortschritt bleibt erhalten |
@@ -40,8 +41,8 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 5. Wochen beginnen am Montag (`lib/core/week.dart`, ISO-Kalenderwochen).
 6. Eine Mahlzeit kann mehrere Rezepte enthalten; 7. einzelnen Personen können unterschiedliche Rezepte zugewiesen werden.
 8. Timer gehen beim Schrittwechsel nicht verloren: Restzeiten werden aus Zeitstempeln rekonstruiert, nicht aus Widget-Zuständen.
-9. Alles funktioniert offline, außer Weblink-Import, Produktsuche und Bring!-Übergabe. 10. Es werden nie Daten ohne ausdrückliche Benutzeraktion übertragen
-   (die Produktsuche fragt vor der ersten Abfrage um Erlaubnis und sendet nur die Strichcode-Nummer).
+9. Alles funktioniert offline, außer Weblink-Import, Produkt- und Fotosuche und Bring!-Übergabe. 10. Es werden nie Daten ohne ausdrückliche Benutzeraktion übertragen
+   (Nachschlagen und Online-Suche fragen vorher um Erlaubnis; gesendet werden nur die Strichcode-Nummer bzw. die Suchwörter).
 11. Die Rezeptauswahl für den Wochenplan ordnet nach Verfügbarkeit (`AvailabilityPlanner`): freier Vorrat = Vorrat minus Bedarf der ab heute geplanten Mahlzeiten
     (`StockPlanner.simulate`); zuerst Rezepte, deren Zutaten noch vollständig da sind, dann teilweise machbare mit "x von y Zutaten da" und "Es fehlen: ...", dann der Rest.
 
@@ -125,6 +126,21 @@ Zusage (oder die Kamera-Berechtigung für eine eigene Vorschau); die Entscheidun
 Das Nachschlagen nutzt die Open-Food-Facts-API v2 (`GET https://world.openfoodfacts.org/api/v2/product/<Nummer>.json?fields=...`) mit eigenem User-Agent
 (`neXart-cook/<Version> (Android; https://nexart.de)`); es geht nur die Nummer hinaus, nach ausdrücklicher Zustimmung (dauerhaft abschaltbar in den Einstellungen).
 
+## Online-Quellen (ohne Anmeldung)
+
+| Quelle | Wofür | Aufruf | Lizenz | Grenzen |
+|---|---|---|---|---|
+| Open Food Facts, Namenssuche | Produkte nach Namen, Packungsinhalt, Produktfotos | `GET https://search.openfoodfacts.org/search?q=...` | Datenbank ODbL, Inhalte DbCL, Fotos CC BY-SA | Angaben von Freiwilligen (Tippfehler, Lücken), wenige Suchen pro Minute, keine Zubereitung |
+| Open Food Facts, API v2 | Details zu einem Produkt (Strichcode) | `GET https://world.openfoodfacts.org/api/v2/product/<Nummer>.json` | wie oben | 15 Abfragen pro Minute und Anschluss |
+| Wikimedia Commons | freie Fotos zu Zutaten und Gerichten | MediaWiki-API `w/api.php` (Suche im Dateinamensraum) | je Foto, mit Urheber | 200 Abfragen pro Minute mit User-Agent |
+
+* Gesucht wird nur auf Knopfdruck (nie beim Tippen). Weil die Namenssuche sonst jedes Wort verlangt, fragt die App zuerst nach mindestens zwei Wörtern
+  ("La Mia Familia Vier Käse" findet so auch "La Famila 4 Käse"), bei Bedarf fehlertolerant, und sortiert selbst (`ProductQuery`).
+* Mengenangaben wie "2 x 340 g" oder "6 Stück" liest `PackInfo`: Mehrere Stück ergeben ein Rezept mit so vielen Stück (eine einzelne Pizza "1 Stück"), sonst "1 Packung".
+* Fotos werden nur von `images.openfoodfacts.org`, `upload.wikimedia.org` und `thumb.wikimedia.org` geladen (verschlüsselt, begrenzte Größe, `HttpImageFetcher`).
+  Die Namensnennung wird mit dem Rezept gespeichert (`Recipe.imageCredit`) und unter dem Foto angezeigt.
+* Rezeptdatenbanken (Wikibooks-Kochbuch, TheMealDB) sind nicht eingebunden.
+
 ## Persistenz
 
 SQLite (`sqflite`), normalisiertes Schema mit Fremdschlüsseln (`PRAGMA foreign_keys = ON`):
@@ -142,12 +158,13 @@ SQLite (`sqflite`), normalisiertes Schema mit Fremdschlüsseln (`PRAGMA foreign_
   in einer Transaktion und wird bei einem Fehler zurückgerollt. Eine neuere Datenbank als die App wird nicht geöffnet
   (`StorageException.databaseTooNew`), statt Daten zu beschädigen.
 * **Speichern** von Rezepten nutzt Einfügen + Aktualisieren (nie `REPLACE`), damit keine Kaskaden Daten löschen. `replaceAll` (Restore) ist atomar.
-* **Bilder** liegen als JPEG-Dateien im App-Verzeichnis, die Datenbank enthält nur die Bild-ID.
+* **Bilder** liegen als JPEG-Dateien im App-Verzeichnis, die Datenbank enthält nur die Bild-ID (und bei Fotos aus offenen Quellen die Namensnennung,
+  Spalte `image_credit` seit Schemaversion 2).
 * Der Kochfortschritt wird nach jeder Änderung gespeichert und beim Start wiederhergestellt.
 
 ## Datenmodell (Auszug)
 
-* `Recipe`: `id`, `name`, `yieldQuantity` (z. B. 4 Portionen, 2 Stück), `scalingMode` (`batch` rundet Packungen auf, `linear`), `ingredients`, `steps`, `tags`, `dietIds`, `imageId`, `favorite`, `lastCookedAt`
+* `Recipe`: `id`, `name`, `yieldQuantity` (z. B. 4 Portionen, 2 Stück), `scalingMode` (`batch` rundet Packungen auf, `linear`), `ingredients`, `steps`, `tags`, `dietIds`, `imageId`, `imageCredit`, `favorite`, `lastCookedAt`
 * `Ingredient`: `id`, `name`, `amount`, `unitId`, `categoryId`, `conversion` (z. B. 1 Zehe = 5 g, nur für diese Zutat), `note`
 * `RecipeStep`: `text`, optional `timerSeconds`, `uses` (Liste von `StepIngredientUse`: Zutat, Menge, Einheit)
 * `PlannedMealEntry`: `date`, `slotId` (Frühstück/Mittag/Abendbrot), `recipeId`, `quantity`, `personIds`, `position`
@@ -263,6 +280,9 @@ flutter test integration_test -d <gerät>   # derselbe Ablauf als Integrationste
   Abfrage gegen die **echte** Open-Food-Facts-Schnittstelle (Testprodukt 4006381333931), Einwilligung und "Nicht mehr fragen", Texterkennung (Tesseract) auf nachgestellten Fotos von Vorder- und Rückseite,
   daraus ein Rezept im Editor (Packung, 250 g Spaghetti, 200 g gemischtes Hackfleisch, zwei Schritte, Timer 5 Min., "Alle Zutaten werden vollständig verbraucht"), Speichern, "Packung in den Vorrat legen",
   Rezeptauswahl im Plan mit "alles da" und "2 von 3 Zutaten da / Es fehlen: ...", Einstellungen. Die gemergte Manifest-Berechtigungsliste der Release-APK enthält nur `INTERNET`.
+* **Geprüft am 2.12.2026 mit Version 1.3.0+4 (Release-APK, Emulator Android 16, arm64, als Update über 1.2.0+3 mit vorhandenen Daten):** Datenbankmigration auf
+  Schemaversion 2, **echte** Namenssuche ("La Mia Familia 4" findet "La Famila 4 Käse" mit Foto und 480 g), Rezept daraus mit Produktfoto und Namensnennung,
+  Fotosuche in Open Food Facts und Wikimedia Commons samt Übernahme, Mengenfrage beim Einplanen. `flutter analyze` ohne Meldungen, 1388 Tests grün.
 * **Nicht geprüft:** ein echtes Telefon (Haptik, Kamera-Qualität, Texterkennung und Strichcode-Lesen mit echten Fotos von Packungen, TalkBack), die 32-Bit-Variante `armeabi-v7a` zur Laufzeit,
   Geräte mit 16-KB-Speicherseiten (die Bibliotheken sind ausgerichtet, ein Lauf auf einem solchen Abbild steht aus), das Rezeptdatei-Format
   (`nexartcook-recipes.json`) über die Dateiauswahl.
@@ -271,6 +291,9 @@ flutter test integration_test -d <gerät>   # derselbe Ablauf als Integrationste
   Lesereihenfolge verändern.
 * Läuft ein Timer ab, während die App geschlossen ist, gibt es keine Benachrichtigung (keine Hintergrunddienste/Benachrichtigungsrechte, bewusst offline und
   rechtefrei). Beim nächsten Öffnen erscheint der abgelaufene Timer sofort mit Alarm.
+* **Online-Suche.** Die Namenssuche (search.openfoodfacts.org) ist ein neuerer Dienst von Open Food Facts; ändert er sich, meldet die App einen Fehler, und
+  Strichcode und Fotos funktionieren weiter. Produkte stehen dort teils unter anderer Schreibweise oder ohne Mengenangabe und Foto; alles wird vor dem
+  Speichern im Editor geprüft. Eine Zubereitung liefert die Datenbank nicht. Allgemeine Fotos aus Wikimedia Commons passen nicht immer zum Gericht.
 * **Produkt-Import.** Open Food Facts kennt nicht jedes Produkt und hat kein Feld für die Zubereitung; sie und die Zutaten, die man zusätzlich braucht
   ("Das brauchen Sie: 250 g Spaghetti ..."), stammen aus der Texterkennung eines Fotos der Rückseite (`ProductTextAnalyzer`: Überschriften wie "Zubereitung" oder "So wird's gemacht",
   nummerierte Schritte, Sätze mit Kochverben; Wasser wird nicht als Zutat gezählt). Das ist heuristisch und hängt von der Fotoqualität ab; das Ergebnis wird im Editor geprüft.

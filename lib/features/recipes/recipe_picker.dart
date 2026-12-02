@@ -5,6 +5,7 @@ import '../../domain/models/household.dart';
 import '../../domain/models/recipe.dart';
 import '../../domain/planning/recipe_availability.dart';
 import '../../domain/recipes/recipe_search.dart';
+import '../../domain/units/quantity.dart';
 import '../../shared/formatting.dart';
 import '../../shared/theme/app_colors.dart';
 import '../../shared/theme/app_theme.dart';
@@ -254,6 +255,8 @@ class _RecipePickerSheetState extends State<_RecipePickerSheet> {
                         return _PickerRow(
                           key: ValueKey<String>('picker-${recipe.id}'),
                           recipe: recipe,
+                          suggestion: context.read<PlanController>()
+                              .suggestQuantity(recipe, widget.forPersons.length),
                           availability: _of(recipe),
                           onTap: () => Navigator.pop(context, recipe),
                         );
@@ -303,11 +306,15 @@ class _PickerRow extends StatelessWidget {
   const _PickerRow({
     super.key,
     required this.recipe,
+    required this.suggestion,
     required this.availability,
     required this.onTap,
   });
 
   final Recipe recipe;
+
+  /// Menge, die beim Einplanen vorgeschlagen wird.
+  final double suggestion;
   final RecipeAvailability availability;
   final VoidCallback onTap;
 
@@ -350,6 +357,19 @@ class _PickerRow extends StatelessWidget {
                       details,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      l10n.planPickerSuggestion(
+                        context.quantityText(
+                          Quantity(suggestion, recipe.yieldQuantity.unitId),
+                        ),
+                      ),
+                      key: ValueKey<String>('picker-suggestion-${recipe.id}'),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.primary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

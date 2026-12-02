@@ -16,6 +16,7 @@ class SettingsController extends ChangeNotifier {
   static const String keyKeepScreenOn = 'keepScreenOn';
   static const String keyWebImportConsent = 'webImportConsent';
   static const String keyProductLookupConsent = 'productLookupConsent';
+  static const String keyOnlineSearchConsent = 'onlineSearchConsent';
 
   /// Sprachen, in denen die Oberfläche vorliegt (erweiterbar).
   static const List<String> supportedLanguages = <String>['de', 'en'];
@@ -28,6 +29,7 @@ class SettingsController extends ChangeNotifier {
   bool _keepScreenOn = true;
   bool _webImportConsent = false;
   bool _productLookupConsent = false;
+  bool _onlineSearchConsent = false;
   bool _loaded = false;
 
   bool get loaded => _loaded;
@@ -57,6 +59,11 @@ class SettingsController extends ChangeNotifier {
   /// Ohne Zustimmung fragt jede Suche nach.
   bool get productLookupConsent => _productLookupConsent;
 
+  /// Der Benutzer hat dauerhaft zugestimmt, dass die Online-Suche seine
+  /// Suchwörter an Open Food Facts bzw. Wikimedia Commons sendet und Fotos von
+  /// dort lädt ("Nicht mehr fragen").
+  bool get onlineSearchConsent => _onlineSearchConsent;
+
   Future<void> load() async {
     final values = await _repository.loadAll();
     apply(values);
@@ -77,6 +84,7 @@ class SettingsController extends ChangeNotifier {
     _keepScreenOn = values[keyKeepScreenOn] as bool? ?? true;
     _webImportConsent = values[keyWebImportConsent] as bool? ?? false;
     _productLookupConsent = values[keyProductLookupConsent] as bool? ?? false;
+    _onlineSearchConsent = values[keyOnlineSearchConsent] as bool? ?? false;
   }
 
   static ThemeMode _themeFromName(String? name) => ThemeMode.values.firstWhere(
@@ -130,6 +138,12 @@ class SettingsController extends ChangeNotifier {
     _productLookupConsent = value;
     notifyListeners();
     await _repository.set(keyProductLookupConsent, value);
+  }
+
+  Future<void> setOnlineSearchConsent(bool value) async {
+    _onlineSearchConsent = value;
+    notifyListeners();
+    await _repository.set(keyOnlineSearchConsent, value);
   }
 
   /// Bewegungen sind reduziert, wenn App-Einstellung ODER System es verlangen.

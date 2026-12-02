@@ -195,6 +195,7 @@ class Recipe {
     this.description,
     this.source,
     this.imageId,
+    this.imageCredit,
     this.scalingMode = ScalingMode.batch,
     this.durationMinutes,
     this.tags = const <String>[],
@@ -213,6 +214,10 @@ class Recipe {
 
   /// Dateiverweis auf das Rezeptbild (liegt als Datei, nie als DB-Blob).
   final String? imageId;
+
+  /// Namensnennung zum Rezeptbild, wenn es aus einer offenen Quelle stammt
+  /// (Urheber, Lizenz, Adresse). Eigene Fotos haben keine.
+  final String? imageCredit;
 
   /// Menge, die ein Ansatz des Rezepts liefert, z. B. 2 Stück oder 4 Portionen.
   final Quantity yieldQuantity;
@@ -260,6 +265,8 @@ class Recipe {
     bool clearSource = false,
     String? imageId,
     bool clearImage = false,
+    String? imageCredit,
+    bool clearImageCredit = false,
     Quantity? yieldQuantity,
     ScalingMode? scalingMode,
     int? durationMinutes,
@@ -279,6 +286,9 @@ class Recipe {
     description: clearDescription ? null : (description ?? this.description),
     source: clearSource ? null : (source ?? this.source),
     imageId: clearImage ? null : (imageId ?? this.imageId),
+    imageCredit: clearImage || clearImageCredit
+        ? null
+        : (imageCredit ?? this.imageCredit),
     yieldQuantity: yieldQuantity ?? this.yieldQuantity,
     scalingMode: scalingMode ?? this.scalingMode,
     durationMinutes: clearDuration
@@ -301,6 +311,7 @@ class Recipe {
     if (description != null) 'description': description,
     if (source != null) 'source': source,
     if (imageId != null) 'image': imageId,
+    if (imageCredit != null) 'imageCredit': imageCredit,
     'yield': yieldQuantity.toJson(),
     'scalingMode': scalingMode.name,
     if (durationMinutes != null) 'durationMinutes': durationMinutes,
@@ -331,6 +342,7 @@ class Recipe {
       description: readOptionalString(map, 'description', path),
       source: readOptionalString(map, 'source', path),
       imageId: readOptionalString(map, 'image', path),
+      imageCredit: readOptionalString(map, 'imageCredit', path),
       yieldQuantity: Quantity(
         readDouble(yieldMap, 'amount', '$path.yield'),
         readString(yieldMap, 'unit', '$path.yield', fallback: UnitIds.portion),

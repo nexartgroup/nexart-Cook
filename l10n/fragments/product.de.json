@@ -9,7 +9,7 @@
   "productNumberLabel": "Nummer unter dem Strichcode",
   "productNumberHint": "z. B. 4006381333931",
   "productLookup": "Nachschlagen",
-  "productLookupPrivacy": "Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Fotos und Texte bleiben auf deinem Gerät.",
+  "productLookupPrivacy": "Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Gibt es dort ein Produktfoto, lädt die App es. Deine Fotos und Texte bleiben auf deinem Gerät.",
   "productFoundSource": "Quelle: Open Food Facts (offene Datenbank, ODbL)",
   "productNotFound": "Bei Open Food Facts gibt es zu dieser Nummer kein Produkt. Fotografiere Vorder- und Rückseite oder gib den Namen selbst ein.",
   "productPhotoFront": "Vorderseite",
@@ -101,7 +101,7 @@
   },
   "productDraftSourcePhoto": "Produktverpackung (Fotos)",
   "productConsentTitle": "Produkt bei Open Food Facts nachschlagen?",
-  "productConsentMessage": "Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Es wird nur die Nummer übertragen, keine Fotos und keine Texte.",
+  "productConsentMessage": "Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Gibt es dort ein Produktfoto, lädt die App es. Deine Fotos und Texte werden nicht übertragen.",
   "@productConsentMessage": {
     "placeholders": {
       "code": {

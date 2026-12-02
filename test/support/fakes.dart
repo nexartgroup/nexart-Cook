@@ -1,12 +1,17 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:nexart_cook/data/services/bring_account_store.dart';
 import 'package:nexart_cook/data/services/bring_api.dart';
+import 'package:nexart_cook/data/services/commons_search.dart';
+import 'package:nexart_cook/data/services/image_fetcher.dart';
 import 'package:nexart_cook/data/services/ocr_engine.dart';
 import 'package:nexart_cook/data/services/platform_services.dart';
 import 'package:nexart_cook/data/services/product_lookup.dart';
+import 'package:nexart_cook/data/services/product_search.dart';
 import 'package:nexart_cook/data/services/web_fetcher.dart';
+import 'package:nexart_cook/domain/products/online_photo.dart';
 import 'package:nexart_cook/domain/products/product_info.dart';
 
 /// Teilen-Attrappe: merkt sich alles, was geteilt werden sollte.
@@ -106,6 +111,60 @@ class FakeProductLookup implements ProductLookup {
     if (wait != null) await wait.future;
     if (error != null) throw error!;
     return products[barcode];
+  }
+}
+
+/// Namenssuche-Attrappe: liefert vorbereitete Treffer je Anfrage (sonst
+/// [fallback]) und merkt sich die Anfragen.
+class FakeProductSearch implements ProductSearch {
+  final Map<String, List<ProductInfo>> results = <String, List<ProductInfo>>{};
+  List<ProductInfo> fallback = <ProductInfo>[];
+  final List<String> requested = <String>[];
+  Object? error;
+  Completer<void>? gate;
+
+  @override
+  Future<List<ProductInfo>> search(String query) async {
+    requested.add(query);
+    final wait = gate;
+    if (wait != null) await wait.future;
+    if (error != null) throw error!;
+    return results[query] ?? fallback;
+  }
+}
+
+class FakeCommonsSearch implements CommonsSearch {
+  List<OnlinePhoto> photos = <OnlinePhoto>[];
+  final List<String> requested = <String>[];
+  Object? error;
+
+  @override
+  Future<List<OnlinePhoto>> search(String query) async {
+    requested.add(query);
+    if (error != null) throw error!;
+    return photos;
+  }
+}
+
+/// Foto-Attrappe: liefert ein kleines gültiges Bild für jede Adresse, die
+/// nicht in [missing] steht.
+class FakeImageFetcher implements ImageFetcher {
+  final List<String> requested = <String>[];
+  final Set<String> missing = <String>{};
+  Object? error;
+
+  /// 1 × 1 Pixel (PNG).
+  static final Uint8List pixel = base64Decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGA'
+    'WjR9awAAAABJRU5ErkJggg==',
+  );
+
+  @override
+  Future<Uint8List> fetch(String url) async {
+    requested.add(url);
+    if (error != null) throw error!;
+    if (missing.contains(url)) throw const ImageFetchException();
+    return pixel;
   }
 }
 

@@ -74,7 +74,7 @@
   "settingsBackupTileHint": "Daten als Datei sichern, optional mit Passwort verschlüsselt, oder aus einer Datei wiederherstellen.",
   "settingsSectionPrivacy": "Datenschutz",
   "settingsPrivacyOffline": "Alle Daten bleiben auf deinem Gerät. neXart cook arbeitet offline, sammelt keine Telemetrie und überträgt von sich aus nichts an Dritte.",
-  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
+  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
   "settingsSectionLimits": "Bekannte Einschränkungen",
   "settingsLimitTimer": "Läuft ein Timer ab, während die App geschlossen oder im Hintergrund ist, gibt es keine Benachrichtigung. Die Restzeit wird korrekt weitergerechnet, der Alarm erscheint aber erst, wenn du die App wieder öffnest.",
   "settingsLimitOcr": "Die Texterkennung bei Fotos und das Lesen von PDFs arbeiten heuristisch. Prüfe importierte Rezepte immer, bevor du sie speicherst.",
@@ -97,5 +97,7 @@
   "settingsPrivacyScanner": "Strichcodes und Texte auf Verpackungen liest die App aus Fotos, die du mit der Kamera-App deines Telefons machst, vollständig auf dem Gerät. Die App braucht dafür keine Kamera-Berechtigung und schickt weder Fotos noch Nutzungsdaten irgendwohin.",
   "settingsProductConsent": "Produktsuche ohne Rückfrage",
   "settingsProductConsentHint": "Wenn aktiv, schlägt der Produkt-Import die Nummer direkt bei Open Food Facts nach, ohne vorher zu fragen. Sonst bestätigst du jede Suche.",
-  "settingsLimitProduct": "Open Food Facts kennt nicht jedes Produkt und liefert keine Zubereitung. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer."
+  "settingsOnlineConsent": "Online-Suche ohne Rückfrage",
+  "settingsOnlineConsentHint": "Wenn aktiv, schickt die Suche nach Produkten und Fotos deine Suchwörter ohne weitere Frage an Open Food Facts bzw. Wikimedia Commons.",
+  "settingsLimitProduct": "Open Food Facts kennt nicht jedes Produkt, und die Angaben stammen von Freiwilligen: Namen können Tippfehler haben, Mengen fehlen. Eine Zubereitung liefert die Datenbank in der Regel nicht. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer."
 }

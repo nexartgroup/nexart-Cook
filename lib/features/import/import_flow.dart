@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/importing/recipe_draft.dart';
@@ -7,10 +9,19 @@ import '../recipes/recipe_editor_screen.dart';
 /// Ergebnis eines erfolgreichen Imports: ein noch NICHT gespeichertes
 /// [Recipe] samt Hinweisen für den Editor.
 class ImportOutcome {
-  const ImportOutcome({required this.recipe, required this.warnings});
+  const ImportOutcome({
+    required this.recipe,
+    required this.warnings,
+    this.image,
+    this.imageCredit,
+  });
 
   final Recipe recipe;
   final List<ImportWarning> warnings;
+
+  /// Foto, das gleich ins Rezept soll, und seine Namensnennung.
+  final Uint8List? image;
+  final String? imageCredit;
 }
 
 /// Führt einen Import im Hintergrund aus und hält den Zustand für die
@@ -107,6 +118,8 @@ Future<void> openImportedRecipe(BuildContext context, ImportOutcome outcome) {
     RecipeEditorScreen(
       recipe: outcome.recipe,
       importWarnings: outcome.warnings,
+      initialImage: outcome.image,
+      initialImageCredit: outcome.imageCredit,
     ),
   );
 }

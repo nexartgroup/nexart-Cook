@@ -256,6 +256,7 @@ class RecipeController extends ChangeNotifier {
       description: original.description,
       source: original.source,
       imageId: imageId,
+      imageCredit: imageId == null ? null : original.imageCredit,
       yieldQuantity: original.yieldQuantity,
       scalingMode: original.scalingMode,
       durationMinutes: original.durationMinutes,

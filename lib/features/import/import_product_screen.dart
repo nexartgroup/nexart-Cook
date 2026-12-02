@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/app_services.dart';
+import '../../data/services/image_fetcher.dart';
 import '../../data/services/platform_services.dart';
 import '../../data/services/product_lookup.dart';
 import '../../domain/models/shopping.dart';
@@ -22,26 +23,32 @@ import '../../shared/widgets/common_widgets.dart';
 import '../../shared/widgets/panel_card.dart';
 import '../../state/settings_controller.dart';
 import '../../state/shopping_controller.dart';
+import '../online/online_image.dart';
+import '../online/product_search_screen.dart';
 import 'import_flow.dart';
 import 'import_widgets.dart';
 
 enum _Side { front, back }
 
 /// Bereich des Bildschirms, in dem eine Aktion läuft oder ein Fehler erscheint.
-enum _Area { barcode, photos }
+enum _Area { barcode, photos, recipe }
 
-/// Importweg "Produkt": Strichcode fotografieren (Kamera-App des Telefons, keine
-/// Kamera-Berechtigung; gelesen wird auf dem Gerät) oder eintippen und bei Open
-/// Food Facts nachschlagen, dazu Fotos von Vorder- und Rückseite der Packung
-/// (Texterkennung auf dem Gerät). Daraus entsteht ein Rezept: die Packung als
-/// Zutat, die Zutaten, die man laut Packung braucht, und die Zubereitung mit
-/// Timern. Das Rezept wird nie automatisch gespeichert, sondern im Editor
-/// geprüft.
+/// Importweg "Produkt": das Produkt online nach Namen suchen, den Strichcode
+/// fotografieren (Kamera-App des Telefons, keine Kamera-Berechtigung; gelesen
+/// wird auf dem Gerät) oder eintippen und bei Open Food Facts nachschlagen, dazu
+/// Fotos von Vorder- und Rückseite der Packung (Texterkennung auf dem Gerät).
+/// Daraus entsteht ein Rezept: die Packung als Zutat, die Zutaten, die man laut
+/// Packung braucht, und die Zubereitung mit Timern, dazu das Produktfoto. Das
+/// Rezept wird nie automatisch gespeichert, sondern im Editor geprüft.
 ///
-/// Nur das Nachschlagen braucht das Internet (nur die Nummer wird gesendet,
-/// nach ausdrücklicher Zustimmung). Fotos und ihr Text bleiben auf dem Gerät.
+/// Das Internet brauchen nur Suche und Nachschlagen (gesendet werden Suchwörter
+/// bzw. die Nummer, nach ausdrücklicher Zustimmung) und das Laden des
+/// Produktfotos. Eigene Fotos und ihr Text bleiben auf dem Gerät.
 class ImportProductScreen extends StatefulWidget {
-  const ImportProductScreen({super.key});
+  const ImportProductScreen({super.key, this.initialProduct});
+
+  /// Bereits gefundenes Produkt (aus der Online-Suche).
+  final ProductInfo? initialProduct;
 
   @override
   State<ImportProductScreen> createState() => _ImportProductScreenState();
@@ -60,6 +67,10 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
   bool _consented = false;
 
   ProductInfo? _product;
+
+  /// Das Produkt kommt aus der Namenssuche: Dann steht es mit dem Knopf zum
+  /// Anlegen oben, und Strichcode und Fotos folgen darunter.
+  bool _fromSearch = false;
   bool _notFound = false;
   String _frontText = '';
   String _backText = '';
@@ -77,6 +88,15 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
     super.initState();
     _number.addListener(_onNumberChanged);
     _name.addListener(_onNameChanged);
+    final product = widget.initialProduct;
+    if (product != null) {
+      _product = product;
+      _fromSearch = true;
+      _settingText = true;
+      _number.text = product.barcode;
+      _name.text = product.displayName;
+      _settingText = false;
+    }
   }
 
   @override
@@ -96,6 +116,7 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
     // Eine andere Nummer: das gezeigte Produkt gehört nicht mehr dazu.
     setState(() {
       _product = null;
+      _fromSearch = false;
       _notFound = false;
       if (_errorArea == _Area.barcode) _error = null;
     });
@@ -138,6 +159,27 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
     _runId++;
     setState(() => _busyArea = null);
     showSnack(context, context.l10n.importCancelled);
+  }
+
+  // --- Suche nach Namen ----------------------------------------------------
+
+  Future<void> _searchOnline() async {
+    final product = await openProductSearch(
+      context,
+      initialQuery: _nameEdited ? _name.text.trim() : '',
+    );
+    if (product == null || !mounted) return;
+    _runId++;
+    _nameEdited = false;
+    _setNumber(product.barcode);
+    setState(() {
+      _busyArea = null;
+      _error = null;
+      _product = product;
+      _fromSearch = true;
+      _notFound = false;
+    });
+    _refreshName();
   }
 
   // --- Strichcode ----------------------------------------------------------
@@ -204,6 +246,7 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
       _busyMessage = context.l10n.productProgressLookup;
       _error = null;
       _product = null;
+      _fromSearch = false;
       _notFound = false;
     });
     try {
@@ -342,9 +385,33 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
       ),
     );
     final recipe = draft.toRecipe(now: services.clock.now());
+    final url = product?.imageUrl;
+    Uint8List? image;
+    if (url != null) {
+      final id = ++_runId;
+      setState(() {
+        _busyArea = _Area.recipe;
+        _busyMessage = l10n.onlineProductPhotoLoading;
+        _error = null;
+      });
+      try {
+        image = await services.imageFetcher.fetch(url);
+      } on ImageFetchException {
+        if (mounted && id == _runId) {
+          showSnack(context, l10n.onlineProductPhotoFailed);
+        }
+      }
+      if (id != _runId || !mounted) return;
+      setState(() => _busyArea = null);
+    }
     await openImportedRecipe(
       context,
-      ImportOutcome(recipe: recipe, warnings: draft.warnings),
+      ImportOutcome(
+        recipe: recipe,
+        warnings: draft.warnings,
+        image: image,
+        imageCredit: image == null ? null : product!.photoCredit,
+      ),
     );
   }
 
@@ -396,22 +463,81 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               children: <Widget>[
-                ImportIntro(
-                  text: l10n.productIntro,
-                  icon: Icons.qr_code_scanner,
-                ),
-                const SizedBox(height: 16),
-                _buildBarcodeCard(context),
-                _buildStatus(context, _Area.barcode),
+                if (!_fromSearch) ...<Widget>[
+                  ImportIntro(
+                    text: l10n.productIntro,
+                    icon: Icons.qr_code_scanner,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                _buildSearchCard(context),
                 const SizedBox(height: 12),
-                _buildPhotosCard(context),
-                _buildStatus(context, _Area.photos),
-                const SizedBox(height: 12),
-                _buildRecipeCard(context, analysis),
+                if (_fromSearch) ...<Widget>[
+                  ..._recipeSection(context, analysis),
+                  const SizedBox(height: 12),
+                  ..._photosSection(context),
+                  const SizedBox(height: 12),
+                  ..._barcodeSection(context),
+                ] else ...<Widget>[
+                  ..._barcodeSection(context),
+                  const SizedBox(height: 12),
+                  ..._photosSection(context),
+                  const SizedBox(height: 12),
+                  ..._recipeSection(context, analysis),
+                ],
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  List<Widget> _barcodeSection(BuildContext context) => <Widget>[
+    _buildBarcodeCard(context),
+    _buildStatus(context, _Area.barcode),
+  ];
+
+  List<Widget> _photosSection(BuildContext context) => <Widget>[
+    _buildPhotosCard(context),
+    _buildStatus(context, _Area.photos),
+  ];
+
+  List<Widget> _recipeSection(BuildContext context, ProductAnalysis analysis) =>
+      <Widget>[
+        _buildRecipeCard(context, analysis),
+        _buildStatus(context, _Area.recipe),
+      ];
+
+  Widget _buildSearchCard(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return PanelCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          SectionTitle(
+            l10n.onlineProductCardTitle,
+            padding: const EdgeInsets.only(bottom: 6),
+          ),
+          if (_fromSearch && _product != null)
+            _FoundProduct(product: _product!)
+          else
+            Text(
+              l10n.onlineProductCardText,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.35,
+              ),
+            ),
+          const SizedBox(height: 10),
+          FilledButton.tonalIcon(
+            key: const ValueKey<String>('importProductSearch'),
+            onPressed: _busy ? null : _searchOnline,
+            icon: const Icon(Icons.travel_explore),
+            label: Text(l10n.onlineProductCardButton),
+          ),
+        ],
       ),
     );
   }
@@ -495,7 +621,7 @@ class _ImportProductScreenState extends State<ImportProductScreen> {
               height: 1.35,
             ),
           ),
-          if (_product != null) ...<Widget>[
+          if (_product != null && !_fromSearch) ...<Widget>[
             const SizedBox(height: 12),
             _FoundProduct(product: _product!),
           ],
@@ -694,8 +820,10 @@ class _FoundProduct extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final pack = product.pack;
     final details = <String>[
-      if (product.quantity != null) product.quantity!,
+      ?product.quantity,
+      if (pack.hasSeveralItems) l10n.onlinePackCount(pack.count!),
       if (product.genericName != null && product.genericName != product.name)
         product.genericName!,
     ];
@@ -706,9 +834,12 @@ class _FoundProduct extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          ExcludeSemantics(
-            child: Icon(Icons.check_circle_outline, color: context.nex.ok),
-          ),
+          if (product.thumbnailUrl != null)
+            OnlineImage(url: product.thumbnailUrl, width: 64, height: 64)
+          else
+            ExcludeSemantics(
+              child: Icon(Icons.check_circle_outline, color: context.nex.ok),
+            ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

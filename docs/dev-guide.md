@@ -20,7 +20,7 @@ lib/features/  Oberfläche je Bereich (home, recipes, import, plan, household, s
 ```
 
 State-Management: **provider + ChangeNotifier**. Zugriff: `context.watch<RecipeController>()` (Rebuild) bzw.
-`context.read<...>()` (Aktionen, Dienste). Dienste: `context.read<AppServices>()` (`images`, `share`, `files`, `importer`, `productImporter`, `backup`, `clock`, `ocr`, `web`, `bringApi`).
+`context.read<...>()` (Aktionen, Dienste). Dienste: `context.read<AppServices>()` (`images`, `share`, `files`, `importer`, `productImporter`, `productSearch`, `commonsSearch`, `imageFetcher`, `backup`, `clock`, `ocr`, `web`, `bringApi`).
 `AppServices.copyWith(...)` tauscht in Tests einzelne Dienste aus.
 `context.read<AppState>()` liefert alle Controller (z. B. `reloadAll()` nach Restore).
 

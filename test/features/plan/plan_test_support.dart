@@ -99,6 +99,12 @@ Future<TestEnv> envWithHousehold({
   return env;
 }
 
+/// Bestätigt die Mengenfrage nach der Rezeptauswahl.
+Future<void> confirmQuantity(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey<String>('meal-quantity-confirm')));
+  await tester.pumpAndSettle();
+}
+
 /// Rezeptauswahl-Attrappe: liefert nacheinander die vorbereiteten Rezepte.
 class FakePicker {
   FakePicker([List<Recipe?> answers = const <Recipe?>[]])

@@ -1,0 +1,73 @@
+{
+  "onlineSearchTitle": "Search products online",
+  "onlineSearchLabel": "Product name",
+  "onlineSearchHint": "e.g. La Mia Familia four cheese",
+  "onlineSearchRun": "Search",
+  "onlineSearchPrivacy": "The search uses Open Food Facts, an open database, without any account. Only your search words are sent.",
+  "onlineSearching": "Searching for products …",
+  "onlineSearchNothing": "Nothing found. Try other or fewer words, or read the barcode on the package.",
+  "onlineSearchAttribution": "Data: Open Food Facts (open database, ODbL). Product photos: CC BY-SA.",
+  "onlinePackCount": "{count} pieces per pack",
+  "@onlinePackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineLoadingDetails": "Loading details …",
+  "onlineConsentTitle": "Search online?",
+  "onlineConsentMessage": "Your search words are sent to Open Food Facts or Wikimedia Commons, both open and without an account. Photos are loaded from there. Nothing else is transmitted.",
+  "onlineConsentConfirm": "Search",
+  "onlineHubTitle": "Search product online",
+  "onlineHubSubtitle": "Search by name, with photo and pack contents from an open database.",
+  "onlineProductCardTitle": "Search by name",
+  "onlineProductCardText": "Finds name, photo and pack contents on Open Food Facts, no account needed.",
+  "onlineProductCardButton": "Search online",
+  "onlineProductPhotoLoading": "Loading product photo …",
+  "onlineProductPhotoFailed": "The product photo could not be loaded. The recipe is created without a photo.",
+  "onlinePhotoTitle": "Search photo online",
+  "onlinePhotoLabel": "What are you looking for?",
+  "onlinePhotoHint": "e.g. four cheese pizza",
+  "onlinePhotoPrivacy": "The search uses Open Food Facts (product photos) and Wikimedia Commons (free photos), without any account. Only your search words are sent.",
+  "onlinePhotoSearching": "Searching for photos …",
+  "onlinePhotoSectionProducts": "Product photos · Open Food Facts",
+  "onlinePhotoSectionCommons": "Free photos · Wikimedia Commons",
+  "onlinePhotoNone": "No photos found.",
+  "onlinePhotoOpen": "View photo: {title}",
+  "@onlinePhotoOpen": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "onlinePhotoUse": "Use photo",
+  "onlinePhotoDownloading": "Loading photo …",
+  "onlinePhotoCredit": "Photo: {credit}",
+  "@onlinePhotoCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineEditorPhotoButton": "Search online",
+  "onlineAddIngredient": "Search online",
+  "onlineIngredientAdded": "{name} was added as an ingredient.",
+  "@onlineIngredientAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineItemSearch": "Search product online",
+  "onlineErrorPhotoOffline": "The photo could not be loaded. Check your network.",
+  "onlineErrorPhoto": "The photo could not be loaded.",
+  "onlineErrorCommonsOffline": "No connection to Wikimedia Commons. Check your network.",
+  "onlineErrorCommonsTimeout": "Wikimedia Commons did not answer in time. Please try again.",
+  "onlineErrorCommonsSecure": "The secure connection to Wikimedia Commons failed. Check the date and time of your device and the network.",
+  "onlineErrorCommonsBusy": "Wikimedia Commons is overloaded right now. Please try again in a minute.",
+  "onlineErrorCommons": "Wikimedia Commons answered unexpectedly. Please try again later."
+}

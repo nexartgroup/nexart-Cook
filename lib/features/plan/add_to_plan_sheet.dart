@@ -14,6 +14,7 @@ import '../../state/plan_controller.dart';
 import 'plan_actions.dart';
 import 'plan_formatting.dart';
 import 'plan_widgets.dart';
+import 'quantity_choices.dart';
 import 'quantity_field.dart';
 
 /// "Zum Wochenplan hinzufügen": Tag, Mahlzeit, Menge und Personen wählen.
@@ -104,6 +105,11 @@ class _AddToPlanSheetState extends State<_AddToPlanSheet> {
     _personIds = <String>{for (final p in household.activePersons) p.id};
     _quantity = plan.suggestQuantity(widget.recipe, _personIds.length);
   }
+
+  void _setQuantity(double value) => setState(() {
+    _quantity = value;
+    _quantityEdited = true;
+  });
 
   void _togglePerson(Person person) {
     setState(() {
@@ -197,14 +203,21 @@ class _AddToPlanSheetState extends State<_AddToPlanSheet> {
             const SizedBox(height: 16),
             Text(l10n.planQuantityLabel, style: theme.textTheme.labelLarge),
             const SizedBox(height: 6),
+            QuantityChoices(
+              recipe: widget.recipe,
+              householdSize: context
+                  .read<HouseholdController>()
+                  .activePersons
+                  .length,
+              value: _quantity,
+              onSelected: _setQuantity,
+            ),
+            const SizedBox(height: 8),
             QuantityField(
               key: _quantityKey,
               value: _quantity,
               unitId: widget.recipe.yieldQuantity.unitId,
-              onChanged: (value) => setState(() {
-                _quantity = value;
-                _quantityEdited = true;
-              }),
+              onChanged: _setQuantity,
             ),
             const SizedBox(height: 16),
             Text(l10n.planPersonsLabel, style: theme.textTheme.labelLarge),

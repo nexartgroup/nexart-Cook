@@ -1,6 +1,7 @@
 import '../../../core/ids.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/recipe.dart';
+import '../../../domain/products/product_ingredient.dart';
 import '../../../domain/units/amount_parser.dart';
 import '../../../domain/units/conversion_info.dart';
 import '../../../domain/units/quantity.dart';
@@ -71,6 +72,28 @@ class IngredientForm {
     id: generateId(),
     unitId: UnitIds.g,
     categoryTouched: false,
+  );
+
+  /// Zutat aus einem online gefundenen Produkt.
+  factory IngredientForm.fromProduct(
+    ProductIngredient product,
+    String languageCode,
+  ) => IngredientForm(
+    id: generateId(),
+    name: product.name,
+    amount: FormAmount.fromValue(product.amount, languageCode),
+    unitId: product.unitId,
+    categoryId: product.categoryId,
+    note: product.note ?? '',
+    conversions: <ConversionForm>[
+      for (final e
+          in (product.conversion?.gramsPerUnit ?? const <String, double>{})
+              .entries)
+        ConversionForm(
+          unitId: e.key,
+          grams: FormAmount.fromValue(e.value, languageCode),
+        ),
+    ],
   );
 
   factory IngredientForm.fromIngredient(
@@ -336,6 +359,7 @@ class RecipeForm {
       description: opt(description),
       source: opt(source),
       imageId: base.imageId,
+      imageCredit: base.imageCredit,
       yieldQuantity: Quantity(yieldAmount.valueOrZero, yieldUnitId),
       scalingMode: scaling,
       durationMinutes: minutes != null && minutes > 0 ? minutes : null,

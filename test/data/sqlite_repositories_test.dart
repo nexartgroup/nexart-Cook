@@ -171,7 +171,7 @@ void main() {
             '$dir/migration_test_${DateTime.now().microsecondsSinceEpoch}.db';
         addTearDown(() => databaseFactoryFfi.deleteDatabase(path));
 
-        // Version 1 (aktuelles Produktivschema) anlegen und befüllen.
+        // Aktuelles Produktivschema anlegen und befüllen.
         final v1 = await AppDatabase.open(path, factory: factory);
         final repos1 = createSqliteRepositories(v1);
         await repos1.household.saveHousehold(
@@ -192,7 +192,7 @@ void main() {
           migrations: migrations,
         );
         addTearDown(v3.close);
-        expect(await v3.db.getVersion(), 3);
+        expect(await v3.db.getVersion(), AppMigrations.latestVersion + 2);
         final rows = await v3.db.query('recipes');
         expect(rows.single['rating'], 3);
         // Bestandsdaten sind weiterhin über die Repositories lesbar.
@@ -237,7 +237,7 @@ void main() {
 
         final again = await AppDatabase.open(path, factory: factory);
         addTearDown(again.close);
-        expect(await again.db.getVersion(), 1);
+        expect(await again.db.getVersion(), AppMigrations.latestVersion);
         final columns = await again.db.rawQuery('PRAGMA table_info(recipes)');
         expect(columns.map((c) => c['name']), isNot(contains('neu')));
         expect(
@@ -246,6 +246,47 @@ void main() {
         );
       },
     );
+
+    test('Version 1 erhält die Spalte für die Namensnennung', () async {
+      final dir = await databaseFactoryFfi.getDatabasesPath();
+      final path =
+          '$dir/migration_v2_${DateTime.now().microsecondsSinceEpoch}.db';
+      addTearDown(() => databaseFactoryFfi.deleteDatabase(path));
+
+      // Schema der Versionen bis 1.2.0 mit einem Rezept.
+      final v1 = await AppDatabase.open(
+        path,
+        factory: factory,
+        migrations: <DbMigration>[AppMigrations.all.first],
+      );
+      await v1.db.insert('recipes', <String, Object?>{
+        'id': 'alt',
+        'name': 'Altes Rezept',
+        'image_id': 'bild-1',
+        'yield_amount': 2.0,
+        'yield_unit': 'portion',
+        'scaling_mode': 'batch',
+        'favorite': 0,
+        'created_at': 0,
+        'updated_at': 0,
+      });
+      await v1.close();
+
+      final upgraded = await AppDatabase.open(path, factory: factory);
+      addTearDown(upgraded.close);
+      expect(await upgraded.db.getVersion(), AppMigrations.latestVersion);
+      final repos = createSqliteRepositories(upgraded);
+      final old = (await repos.recipes.loadAll()).single;
+      expect(old.name, 'Altes Rezept');
+      expect(old.imageId, 'bild-1');
+      expect(old.imageCredit, isNull);
+
+      await repos.recipes.save(old.copyWith(imageCredit: 'Anna, CC0'));
+      expect(
+        (await repos.recipes.loadAll()).single.imageCredit,
+        'Anna, CC0',
+      );
+    });
 
     test('Datenbank einer neueren App-Version wird nicht geöffnet', () async {
       final dir = await databaseFactoryFfi.getDatabasesPath();

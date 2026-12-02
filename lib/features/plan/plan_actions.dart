@@ -14,6 +14,7 @@ import '../../state/plan_controller.dart';
 import '../../state/recipe_controller.dart';
 import '../../state/settings_controller.dart';
 import '../recipes/recipe_picker.dart';
+import 'meal_quantity_sheet.dart';
 import 'plan_formatting.dart';
 import 'plan_widgets.dart';
 
@@ -32,9 +33,9 @@ AnimationStyle? sheetAnimation(BuildContext context) =>
     ? AnimationStyle.noAnimation
     : null;
 
-/// Wählt ein Rezept und plant es mit Standardwerten ein (eine Einheit je
-/// aktiver Person, alle aktiven Personen). Zeigt optional eine SnackBar mit
-/// "Rückgängig". Liefert den neuen Eintrag oder `null`.
+/// Wählt ein Rezept, fragt nach Menge und Personen (vorbelegt passend zum
+/// Rezept und für alle aktiven Personen) und plant es ein. Zeigt optional eine
+/// SnackBar mit "Rückgängig". Liefert den neuen Eintrag oder `null`.
 Future<PlannedMealEntry?> addRecipeToSlot(
   BuildContext context, {
   required DateTime date,
@@ -58,13 +59,15 @@ Future<PlannedMealEntry?> addRecipeToSlot(
     title: l10n.planEditorPickRecipeTitle(slotName),
   );
   if (recipe == null || !context.mounted) return null;
+  final choice = await showMealQuantitySheet(context, recipe: recipe);
+  if (choice == null || !context.mounted) return null;
   try {
     final entry = await plan.addEntry(
       date: date,
       slotId: slotId,
       recipeId: recipe.id,
-      quantity: plan.suggestQuantity(recipe, persons.length),
-      personIds: <String>[for (final p in persons) p.id],
+      quantity: choice.quantity,
+      personIds: choice.personIds,
     );
     if (undoSnack) {
       messenger

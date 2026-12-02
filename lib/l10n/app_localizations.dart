@@ -3342,6 +3342,264 @@ abstract class AppLocalizations {
   /// **'Rezepte aus einer neXart-cook-Datei übernehmen (nexartcook-recipes.json).'**
   String get importFileSubtitle;
 
+  /// No description provided for @onlineSearchTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Produkt online suchen'**
+  String get onlineSearchTitle;
+
+  /// No description provided for @onlineSearchLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Produktname'**
+  String get onlineSearchLabel;
+
+  /// No description provided for @onlineSearchHint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. La Mia Familia Vier Käse'**
+  String get onlineSearchHint;
+
+  /// No description provided for @onlineSearchRun.
+  ///
+  /// In de, this message translates to:
+  /// **'Suchen'**
+  String get onlineSearchRun;
+
+  /// No description provided for @onlineSearchPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesucht wird bei Open Food Facts, einer offenen Datenbank, ohne Anmeldung. Gesendet werden nur deine Suchwörter.'**
+  String get onlineSearchPrivacy;
+
+  /// No description provided for @onlineSearching.
+  ///
+  /// In de, this message translates to:
+  /// **'Produkte werden gesucht …'**
+  String get onlineSearching;
+
+  /// No description provided for @onlineSearchNothing.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts gefunden. Versuche andere oder weniger Wörter, oder lies den Strichcode der Packung ein.'**
+  String get onlineSearchNothing;
+
+  /// No description provided for @onlineSearchAttribution.
+  ///
+  /// In de, this message translates to:
+  /// **'Daten: Open Food Facts (offene Datenbank, ODbL). Produktfotos: CC BY-SA.'**
+  String get onlineSearchAttribution;
+
+  /// No description provided for @onlinePackCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Stück je Packung'**
+  String onlinePackCount(int count);
+
+  /// No description provided for @onlineLoadingDetails.
+  ///
+  /// In de, this message translates to:
+  /// **'Details werden geladen …'**
+  String get onlineLoadingDetails;
+
+  /// No description provided for @onlineConsentTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Online suchen?'**
+  String get onlineConsentTitle;
+
+  /// No description provided for @onlineConsentMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Suchwörter werden an Open Food Facts bzw. Wikimedia Commons gesendet, beide offen und ohne Anmeldung. Fotos werden von dort geladen. Sonst wird nichts übertragen.'**
+  String get onlineConsentMessage;
+
+  /// No description provided for @onlineConsentConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Suchen'**
+  String get onlineConsentConfirm;
+
+  /// No description provided for @onlineHubTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Produkt online suchen'**
+  String get onlineHubTitle;
+
+  /// No description provided for @onlineHubSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach dem Namen suchen, mit Foto und Packungsinhalt aus einer offenen Datenbank.'**
+  String get onlineHubSubtitle;
+
+  /// No description provided for @onlineProductCardTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Namen suchen'**
+  String get onlineProductCardTitle;
+
+  /// No description provided for @onlineProductCardText.
+  ///
+  /// In de, this message translates to:
+  /// **'Findet Name, Foto und Packungsinhalt bei Open Food Facts, ohne Anmeldung.'**
+  String get onlineProductCardText;
+
+  /// No description provided for @onlineProductCardButton.
+  ///
+  /// In de, this message translates to:
+  /// **'Online suchen'**
+  String get onlineProductCardButton;
+
+  /// No description provided for @onlineProductPhotoLoading.
+  ///
+  /// In de, this message translates to:
+  /// **'Produktfoto wird geladen …'**
+  String get onlineProductPhotoLoading;
+
+  /// No description provided for @onlineProductPhotoFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Produktfoto konnte nicht geladen werden. Das Rezept entsteht ohne Foto.'**
+  String get onlineProductPhotoFailed;
+
+  /// No description provided for @onlinePhotoTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto online suchen'**
+  String get onlinePhotoTitle;
+
+  /// No description provided for @onlinePhotoLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Wonach suchen?'**
+  String get onlinePhotoLabel;
+
+  /// No description provided for @onlinePhotoHint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Pizza Vier Käse'**
+  String get onlinePhotoHint;
+
+  /// No description provided for @onlinePhotoPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesucht wird bei Open Food Facts (Produktfotos) und Wikimedia Commons (freie Fotos), ohne Anmeldung. Gesendet werden nur deine Suchwörter.'**
+  String get onlinePhotoPrivacy;
+
+  /// No description provided for @onlinePhotoSearching.
+  ///
+  /// In de, this message translates to:
+  /// **'Fotos werden gesucht …'**
+  String get onlinePhotoSearching;
+
+  /// No description provided for @onlinePhotoSectionProducts.
+  ///
+  /// In de, this message translates to:
+  /// **'Produktfotos · Open Food Facts'**
+  String get onlinePhotoSectionProducts;
+
+  /// No description provided for @onlinePhotoSectionCommons.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Fotos · Wikimedia Commons'**
+  String get onlinePhotoSectionCommons;
+
+  /// No description provided for @onlinePhotoNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Fotos gefunden.'**
+  String get onlinePhotoNone;
+
+  /// No description provided for @onlinePhotoOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto ansehen: {title}'**
+  String onlinePhotoOpen(String title);
+
+  /// No description provided for @onlinePhotoUse.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto übernehmen'**
+  String get onlinePhotoUse;
+
+  /// No description provided for @onlinePhotoDownloading.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto wird geladen …'**
+  String get onlinePhotoDownloading;
+
+  /// No description provided for @onlinePhotoCredit.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto: {credit}'**
+  String onlinePhotoCredit(String credit);
+
+  /// No description provided for @onlineEditorPhotoButton.
+  ///
+  /// In de, this message translates to:
+  /// **'Online suchen'**
+  String get onlineEditorPhotoButton;
+
+  /// No description provided for @onlineAddIngredient.
+  ///
+  /// In de, this message translates to:
+  /// **'Online suchen'**
+  String get onlineAddIngredient;
+
+  /// No description provided for @onlineIngredientAdded.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wurde als Zutat hinzugefügt.'**
+  String onlineIngredientAdded(String name);
+
+  /// No description provided for @onlineItemSearch.
+  ///
+  /// In de, this message translates to:
+  /// **'Produkt online suchen'**
+  String get onlineItemSearch;
+
+  /// No description provided for @onlineErrorPhotoOffline.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Foto konnte nicht geladen werden. Prüfe dein Netz.'**
+  String get onlineErrorPhotoOffline;
+
+  /// No description provided for @onlineErrorPhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Foto konnte nicht geladen werden.'**
+  String get onlineErrorPhoto;
+
+  /// No description provided for @onlineErrorCommonsOffline.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung zu Wikimedia Commons. Prüfe dein Netz.'**
+  String get onlineErrorCommonsOffline;
+
+  /// No description provided for @onlineErrorCommonsTimeout.
+  ///
+  /// In de, this message translates to:
+  /// **'Wikimedia Commons hat nicht rechtzeitig geantwortet. Versuche es noch einmal.'**
+  String get onlineErrorCommonsTimeout;
+
+  /// No description provided for @onlineErrorCommonsSecure.
+  ///
+  /// In de, this message translates to:
+  /// **'Die sichere Verbindung zu Wikimedia Commons ist fehlgeschlagen. Prüfe Datum und Uhrzeit deines Geräts und das Netzwerk.'**
+  String get onlineErrorCommonsSecure;
+
+  /// No description provided for @onlineErrorCommonsBusy.
+  ///
+  /// In de, this message translates to:
+  /// **'Wikimedia Commons ist gerade überlastet. Versuche es in einer Minute noch einmal.'**
+  String get onlineErrorCommonsBusy;
+
+  /// No description provided for @onlineErrorCommons.
+  ///
+  /// In de, this message translates to:
+  /// **'Wikimedia Commons hat unerwartet geantwortet. Versuche es später noch einmal.'**
+  String get onlineErrorCommons;
+
   /// No description provided for @planWeekLabel.
   ///
   /// In de, this message translates to:
@@ -3827,6 +4085,48 @@ abstract class AppLocalizations {
   /// **'{planned} von {total} geplant'**
   String planWeekPickerSummary(int planned, int total);
 
+  /// No description provided for @planQuantitySheetTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viel einplanen?'**
+  String get planQuantitySheetTitle;
+
+  /// No description provided for @planQuantityBatch.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Ansatz ergibt {quantity}.'**
+  String planQuantityBatch(String quantity);
+
+  /// No description provided for @planChoiceHousehold.
+  ///
+  /// In de, this message translates to:
+  /// **'{quantity} · Haushalt'**
+  String planChoiceHousehold(String quantity);
+
+  /// No description provided for @planChoiceBatch.
+  ///
+  /// In de, this message translates to:
+  /// **'{quantity} · 1 Ansatz'**
+  String planChoiceBatch(String quantity);
+
+  /// No description provided for @planChoiceBatches.
+  ///
+  /// In de, this message translates to:
+  /// **'{quantity} · {count} Ansätze'**
+  String planChoiceBatches(String quantity, int count);
+
+  /// No description provided for @planQuantityConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Einplanen'**
+  String get planQuantityConfirm;
+
+  /// No description provided for @planPickerSuggestion.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschlag: {quantity}'**
+  String planPickerSuggestion(String quantity);
+
   /// No description provided for @productHubTitle.
   ///
   /// In de, this message translates to:
@@ -3890,7 +4190,7 @@ abstract class AppLocalizations {
   /// No description provided for @productLookupPrivacy.
   ///
   /// In de, this message translates to:
-  /// **'Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Fotos und Texte bleiben auf deinem Gerät.'**
+  /// **'Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Gibt es dort ein Produktfoto, lädt die App es. Deine Fotos und Texte bleiben auf deinem Gerät.'**
   String get productLookupPrivacy;
 
   /// No description provided for @productFoundSource.
@@ -4106,7 +4406,7 @@ abstract class AppLocalizations {
   /// No description provided for @productConsentMessage.
   ///
   /// In de, this message translates to:
-  /// **'Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Es wird nur die Nummer übertragen, keine Fotos und keine Texte.'**
+  /// **'Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Gibt es dort ein Produktfoto, lädt die App es. Deine Fotos und Texte werden nicht übertragen.'**
   String productConsentMessage(String code);
 
   /// No description provided for @productConsentRemember.
@@ -5120,7 +5420,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyInternet.
   ///
   /// In de, this message translates to:
-  /// **'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.'**
+  /// **'Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.'**
   String get settingsPrivacyInternet;
 
   /// No description provided for @settingsSectionLimits.
@@ -5213,10 +5513,22 @@ abstract class AppLocalizations {
   /// **'Wenn aktiv, schlägt der Produkt-Import die Nummer direkt bei Open Food Facts nach, ohne vorher zu fragen. Sonst bestätigst du jede Suche.'**
   String get settingsProductConsentHint;
 
+  /// No description provided for @settingsOnlineConsent.
+  ///
+  /// In de, this message translates to:
+  /// **'Online-Suche ohne Rückfrage'**
+  String get settingsOnlineConsent;
+
+  /// No description provided for @settingsOnlineConsentHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn aktiv, schickt die Suche nach Produkten und Fotos deine Suchwörter ohne weitere Frage an Open Food Facts bzw. Wikimedia Commons.'**
+  String get settingsOnlineConsentHint;
+
   /// No description provided for @settingsLimitProduct.
   ///
   /// In de, this message translates to:
-  /// **'Open Food Facts kennt nicht jedes Produkt und liefert keine Zubereitung. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.'**
+  /// **'Open Food Facts kennt nicht jedes Produkt, und die Angaben stammen von Freiwilligen: Namen können Tippfehler haben, Mengen fehlen. Eine Zubereitung liefert die Datenbank in der Regel nicht. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.'**
   String get settingsLimitProduct;
 
   /// No description provided for @shoppingTitle.

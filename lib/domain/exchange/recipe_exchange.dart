@@ -257,6 +257,7 @@ class RecipeExchange {
       description: recipe.description,
       source: recipe.source,
       imageId: newImageId,
+      imageCredit: newImageId == null ? null : recipe.imageCredit,
       yieldQuantity: recipe.yieldQuantity,
       scalingMode: recipe.scalingMode,
       durationMinutes: recipe.durationMinutes,

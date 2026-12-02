@@ -330,5 +330,50 @@
         "type": "int"
       }
     }
+  },
+  "planQuantitySheetTitle": "How much to plan?",
+  "planQuantityBatch": "One batch makes {quantity}.",
+  "@planQuantityBatch": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceHousehold": "{quantity} · household",
+  "@planChoiceHousehold": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceBatch": "{quantity} · 1 batch",
+  "@planChoiceBatch": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceBatches": "{quantity} · {count} batches",
+  "@planChoiceBatches": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planQuantityConfirm": "Plan it",
+  "planPickerSuggestion": "Suggested: {quantity}",
+  "@planPickerSuggestion": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -15,7 +15,9 @@ class ImageSection extends StatelessWidget {
     required this.removed,
     required this.onPick,
     required this.onPickFile,
+    required this.onSearchOnline,
     required this.onRemove,
+    this.credit,
   });
 
   /// Bild, das bereits am Rezept hängt.
@@ -28,7 +30,11 @@ class ImageSection extends StatelessWidget {
   final bool removed;
   final ValueChanged<ImageSourceKind> onPick;
   final VoidCallback onPickFile;
+  final VoidCallback onSearchOnline;
   final VoidCallback onRemove;
+
+  /// Namensnennung zum gezeigten Foto (nur bei Fotos aus offenen Quellen).
+  final String? credit;
 
   bool get _hasImage =>
       newImage != null || (existingImageId != null && !removed);
@@ -96,6 +102,16 @@ class ImageSection extends StatelessWidget {
           label: _hasImage ? l10n.editorImagePreview : l10n.editorImageNone,
           child: AspectRatio(aspectRatio: 16 / 9, child: preview),
         ),
+        if (_hasImage && credit != null) ...<Widget>[
+          const SizedBox(height: 6),
+          Text(
+            l10n.onlinePhotoCredit(credit!),
+            key: const ValueKey<String>('image-credit'),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ],
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
@@ -118,6 +134,12 @@ class ImageSection extends StatelessWidget {
               onPressed: onPickFile,
               icon: const Icon(Icons.folder_open_outlined),
               label: Text(l10n.editorImageFile),
+            ),
+            OutlinedButton.icon(
+              key: const ValueKey<String>('image-online'),
+              onPressed: onSearchOnline,
+              icon: const Icon(Icons.image_search),
+              label: Text(l10n.onlineEditorPhotoButton),
             ),
             if (_hasImage)
               TextButton.icon(

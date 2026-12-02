@@ -136,6 +136,7 @@ void main() {
       await tester.ensureVisible(_key('editor-add-recipe'));
       await tester.tap(_key('editor-add-recipe'));
       await tester.pumpAndSettle();
+      await confirmQuantity(tester);
 
       expect(picker.calls, 1);
       expect(picker.lastTitle, 'Rezept für Abendbrot wählen');
@@ -177,6 +178,7 @@ void main() {
         await tester.ensureVisible(_key('editor-add-recipe'));
         await tester.tap(_key('editor-add-recipe'));
         await tester.pumpAndSettle();
+        await confirmQuantity(tester);
         final entries = _plan(env).entriesFor(monday, 'dinner');
         final pastaId = entries[0].id;
         final friesId = entries[1].id;

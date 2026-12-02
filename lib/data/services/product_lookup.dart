@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import '../../core/app_info.dart';
 import '../../domain/products/barcode.dart';
 import '../../domain/products/product_info.dart';
+import 'http_get.dart';
 
 enum ProductLookupError {
   /// Die Nummer ist kein gültiger Strichcode (Länge, Prüfziffer).
@@ -52,15 +52,13 @@ class OpenFoodFactsLookup implements ProductLookup {
   }) : baseUrl = baseUrl ?? Uri.parse('https://world.openfoodfacts.org/'),
        userAgent = userAgent ?? defaultUserAgent;
 
-  /// Name und Version der App und die Adresse des Projekts, damit die Betreiber
-  /// der Datenbank wissen, wer anfragt.
-  static String get defaultUserAgent =>
-      'neXart-cook/${AppInfo.version} (Android; https://nexart.de)';
+  static String get defaultUserAgent => appUserAgent;
 
   /// Nur diese Felder werden abgefragt (kleine Antwort, keine Nebendaten).
   static const String fields =
       'code,product_name,product_name_de,generic_name,generic_name_de,'
-      'brands,quantity,ingredients_text,ingredients_text_de';
+      'brands,quantity,ingredients_text,ingredients_text_de,'
+      'categories_tags,image_front_url,image_front_small_url';
 
   final Uri baseUrl;
   final Duration timeout;

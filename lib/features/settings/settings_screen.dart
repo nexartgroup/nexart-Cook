@@ -81,6 +81,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ]),
                 const _WebConsentSwitch(),
                 const _ProductConsentSwitch(),
+                const _OnlineSearchConsentSwitch(),
               ],
             ),
           ),
@@ -336,6 +337,27 @@ class _ProductConsentSwitch extends StatelessWidget {
       subtitle: Text(l10n.settingsProductConsentHint),
       value: settings.productLookupConsent,
       onChanged: settings.setProductLookupConsent,
+    );
+  }
+}
+
+/// Dauerhafte Zustimmung zur Online-Suche nach Produkten und Fotos (sonst
+/// fragt die Suche beim ersten Mal je Bildschirm).
+class _OnlineSearchConsentSwitch extends StatelessWidget {
+  const _OnlineSearchConsentSwitch();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final settings = context.watch<SettingsController>();
+    return SwitchListTile(
+      key: const ValueKey<String>('settings-online-consent'),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      secondary: const Icon(Icons.travel_explore),
+      title: Text(l10n.settingsOnlineConsent),
+      subtitle: Text(l10n.settingsOnlineConsentHint),
+      value: settings.onlineSearchConsent,
+      onChanged: settings.setOnlineSearchConsent,
     );
   }
 }

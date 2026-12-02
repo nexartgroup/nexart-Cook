@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../domain/models/catalog.dart';
+import '../../domain/products/product_ingredient.dart';
 import '../../domain/recipes/category_guesser.dart';
 import '../../domain/recipes/name_suggestions.dart';
 import '../../domain/units/amount_parser.dart';
@@ -12,6 +15,7 @@ import '../../shared/formatting.dart';
 import '../../shared/theme/app_colors.dart';
 import '../../shared/theme/app_theme.dart';
 import '../../state/catalog_controller.dart';
+import '../online/product_search_screen.dart';
 
 /// Eingaben aus dem Artikel-Dialog.
 class ItemDialogResult {
@@ -171,6 +175,39 @@ class _ItemDialogState extends State<_ItemDialog> {
     });
   }
 
+  /// Sucht ein Produkt online und übernimmt Name, eine Packung und, soweit nicht
+  /// selbst gewählt, die Warengruppe.
+  Future<void> _searchOnline() async {
+    final categories = context.read<CatalogController>().categories;
+    final amounts = context.amounts;
+    final product = await openProductSearch(
+      context,
+      initialQuery: _name.text.trim(),
+    );
+    if (product == null || !mounted) return;
+    final found = ProductIngredient.of(product);
+    // Der Dialog erlaubt 80 Zeichen.
+    final name = found.name.length > 80
+        ? found.name.substring(0, 80).trim()
+        : found.name;
+    setState(() {
+      _name.text = name;
+      _nameError = null;
+      // Eine schon getippte Menge bleibt.
+      if (_amount.text.trim().isEmpty) {
+        _amount.text = amounts.amount(found.amount);
+        if (!_unitTouched) _unitId = found.unitId;
+        _amountError = null;
+      }
+      if (widget.withCategory &&
+          !_categoryTouched &&
+          categories.any((c) => c.id == found.categoryId)) {
+        _categoryId = found.categoryId;
+      }
+    });
+    _nameFocus.unfocus();
+  }
+
   Widget _nameField(BuildContext context) {
     final l10n = context.l10n;
     Widget textField(TextEditingController controller, FocusNode focusNode) =>
@@ -189,6 +226,12 @@ class _ItemDialogState extends State<_ItemDialog> {
             errorText: _nameError,
             errorMaxLines: 3,
             counterText: '',
+            suffixIcon: IconButton(
+              key: const ValueKey<String>('item-search-online'),
+              tooltip: l10n.onlineItemSearch,
+              onPressed: () => unawaited(_searchOnline()),
+              icon: const Icon(Icons.travel_explore),
+            ),
           ),
           onChanged: _onNameChanged,
         );

@@ -1985,6 +1985,157 @@ class AppLocalizationsEn extends AppLocalizations {
       'Take over recipes from a neXart cook file (nexartcook-recipes.json).';
 
   @override
+  String get onlineSearchTitle => 'Search products online';
+
+  @override
+  String get onlineSearchLabel => 'Product name';
+
+  @override
+  String get onlineSearchHint => 'e.g. La Mia Familia four cheese';
+
+  @override
+  String get onlineSearchRun => 'Search';
+
+  @override
+  String get onlineSearchPrivacy =>
+      'The search uses Open Food Facts, an open database, without any account. Only your search words are sent.';
+
+  @override
+  String get onlineSearching => 'Searching for products …';
+
+  @override
+  String get onlineSearchNothing =>
+      'Nothing found. Try other or fewer words, or read the barcode on the package.';
+
+  @override
+  String get onlineSearchAttribution =>
+      'Data: Open Food Facts (open database, ODbL). Product photos: CC BY-SA.';
+
+  @override
+  String onlinePackCount(int count) {
+    return '$count pieces per pack';
+  }
+
+  @override
+  String get onlineLoadingDetails => 'Loading details …';
+
+  @override
+  String get onlineConsentTitle => 'Search online?';
+
+  @override
+  String get onlineConsentMessage =>
+      'Your search words are sent to Open Food Facts or Wikimedia Commons, both open and without an account. Photos are loaded from there. Nothing else is transmitted.';
+
+  @override
+  String get onlineConsentConfirm => 'Search';
+
+  @override
+  String get onlineHubTitle => 'Search product online';
+
+  @override
+  String get onlineHubSubtitle =>
+      'Search by name, with photo and pack contents from an open database.';
+
+  @override
+  String get onlineProductCardTitle => 'Search by name';
+
+  @override
+  String get onlineProductCardText =>
+      'Finds name, photo and pack contents on Open Food Facts, no account needed.';
+
+  @override
+  String get onlineProductCardButton => 'Search online';
+
+  @override
+  String get onlineProductPhotoLoading => 'Loading product photo …';
+
+  @override
+  String get onlineProductPhotoFailed =>
+      'The product photo could not be loaded. The recipe is created without a photo.';
+
+  @override
+  String get onlinePhotoTitle => 'Search photo online';
+
+  @override
+  String get onlinePhotoLabel => 'What are you looking for?';
+
+  @override
+  String get onlinePhotoHint => 'e.g. four cheese pizza';
+
+  @override
+  String get onlinePhotoPrivacy =>
+      'The search uses Open Food Facts (product photos) and Wikimedia Commons (free photos), without any account. Only your search words are sent.';
+
+  @override
+  String get onlinePhotoSearching => 'Searching for photos …';
+
+  @override
+  String get onlinePhotoSectionProducts => 'Product photos · Open Food Facts';
+
+  @override
+  String get onlinePhotoSectionCommons => 'Free photos · Wikimedia Commons';
+
+  @override
+  String get onlinePhotoNone => 'No photos found.';
+
+  @override
+  String onlinePhotoOpen(String title) {
+    return 'View photo: $title';
+  }
+
+  @override
+  String get onlinePhotoUse => 'Use photo';
+
+  @override
+  String get onlinePhotoDownloading => 'Loading photo …';
+
+  @override
+  String onlinePhotoCredit(String credit) {
+    return 'Photo: $credit';
+  }
+
+  @override
+  String get onlineEditorPhotoButton => 'Search online';
+
+  @override
+  String get onlineAddIngredient => 'Search online';
+
+  @override
+  String onlineIngredientAdded(String name) {
+    return '$name was added as an ingredient.';
+  }
+
+  @override
+  String get onlineItemSearch => 'Search product online';
+
+  @override
+  String get onlineErrorPhotoOffline =>
+      'The photo could not be loaded. Check your network.';
+
+  @override
+  String get onlineErrorPhoto => 'The photo could not be loaded.';
+
+  @override
+  String get onlineErrorCommonsOffline =>
+      'No connection to Wikimedia Commons. Check your network.';
+
+  @override
+  String get onlineErrorCommonsTimeout =>
+      'Wikimedia Commons did not answer in time. Please try again.';
+
+  @override
+  String get onlineErrorCommonsSecure =>
+      'The secure connection to Wikimedia Commons failed. Check the date and time of your device and the network.';
+
+  @override
+  String get onlineErrorCommonsBusy =>
+      'Wikimedia Commons is overloaded right now. Please try again in a minute.';
+
+  @override
+  String get onlineErrorCommons =>
+      'Wikimedia Commons answered unexpectedly. Please try again later.';
+
+  @override
   String planWeekLabel(int week, String range) {
     return 'Week $week · $range';
   }
@@ -2308,6 +2459,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get planQuantitySheetTitle => 'How much to plan?';
+
+  @override
+  String planQuantityBatch(String quantity) {
+    return 'One batch makes $quantity.';
+  }
+
+  @override
+  String planChoiceHousehold(String quantity) {
+    return '$quantity · household';
+  }
+
+  @override
+  String planChoiceBatch(String quantity) {
+    return '$quantity · 1 batch';
+  }
+
+  @override
+  String planChoiceBatches(String quantity, int count) {
+    return '$quantity · $count batches';
+  }
+
+  @override
+  String get planQuantityConfirm => 'Plan it';
+
+  @override
+  String planPickerSuggestion(String quantity) {
+    return 'Suggested: $quantity';
+  }
+
+  @override
   String get productHubTitle => 'Product';
 
   @override
@@ -2341,7 +2523,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get productLookupPrivacy =>
-      'Looking up only sends the number to Open Food Facts, an open food database. Photos and texts stay on your device.';
+      'Looking up only sends the number to Open Food Facts, an open food database. If it has a product photo, the app loads it. Your photos and texts stay on your device.';
 
   @override
   String get productFoundSource =>
@@ -2485,7 +2667,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String productConsentMessage(String code) {
-    return 'The number $code is sent to Open Food Facts (openfoodfacts.org), an open food database. Only the number is transmitted, no photos and no text.';
+    return 'The number $code is sent to Open Food Facts (openfoodfacts.org), an open food database. If it has a product photo, the app loads it. Your photos and texts are not transmitted.';
   }
 
   @override
@@ -3153,7 +3335,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyInternet =>
-      'The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts) and when sending the shopping list to your Bring! account. Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.';
+      'The internet is only used when you explicitly trigger it: when importing a recipe from a web page, when looking up a product by its barcode (only the number is sent to Open Food Facts), when searching online for products and photos (only your search words are sent to Open Food Facts or Wikimedia Commons, and photos are loaded from there) and when sending the shopping list to your Bring! account. Otherwise you pass backups and shopping lists on yourself through the share menu – you decide where they go.';
 
   @override
   String get settingsSectionLimits => 'Known limitations';
@@ -3212,8 +3394,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'When on, the product import looks the number up at Open Food Facts right away without asking first. Otherwise you confirm every lookup.';
 
   @override
+  String get settingsOnlineConsent => 'Online search without asking';
+
+  @override
+  String get settingsOnlineConsentHint =>
+      'When on, the search for products and photos sends your search words to Open Food Facts or Wikimedia Commons without asking first.';
+
+  @override
   String get settingsLimitProduct =>
-      'Open Food Facts does not know every product and provides no preparation. It comes from text recognition of a photo of the back and has to be checked. The app reads barcodes from photos; for blurry shots, typing the number helps.';
+      'Open Food Facts does not know every product, and its entries come from volunteers: names can contain typos, amounts can be missing. The database usually has no preparation. It comes from text recognition of a photo of the back and has to be checked. The app reads barcodes from photos; for blurry shots, typing the number helps.';
 
   @override
   String get shoppingTitle => 'Shopping';

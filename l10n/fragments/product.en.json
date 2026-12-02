@@ -9,7 +9,7 @@
   "productNumberLabel": "Number below the barcode",
   "productNumberHint": "e.g. 4006381333931",
   "productLookup": "Look up",
-  "productLookupPrivacy": "Looking up only sends the number to Open Food Facts, an open food database. Photos and texts stay on your device.",
+  "productLookupPrivacy": "Looking up only sends the number to Open Food Facts, an open food database. If it has a product photo, the app loads it. Your photos and texts stay on your device.",
   "productFoundSource": "Source: Open Food Facts (open database, ODbL)",
   "productNotFound": "Open Food Facts has no product for this number. Photograph the front and back or enter the name yourself.",
   "productPhotoFront": "Front",
@@ -101,7 +101,7 @@
   },
   "productDraftSourcePhoto": "Product package (photos)",
   "productConsentTitle": "Look the product up at Open Food Facts?",
-  "productConsentMessage": "The number {code} is sent to Open Food Facts (openfoodfacts.org), an open food database. Only the number is transmitted, no photos and no text.",
+  "productConsentMessage": "The number {code} is sent to Open Food Facts (openfoodfacts.org), an open food database. If it has a product photo, the app loads it. Your photos and texts are not transmitted.",
   "@productConsentMessage": {
     "placeholders": {
       "code": {

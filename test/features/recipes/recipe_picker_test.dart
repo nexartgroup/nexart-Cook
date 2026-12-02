@@ -125,6 +125,28 @@ void main() {
       expect(find.text('Rezept auswählen'), findsNothing);
     });
 
+    testWidgets('Zeile zeigt schon, wie viel vorgeschlagen wird', (
+      tester,
+    ) async {
+      final env = await recipesEnv();
+      await _open(tester, env);
+      // Ohne Personen: eine Einheit der Rezeptmenge.
+      expect(
+        find.descendant(
+          of: _row('r-pasta'),
+          matching: find.text('Vorschlag: 1 Portion'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: _row('pizza'),
+          matching: find.text('Vorschlag: 1 Stück'),
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('Zeile zeigt Dauer, Menge und Favoritenstern', (tester) async {
       final env = await recipesEnv();
       await _open(tester, env);

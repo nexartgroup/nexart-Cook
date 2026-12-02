@@ -452,6 +452,10 @@ void main() {
         expect(picker.calls, 1);
         expect(picker.lastPersons!.map((p) => p.name), <String>['Anna', 'Ben']);
         expect(picker.lastTitle, 'Rezept für Mittag wählen');
+        // Vor dem Einplanen fragt die App nach der Menge.
+        expect(find.text('Wie viel einplanen?'), findsOneWidget);
+        expect(plan.entriesFor(wednesday, 'lunch'), isEmpty);
+        await confirmQuantity(tester);
         final added = plan.entriesFor(wednesday, 'lunch').single;
         expect(added.recipeId, 'r-pasta');
         // Eine Einheit je aktiver Person (Cora ist inaktiv).
@@ -511,6 +515,7 @@ void main() {
         find.byTooltip('Weiteres Rezept für Abendbrot hinzufügen'),
       );
       await tester.pumpAndSettle();
+      await confirmQuantity(tester);
       final entries = env.state!.plan.entriesFor(tuesday, 'dinner');
       expect(entries.map((e) => e.recipeId), <String>['r-pasta', 'r-fries']);
       expect(find.text('Pommes'), findsOneWidget);
@@ -525,6 +530,7 @@ void main() {
       env.store.failWith = Exception('SQLITE_IOERR 10: kaputt');
       await tester.tap(_key('slot-add-2026-10-07-lunch'));
       await tester.pumpAndSettle();
+      await confirmQuantity(tester);
       expect(find.textContaining('SQLITE'), findsNothing);
       expect(find.textContaining('Etwas ist schiefgelaufen'), findsOneWidget);
       env.store.failWith = null;

@@ -1172,6 +1172,77 @@
   "importPhotoUnavailableBody": "Auf diesem Gerät steht keine Texterkennung bereit. Du kannst das Rezept stattdessen als Text einfügen oder manuell erfassen.",
   "importFileTitle": "Rezeptdatei",
   "importFileSubtitle": "Rezepte aus einer neXart-cook-Datei übernehmen (nexartcook-recipes.json).",
+  "onlineSearchTitle": "Produkt online suchen",
+  "onlineSearchLabel": "Produktname",
+  "onlineSearchHint": "z. B. La Mia Familia Vier Käse",
+  "onlineSearchRun": "Suchen",
+  "onlineSearchPrivacy": "Gesucht wird bei Open Food Facts, einer offenen Datenbank, ohne Anmeldung. Gesendet werden nur deine Suchwörter.",
+  "onlineSearching": "Produkte werden gesucht …",
+  "onlineSearchNothing": "Nichts gefunden. Versuche andere oder weniger Wörter, oder lies den Strichcode der Packung ein.",
+  "onlineSearchAttribution": "Daten: Open Food Facts (offene Datenbank, ODbL). Produktfotos: CC BY-SA.",
+  "onlinePackCount": "{count} Stück je Packung",
+  "@onlinePackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineLoadingDetails": "Details werden geladen …",
+  "onlineConsentTitle": "Online suchen?",
+  "onlineConsentMessage": "Deine Suchwörter werden an Open Food Facts bzw. Wikimedia Commons gesendet, beide offen und ohne Anmeldung. Fotos werden von dort geladen. Sonst wird nichts übertragen.",
+  "onlineConsentConfirm": "Suchen",
+  "onlineHubTitle": "Produkt online suchen",
+  "onlineHubSubtitle": "Nach dem Namen suchen, mit Foto und Packungsinhalt aus einer offenen Datenbank.",
+  "onlineProductCardTitle": "Nach Namen suchen",
+  "onlineProductCardText": "Findet Name, Foto und Packungsinhalt bei Open Food Facts, ohne Anmeldung.",
+  "onlineProductCardButton": "Online suchen",
+  "onlineProductPhotoLoading": "Produktfoto wird geladen …",
+  "onlineProductPhotoFailed": "Das Produktfoto konnte nicht geladen werden. Das Rezept entsteht ohne Foto.",
+  "onlinePhotoTitle": "Foto online suchen",
+  "onlinePhotoLabel": "Wonach suchen?",
+  "onlinePhotoHint": "z. B. Pizza Vier Käse",
+  "onlinePhotoPrivacy": "Gesucht wird bei Open Food Facts (Produktfotos) und Wikimedia Commons (freie Fotos), ohne Anmeldung. Gesendet werden nur deine Suchwörter.",
+  "onlinePhotoSearching": "Fotos werden gesucht …",
+  "onlinePhotoSectionProducts": "Produktfotos · Open Food Facts",
+  "onlinePhotoSectionCommons": "Freie Fotos · Wikimedia Commons",
+  "onlinePhotoNone": "Keine Fotos gefunden.",
+  "onlinePhotoOpen": "Foto ansehen: {title}",
+  "@onlinePhotoOpen": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "onlinePhotoUse": "Foto übernehmen",
+  "onlinePhotoDownloading": "Foto wird geladen …",
+  "onlinePhotoCredit": "Foto: {credit}",
+  "@onlinePhotoCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineEditorPhotoButton": "Online suchen",
+  "onlineAddIngredient": "Online suchen",
+  "onlineIngredientAdded": "{name} wurde als Zutat hinzugefügt.",
+  "@onlineIngredientAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineItemSearch": "Produkt online suchen",
+  "onlineErrorPhotoOffline": "Das Foto konnte nicht geladen werden. Prüfe dein Netz.",
+  "onlineErrorPhoto": "Das Foto konnte nicht geladen werden.",
+  "onlineErrorCommonsOffline": "Keine Verbindung zu Wikimedia Commons. Prüfe dein Netz.",
+  "onlineErrorCommonsTimeout": "Wikimedia Commons hat nicht rechtzeitig geantwortet. Versuche es noch einmal.",
+  "onlineErrorCommonsSecure": "Die sichere Verbindung zu Wikimedia Commons ist fehlgeschlagen. Prüfe Datum und Uhrzeit deines Geräts und das Netzwerk.",
+  "onlineErrorCommonsBusy": "Wikimedia Commons ist gerade überlastet. Versuche es in einer Minute noch einmal.",
+  "onlineErrorCommons": "Wikimedia Commons hat unerwartet geantwortet. Versuche es später noch einmal.",
   "planWeekLabel": "KW {week} · {range}",
   "@planWeekLabel": {
     "placeholders": {
@@ -1504,6 +1575,51 @@
       }
     }
   },
+  "planQuantitySheetTitle": "Wie viel einplanen?",
+  "planQuantityBatch": "Ein Ansatz ergibt {quantity}.",
+  "@planQuantityBatch": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceHousehold": "{quantity} · Haushalt",
+  "@planChoiceHousehold": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceBatch": "{quantity} · 1 Ansatz",
+  "@planChoiceBatch": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceBatches": "{quantity} · {count} Ansätze",
+  "@planChoiceBatches": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planQuantityConfirm": "Einplanen",
+  "planPickerSuggestion": "Vorschlag: {quantity}",
+  "@planPickerSuggestion": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "productHubTitle": "Produkt",
   "productHubSubtitle": "Strichcode, Vorder- und Rückseite einer Verpackung fotografieren. Daraus entsteht ein Rezept mit der Zubereitung von der Packung.",
   "productScreenTitle": "Produkt importieren",
@@ -1514,7 +1630,7 @@
   "productNumberLabel": "Nummer unter dem Strichcode",
   "productNumberHint": "z. B. 4006381333931",
   "productLookup": "Nachschlagen",
-  "productLookupPrivacy": "Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Fotos und Texte bleiben auf deinem Gerät.",
+  "productLookupPrivacy": "Beim Nachschlagen geht nur die Nummer an Open Food Facts, eine offene Datenbank für Lebensmittel. Gibt es dort ein Produktfoto, lädt die App es. Deine Fotos und Texte bleiben auf deinem Gerät.",
   "productFoundSource": "Quelle: Open Food Facts (offene Datenbank, ODbL)",
   "productNotFound": "Bei Open Food Facts gibt es zu dieser Nummer kein Produkt. Fotografiere Vorder- und Rückseite oder gib den Namen selbst ein.",
   "productPhotoFront": "Vorderseite",
@@ -1606,7 +1722,7 @@
   },
   "productDraftSourcePhoto": "Produktverpackung (Fotos)",
   "productConsentTitle": "Produkt bei Open Food Facts nachschlagen?",
-  "productConsentMessage": "Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Es wird nur die Nummer übertragen, keine Fotos und keine Texte.",
+  "productConsentMessage": "Die Nummer {code} wird an Open Food Facts (openfoodfacts.org) gesendet, eine offene Datenbank für Lebensmittel. Gibt es dort ein Produktfoto, lädt die App es. Deine Fotos und Texte werden nicht übertragen.",
   "@productConsentMessage": {
     "placeholders": {
       "code": {
@@ -2022,7 +2138,7 @@
   "settingsBackupTileHint": "Daten als Datei sichern, optional mit Passwort verschlüsselt, oder aus einer Datei wiederherstellen.",
   "settingsSectionPrivacy": "Datenschutz",
   "settingsPrivacyOffline": "Alle Daten bleiben auf deinem Gerät. neXart cook arbeitet offline, sammelt keine Telemetrie und überträgt von sich aus nichts an Dritte.",
-  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
+  "settingsPrivacyInternet": "Das Internet wird nur genutzt, wenn du es ausdrücklich auslöst: beim Import eines Rezepts von einer Webseite, beim Nachschlagen eines Produkts über seinen Strichcode (nur die Nummer geht an Open Food Facts), bei der Online-Suche nach Produkten und Fotos (nur deine Suchwörter gehen an Open Food Facts bzw. Wikimedia Commons, Fotos werden von dort geladen) und beim Senden der Einkaufsliste an dein Bring!-Konto. Backups und Einkaufslisten gibst du sonst selbst über das Teilen-Menü weiter – du entscheidest, wohin.",
   "settingsSectionLimits": "Bekannte Einschränkungen",
   "settingsLimitTimer": "Läuft ein Timer ab, während die App geschlossen oder im Hintergrund ist, gibt es keine Benachrichtigung. Die Restzeit wird korrekt weitergerechnet, der Alarm erscheint aber erst, wenn du die App wieder öffnest.",
   "settingsLimitOcr": "Die Texterkennung bei Fotos und das Lesen von PDFs arbeiten heuristisch. Prüfe importierte Rezepte immer, bevor du sie speicherst.",
@@ -2045,7 +2161,9 @@
   "settingsPrivacyScanner": "Strichcodes und Texte auf Verpackungen liest die App aus Fotos, die du mit der Kamera-App deines Telefons machst, vollständig auf dem Gerät. Die App braucht dafür keine Kamera-Berechtigung und schickt weder Fotos noch Nutzungsdaten irgendwohin.",
   "settingsProductConsent": "Produktsuche ohne Rückfrage",
   "settingsProductConsentHint": "Wenn aktiv, schlägt der Produkt-Import die Nummer direkt bei Open Food Facts nach, ohne vorher zu fragen. Sonst bestätigst du jede Suche.",
-  "settingsLimitProduct": "Open Food Facts kennt nicht jedes Produkt und liefert keine Zubereitung. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.",
+  "settingsOnlineConsent": "Online-Suche ohne Rückfrage",
+  "settingsOnlineConsentHint": "Wenn aktiv, schickt die Suche nach Produkten und Fotos deine Suchwörter ohne weitere Frage an Open Food Facts bzw. Wikimedia Commons.",
+  "settingsLimitProduct": "Open Food Facts kennt nicht jedes Produkt, und die Angaben stammen von Freiwilligen: Namen können Tippfehler haben, Mengen fehlen. Eine Zubereitung liefert die Datenbank in der Regel nicht. Sie kommt aus der Texterkennung eines Fotos der Rückseite und muss geprüft werden. Strichcodes liest die App aus Fotos; bei unscharfen Aufnahmen hilft das Eintippen der Nummer.",
   "shoppingTitle": "Einkauf",
   "shoppingWeekLabel": "KW {week}",
   "@shoppingWeekLabel": {

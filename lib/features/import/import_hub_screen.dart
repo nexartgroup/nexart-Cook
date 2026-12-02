@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../app/app_services.dart';
 import '../../shared/formatting.dart';
 import '../../shared/widgets/panel_card.dart';
+import '../online/product_search_screen.dart';
 import '../recipes/recipe_file_import.dart';
 import 'import_flow.dart';
 import 'import_pdf_screen.dart';
@@ -44,6 +45,13 @@ class _ImportHubScreenState extends State<ImportHubScreen> {
     }
     if (!mounted) return;
     setState(() => _ocrAvailable = available);
+  }
+
+  /// Produkt online suchen und mit dem Treffer in den Produkt-Import gehen.
+  Future<void> _searchProduct() async {
+    final product = await openProductSearch(context);
+    if (product == null || !mounted) return;
+    await pushImportStep(context, ImportProductScreen(initialProduct: product));
   }
 
   @override
@@ -103,6 +111,14 @@ class _ImportHubScreenState extends State<ImportHubScreen> {
                   enabled: photoEnabled,
                   onTap: () =>
                       pushImportStep(context, const ImportPhotoScreen()),
+                ),
+                const SizedBox(height: 12),
+                _ImportOptionCard(
+                  key: const ValueKey<String>('importCardSearch'),
+                  icon: Icons.travel_explore,
+                  title: l10n.onlineHubTitle,
+                  subtitle: l10n.onlineHubSubtitle,
+                  onTap: () => unawaited(_searchProduct()),
                 ),
                 const SizedBox(height: 12),
                 _ImportOptionCard(

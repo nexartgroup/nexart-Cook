@@ -4,6 +4,8 @@ import 'package:flutter/widgets.dart';
 
 import '../core/json_utils.dart';
 import '../data/services/bring_api.dart';
+import '../data/services/commons_search.dart';
+import '../data/services/image_fetcher.dart';
 import '../data/services/ocr_engine.dart';
 import '../data/services/platform_services.dart';
 import '../data/services/product_lookup.dart';
@@ -75,6 +77,16 @@ String errorMessage(BuildContext context, Object error) {
       ProductLookupError.serverError => l10n.productErrorServer,
       ProductLookupError.unexpectedResponse => l10n.productErrorUnexpected,
     },
+    PhotoSearchException(:final error) => switch (error) {
+      PhotoSearchError.offline => l10n.onlineErrorCommonsOffline,
+      PhotoSearchError.timeout => l10n.onlineErrorCommonsTimeout,
+      PhotoSearchError.secureConnectionFailed => l10n.onlineErrorCommonsSecure,
+      PhotoSearchError.rateLimited => l10n.onlineErrorCommonsBusy,
+      PhotoSearchError.serverError ||
+      PhotoSearchError.unexpectedResponse => l10n.onlineErrorCommons,
+    },
+    ImageFetchException(:final offline) =>
+      offline ? l10n.onlineErrorPhotoOffline : l10n.onlineErrorPhoto,
     ImportException(:final code) => switch (code) {
       ImportErrorCode.empty => l10n.errorImportEmpty,
       ImportErrorCode.pdfEncrypted => l10n.errorPdfEncrypted,

@@ -81,6 +81,7 @@ class SqliteRecipeRepository implements RecipeRepository {
           description: row['description'] as String?,
           source: row['source'] as String?,
           imageId: row['image_id'] as String?,
+          imageCredit: row['image_credit'] as String?,
           yieldQuantity: Quantity(
             (row['yield_amount']! as num).toDouble(),
             row['yield_unit']! as String,
@@ -139,6 +140,7 @@ class SqliteRecipeRepository implements RecipeRepository {
         'description': recipe.description,
         'source': recipe.source,
         'image_id': recipe.imageId,
+        'image_credit': recipe.imageCredit,
         'yield_amount': recipe.yieldQuantity.amount,
         'yield_unit': recipe.yieldQuantity.unitId,
         'scaling_mode': recipe.scalingMode.name,
@@ -161,6 +163,7 @@ class SqliteRecipeRepository implements RecipeRepository {
         'description': recipe.description,
         'source': recipe.source,
         'image_id': recipe.imageId,
+        'image_credit': recipe.imageCredit,
         'yield_amount': recipe.yieldQuantity.amount,
         'yield_unit': recipe.yieldQuantity.unitId,
         'scaling_mode': recipe.scalingMode.name,

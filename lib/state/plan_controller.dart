@@ -7,6 +7,7 @@ import '../data/repositories/repositories.dart';
 import '../domain/models/meal_plan.dart';
 import '../domain/models/recipe.dart';
 import '../domain/planning/stock_planner.dart';
+import '../domain/units/unit_def.dart';
 import 'catalog_controller.dart';
 import 'recipe_controller.dart';
 
@@ -125,11 +126,20 @@ class PlanController extends ChangeNotifier {
   EntryConsumption? consumptionFor(String entryId) =>
       simulation.forEntry(entryId);
 
-  /// Sinnvolle Standardmenge für ein neues Rezept in einer Mahlzeit: eine
-  /// Einheit pro ausgewählter Person (mindestens 1).
+  /// Vorgeschlagene Menge für ein neues Rezept in einer Mahlzeit, passend zur
+  /// Einheit der Rezeptmenge: Portionen und Stück je ausgewählter Person
+  /// (mindestens 1), alles andere (Packung, Liter ...) ein ganzer Ansatz.
   double suggestQuantity(Recipe recipe, int personCount) {
-    final people = personCount < 1 ? 1 : personCount;
-    return people.toDouble();
+    if (countsPerPerson(recipe)) {
+      return (personCount < 1 ? 1 : personCount).toDouble();
+    }
+    return recipe.yieldAmount > 0 ? recipe.yieldAmount : 1;
+  }
+
+  /// Ob die Einheit der Rezeptmenge etwas ist, das jede Person bekommt.
+  static bool countsPerPerson(Recipe recipe) {
+    final unit = recipe.yieldQuantity.unitId;
+    return unit == UnitIds.portion || unit == UnitIds.piece;
   }
 
   // --- Änderungen ------------------------------------------------------

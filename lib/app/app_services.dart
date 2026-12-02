@@ -11,10 +11,13 @@ import '../data/repositories/repositories.dart';
 import '../data/services/backup_service.dart';
 import '../data/services/bring_account_store.dart';
 import '../data/services/bring_api.dart';
+import '../data/services/commons_search.dart';
+import '../data/services/image_fetcher.dart';
 import '../data/services/ocr_engine.dart';
 import '../data/services/platform_services.dart';
 import '../data/services/product_import_service.dart';
 import '../data/services/product_lookup.dart';
+import '../data/services/product_search.dart';
 import '../data/services/recipe_import_service.dart';
 import '../data/services/screen_awake.dart';
 import '../data/services/web_fetcher.dart';
@@ -37,6 +40,9 @@ class AppServices {
     required this.bringApi,
     required this.bringStore,
     required this.productImporter,
+    required this.productSearch,
+    required this.commonsSearch,
+    required this.imageFetcher,
     this.onClose,
   });
 
@@ -53,6 +59,9 @@ class AppServices {
   final BringApi bringApi;
   final BringAccountStore bringStore;
   final ProductImportService productImporter;
+  final ProductSearch productSearch;
+  final CommonsSearch commonsSearch;
+  final ImageFetcher imageFetcher;
   final Future<void> Function()? onClose;
 
   /// Kopie mit einzelnen ausgetauschten Diensten (für Tests und Sonderfälle).
@@ -71,6 +80,9 @@ class AppServices {
     BringApi? bringApi,
     BringAccountStore? bringStore,
     ProductImportService? productImporter,
+    ProductSearch? productSearch,
+    CommonsSearch? commonsSearch,
+    ImageFetcher? imageFetcher,
   }) => AppServices(
     clock: clock ?? this.clock,
     repositories: repositories ?? this.repositories,
@@ -85,6 +97,9 @@ class AppServices {
     bringApi: bringApi ?? this.bringApi,
     bringStore: bringStore ?? this.bringStore,
     productImporter: productImporter ?? this.productImporter,
+    productSearch: productSearch ?? this.productSearch,
+    commonsSearch: commonsSearch ?? this.commonsSearch,
+    imageFetcher: imageFetcher ?? this.imageFetcher,
   );
 
   /// Produktivstart: öffnet die Datenbank im App-Verzeichnis.
@@ -117,6 +132,9 @@ class AppServices {
         ocr: ocr,
         runner: isolateRunner,
       ),
+      productSearch: OpenFoodFactsSearch(),
+      commonsSearch: WikimediaCommonsSearch(),
+      imageFetcher: HttpImageFetcher(),
       onClose: database.close,
     );
   }

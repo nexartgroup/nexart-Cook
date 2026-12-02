@@ -3,6 +3,7 @@ import 'package:nexart_cook/domain/importing/recipe_draft.dart';
 import 'package:nexart_cook/domain/products/product_info.dart';
 import 'package:nexart_cook/domain/products/product_recipe_builder.dart';
 import 'package:nexart_cook/domain/products/product_text_analyzer.dart';
+import 'package:nexart_cook/domain/units/quantity.dart';
 import 'package:nexart_cook/domain/units/unit_def.dart';
 
 const ProductDraftTexts _texts = ProductDraftTexts(
@@ -200,6 +201,22 @@ Gewürze, Aroma.
   });
 
   group('ProductRecipeBuilder', () {
+    test('Stückzahl nur, wenn die Mengenangabe sie nennt', () {
+      Quantity yieldFor(String? quantity) => ProductRecipeBuilder.yieldOf(
+        ProductInfo(
+          barcode: '1',
+          name: 'Pizza',
+          quantity: quantity,
+          categories: const <String>['en:pizzas'],
+        ),
+      );
+      expect(yieldFor('680 g (2 x 340 g)'), const Quantity(2, UnitIds.piece));
+      expect(yieldFor('1pcs'), const Quantity(1, UnitIds.piece));
+      expect(yieldFor('480 g'), const Quantity(1, UnitIds.pack));
+      expect(yieldFor(null), const Quantity(1, UnitIds.pack));
+      expect(ProductRecipeBuilder.yieldOf(null), const Quantity(1, UnitIds.pack));
+    });
+
     const builder = ProductRecipeBuilder();
 
     test('Fertigtüte: Beispiel MAGGI Fix für Tomaten-Bolognese', () {

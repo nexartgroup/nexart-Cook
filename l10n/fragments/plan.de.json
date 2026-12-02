@@ -330,5 +330,50 @@
         "type": "int"
       }
     }
+  },
+  "planQuantitySheetTitle": "Wie viel einplanen?",
+  "planQuantityBatch": "Ein Ansatz ergibt {quantity}.",
+  "@planQuantityBatch": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceHousehold": "{quantity} · Haushalt",
+  "@planChoiceHousehold": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceBatch": "{quantity} · 1 Ansatz",
+  "@planChoiceBatch": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "planChoiceBatches": "{quantity} · {count} Ansätze",
+  "@planChoiceBatches": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planQuantityConfirm": "Einplanen",
+  "planPickerSuggestion": "Vorschlag: {quantity}",
+  "@planPickerSuggestion": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   }
 }
