@@ -5,12 +5,15 @@ import 'dart:typed_data';
 import 'package:nexart_cook/data/services/bring_account_store.dart';
 import 'package:nexart_cook/data/services/bring_api.dart';
 import 'package:nexart_cook/data/services/commons_search.dart';
+import 'package:nexart_cook/data/services/folder_service.dart';
 import 'package:nexart_cook/data/services/image_fetcher.dart';
+import 'package:nexart_cook/data/services/incoming_files.dart';
 import 'package:nexart_cook/data/services/ocr_engine.dart';
 import 'package:nexart_cook/data/services/platform_services.dart';
 import 'package:nexart_cook/data/services/product_lookup.dart';
 import 'package:nexart_cook/data/services/product_search.dart';
 import 'package:nexart_cook/data/services/web_fetcher.dart';
+import 'package:nexart_cook/domain/backup/auto_backup.dart';
 import 'package:nexart_cook/domain/products/online_photo.dart';
 import 'package:nexart_cook/domain/products/product_info.dart';
 
@@ -303,4 +306,76 @@ class MemoryBringAccountStore implements BringAccountStore {
 
   @override
   Future<void> clear() async => account = null;
+}
+
+/// Ordner im Arbeitsspeicher (statt Android-Ordnerzugriff).
+class FakeFolderService implements FolderService {
+  /// Was die Auswahl liefert; `null` = abgebrochen.
+  BackupFolder? choice = const BackupFolder(
+    uri: 'content://test/tree/Sicherungen',
+    name: 'Sicherungen',
+  );
+
+  /// Dateien je Ordner-Adresse.
+  final Map<String, Map<String, Uint8List>> folders =
+      <String, Map<String, Uint8List>>{};
+  final List<String> released = <String>[];
+  FolderException? failure;
+  int picks = 0;
+
+  Map<String, Uint8List> filesIn(String folder) =>
+      folders.putIfAbsent(folder, () => <String, Uint8List>{});
+
+  void _check() {
+    final error = failure;
+    if (error != null) throw error;
+  }
+
+  @override
+  Future<BackupFolder?> pick() async {
+    picks++;
+    _check();
+    return choice;
+  }
+
+  @override
+  Future<List<FolderFile>> list(String folder) async {
+    _check();
+    return <FolderFile>[
+      for (final e in filesIn(folder).entries)
+        FolderFile(id: e.key, name: e.key, size: e.value.length),
+    ];
+  }
+
+  @override
+  Future<void> write(String folder, String name, Uint8List bytes) async {
+    _check();
+    filesIn(folder)[name] = bytes;
+  }
+
+  @override
+  Future<Uint8List> read(String folder, String id) async {
+    _check();
+    final bytes = filesIn(folder)[id];
+    if (bytes == null) throw const FolderException(unavailable: true);
+    return bytes;
+  }
+
+  @override
+  Future<void> delete(String folder, String id) async {
+    _check();
+    filesIn(folder).remove(id);
+  }
+
+  @override
+  Future<void> release(String folder) async => released.add(folder);
+}
+
+/// Von anderen Apps geöffnete Dateien (statt Android-Intent).
+class FakeIncomingFiles implements IncomingFiles {
+  final List<IncomingFile> queue = <IncomingFile>[];
+
+  @override
+  Future<IncomingFile?> take() async =>
+      queue.isEmpty ? null : queue.removeAt(0);
 }

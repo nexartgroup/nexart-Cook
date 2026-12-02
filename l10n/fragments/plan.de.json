@@ -434,5 +434,62 @@
         "type": "String"
       }
     }
+  },
+  "planMenuShareWeek": "Woche teilen",
+  "planMenuImportWeek": "Geteilte Woche übernehmen",
+  "weekShareNothing": "In dieser Woche ist nichts geplant.",
+  "weekShareSubject": "Wochenplan {week}",
+  "@weekShareSubject": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTitle": "Geteilte Woche",
+  "weekImportFrom": "Geteilt: {week}",
+  "@weekImportFrom": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTarget": "In welche Woche?",
+  "weekImportReplace": "Belegte Mahlzeiten ersetzen",
+  "weekImportReplaceHint": "Sonst kommen die geteilten Gerichte dazu.",
+  "weekImportNew": "neues Rezept",
+  "weekImportAlready": "{count, plural, =1{1 Mahlzeit ist schon genauso geplant.} other{{count} Mahlzeiten sind schon genauso geplant.}}",
+  "@weekImportAlready": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportUnreadable": "{count, plural, =1{1 Mahlzeit lässt sich nicht lesen.} other{{count} Mahlzeiten lassen sich nicht lesen.}}",
+  "@weekImportUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportEmpty": "Hier gibt es nichts Neues zu übernehmen.",
+  "weekImportApply": "{count, plural, =0{Nichts zu übernehmen} =1{1 Mahlzeit übernehmen} other{{count} Mahlzeiten übernehmen}}",
+  "@weekImportApply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportDone": "{count, plural, =1{1 Mahlzeit übernommen.} other{{count} Mahlzeiten übernommen.}}",
+  "@weekImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

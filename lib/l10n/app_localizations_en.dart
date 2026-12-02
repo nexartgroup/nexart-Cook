@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupIntro =>
-      'A backup is a file with all your data. You decide in the share menu where it is saved. neXart cook uploads nothing.';
+      'A backup is a file with all your data. You decide where it goes: automatically into a folder or through the share menu. neXart cook uploads nothing.';
 
   @override
   String get backupCreateTitle => 'Create backup';
@@ -268,6 +268,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRestoreFailedTitle => 'Restore failed';
+
+  @override
+  String get autoBackupTitle => 'Automatic backup';
+
+  @override
+  String get autoBackupIntro =>
+      'When you open or leave the app, it saves a backup into a folder on this phone if something changed. The last 7 backups are kept. They are not encrypted.';
+
+  @override
+  String get autoBackupEnable => 'Back up automatically';
+
+  @override
+  String get autoBackupDaily => 'Daily';
+
+  @override
+  String get autoBackupWeekly => 'Weekly';
+
+  @override
+  String get autoBackupFolder => 'Folder for backups';
+
+  @override
+  String get autoBackupNoFolder => 'No folder yet';
+
+  @override
+  String get autoBackupChangeFolder => 'Change';
+
+  @override
+  String get autoBackupNow => 'Back up now';
+
+  @override
+  String get autoBackupNever => 'Nothing saved yet.';
+
+  @override
+  String autoBackupLast(String time) {
+    return 'Last saved: $time';
+  }
+
+  @override
+  String get autoBackupSaved => 'Backup saved.';
+
+  @override
+  String get autoBackupUnchanged => 'Nothing changed since the last backup.';
+
+  @override
+  String get autoBackupFolderGone =>
+      'The folder is no longer accessible. Choose it again.';
+
+  @override
+  String get autoBackupFailed =>
+      'The last backup failed. Check free space and the folder.';
+
+  @override
+  String get autoBackupPickFailed => 'The folder picker is not available.';
+
+  @override
+  String get autoBackupExisting => 'Backups in the folder';
+
+  @override
+  String get autoBackupRestore => 'Restore';
+
+  @override
+  String autoBackupRestoreTitle(String time) {
+    return 'Restore the state from $time?';
+  }
+
+  @override
+  String get autoBackupRestoreNote =>
+      'All data in the app is replaced by this state. The current state is saved first, so you can go back.';
+
+  @override
+  String get autoBackupSafetyFailed =>
+      'The current state could not be saved. Nothing was changed.';
 
   @override
   String get bringSendButton => 'Send to Bring!';
@@ -2090,7 +2162,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importFileSubtitle =>
-      'Take over recipes from a neXart cook file (nexartcook-recipes.json).';
+      'Add recipes or a shared week from a neXart cook file.';
+
+  @override
+  String get incomingFailed => 'The file could not be opened.';
+
+  @override
+  String get incomingIsBackup =>
+      'This is a backup. Restore it under “More” › “Backup and restore”.';
 
   @override
   String get onlineSearchTitle => 'Search products online';
@@ -2695,6 +2774,88 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String planSuggestLeftovers(String names) {
     return 'Expiring soon: $names. Matching dishes get priority.';
+  }
+
+  @override
+  String get planMenuShareWeek => 'Share week';
+
+  @override
+  String get planMenuImportWeek => 'Add a shared week';
+
+  @override
+  String get weekShareNothing => 'Nothing is planned this week.';
+
+  @override
+  String weekShareSubject(String week) {
+    return 'Week plan $week';
+  }
+
+  @override
+  String get weekImportTitle => 'Shared week';
+
+  @override
+  String weekImportFrom(String week) {
+    return 'Shared: $week';
+  }
+
+  @override
+  String get weekImportTarget => 'Into which week?';
+
+  @override
+  String get weekImportReplace => 'Replace occupied meals';
+
+  @override
+  String get weekImportReplaceHint => 'Otherwise the shared dishes are added.';
+
+  @override
+  String get weekImportNew => 'new recipe';
+
+  @override
+  String weekImportAlready(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals are already planned like this.',
+      one: '1 meal is already planned like this.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekImportUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals cannot be read.',
+      one: '1 meal cannot be read.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekImportEmpty => 'There is nothing new to add.';
+
+  @override
+  String weekImportApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count meals',
+      one: 'Add 1 meal',
+      zero: 'Nothing to add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekImportDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals added.',
+      one: '1 meal added.',
+    );
+    return '$_temp0';
   }
 
   @override

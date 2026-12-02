@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "backupTitle": "Backup",
-  "backupIntro": "A backup is a file with all your data. You decide in the share menu where it is saved. neXart cook uploads nothing.",
+  "backupIntro": "A backup is a file with all your data. You decide where it goes: automatically into a folder or through the share menu. neXart cook uploads nothing.",
   "backupCreateTitle": "Create backup",
   "backupIncludeImages": "Include images",
   "backupIncludeImagesHint": "Recipe and person photos. Without images the file is much smaller.",
@@ -140,6 +140,41 @@
   "backupReadFailedTitle": "The backup could not be read",
   "backupCreateFailedTitle": "The backup could not be created",
   "backupRestoreFailedTitle": "Restore failed",
+  "autoBackupTitle": "Automatic backup",
+  "autoBackupIntro": "When you open or leave the app, it saves a backup into a folder on this phone if something changed. The last 7 backups are kept. They are not encrypted.",
+  "autoBackupEnable": "Back up automatically",
+  "autoBackupDaily": "Daily",
+  "autoBackupWeekly": "Weekly",
+  "autoBackupFolder": "Folder for backups",
+  "autoBackupNoFolder": "No folder yet",
+  "autoBackupChangeFolder": "Change",
+  "autoBackupNow": "Back up now",
+  "autoBackupNever": "Nothing saved yet.",
+  "autoBackupLast": "Last saved: {time}",
+  "@autoBackupLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupSaved": "Backup saved.",
+  "autoBackupUnchanged": "Nothing changed since the last backup.",
+  "autoBackupFolderGone": "The folder is no longer accessible. Choose it again.",
+  "autoBackupFailed": "The last backup failed. Check free space and the folder.",
+  "autoBackupPickFailed": "The folder picker is not available.",
+  "autoBackupExisting": "Backups in the folder",
+  "autoBackupRestore": "Restore",
+  "autoBackupRestoreTitle": "Restore the state from {time}?",
+  "@autoBackupRestoreTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupRestoreNote": "All data in the app is replaced by this state. The current state is saved first, so you can go back.",
+  "autoBackupSafetyFailed": "The current state could not be saved. Nothing was changed.",
   "bringSendButton": "Send to Bring!",
   "bringConnectTitle": "Connect to Bring!",
   "bringConnectIntro": "Sign in with your Bring! account. Email and password go only to Bring! (api.getbring.com).",
@@ -1260,7 +1295,9 @@
   "importPhotoErrorTip": "Tip: take a sharper photo in good lighting and keep the page straight.",
   "importPhotoUnavailableBody": "This device has no text recognition. You can paste the recipe as text or enter it manually instead.",
   "importFileTitle": "Recipe file",
-  "importFileSubtitle": "Take over recipes from a neXart cook file (nexartcook-recipes.json).",
+  "importFileSubtitle": "Add recipes or a shared week from a neXart cook file.",
+  "incomingFailed": "The file could not be opened.",
+  "incomingIsBackup": "This is a backup. Restore it under “More” › “Backup and restore”.",
   "onlineSearchTitle": "Search products online",
   "onlineSearchLabel": "Product name",
   "onlineSearchHint": "e.g. La Mia Familia four cheese",
@@ -1765,6 +1802,63 @@
     "placeholders": {
       "names": {
         "type": "String"
+      }
+    }
+  },
+  "planMenuShareWeek": "Share week",
+  "planMenuImportWeek": "Add a shared week",
+  "weekShareNothing": "Nothing is planned this week.",
+  "weekShareSubject": "Week plan {week}",
+  "@weekShareSubject": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTitle": "Shared week",
+  "weekImportFrom": "Shared: {week}",
+  "@weekImportFrom": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTarget": "Into which week?",
+  "weekImportReplace": "Replace occupied meals",
+  "weekImportReplaceHint": "Otherwise the shared dishes are added.",
+  "weekImportNew": "new recipe",
+  "weekImportAlready": "{count, plural, =1{1 meal is already planned like this.} other{{count} meals are already planned like this.}}",
+  "@weekImportAlready": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportUnreadable": "{count, plural, =1{1 meal cannot be read.} other{{count} meals cannot be read.}}",
+  "@weekImportUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportEmpty": "There is nothing new to add.",
+  "weekImportApply": "{count, plural, =0{Nothing to add} =1{Add 1 meal} other{Add {count} meals}}",
+  "@weekImportApply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportDone": "{count, plural, =1{1 meal added.} other{{count} meals added.}}",
+  "@weekImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

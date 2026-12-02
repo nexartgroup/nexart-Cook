@@ -8,11 +8,14 @@ import '../core/clock.dart';
 import '../data/database/app_database.dart';
 import '../data/images/image_store.dart';
 import '../data/repositories/repositories.dart';
+import '../data/services/auto_backup_store.dart';
 import '../data/services/backup_service.dart';
 import '../data/services/bring_account_store.dart';
 import '../data/services/bring_api.dart';
 import '../data/services/commons_search.dart';
+import '../data/services/folder_service.dart';
 import '../data/services/image_fetcher.dart';
+import '../data/services/incoming_files.dart';
 import '../data/services/ocr_engine.dart';
 import '../data/services/platform_services.dart';
 import '../data/services/product_import_service.dart';
@@ -43,6 +46,9 @@ class AppServices {
     required this.productSearch,
     required this.commonsSearch,
     required this.imageFetcher,
+    required this.folders,
+    required this.autoBackupStore,
+    required this.incoming,
     this.onClose,
   });
 
@@ -62,6 +68,9 @@ class AppServices {
   final ProductSearch productSearch;
   final CommonsSearch commonsSearch;
   final ImageFetcher imageFetcher;
+  final FolderService folders;
+  final AutoBackupStore autoBackupStore;
+  final IncomingFiles incoming;
   final Future<void> Function()? onClose;
 
   /// Kopie mit einzelnen ausgetauschten Diensten (für Tests und Sonderfälle).
@@ -83,6 +92,9 @@ class AppServices {
     ProductSearch? productSearch,
     CommonsSearch? commonsSearch,
     ImageFetcher? imageFetcher,
+    FolderService? folders,
+    AutoBackupStore? autoBackupStore,
+    IncomingFiles? incoming,
   }) => AppServices(
     clock: clock ?? this.clock,
     repositories: repositories ?? this.repositories,
@@ -100,6 +112,9 @@ class AppServices {
     productSearch: productSearch ?? this.productSearch,
     commonsSearch: commonsSearch ?? this.commonsSearch,
     imageFetcher: imageFetcher ?? this.imageFetcher,
+    folders: folders ?? this.folders,
+    autoBackupStore: autoBackupStore ?? this.autoBackupStore,
+    incoming: incoming ?? this.incoming,
   );
 
   /// Produktivstart: öffnet die Datenbank im App-Verzeichnis.
@@ -135,6 +150,11 @@ class AppServices {
       productSearch: OpenFoodFactsSearch(),
       commonsSearch: WikimediaCommonsSearch(),
       imageFetcher: HttpImageFetcher(),
+      folders: const MethodChannelFolderService(),
+      autoBackupStore: FileAutoBackupStore(
+        File(p.join(supportDir.path, 'auto_backup.json')),
+      ),
+      incoming: const MethodChannelIncomingFiles(),
       onClose: database.close,
     );
   }

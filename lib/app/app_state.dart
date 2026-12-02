@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import '../state/auto_backup_controller.dart';
 import '../state/bring_controller.dart';
 import '../state/catalog_controller.dart';
 import '../state/cooking_controller.dart';
@@ -54,6 +55,12 @@ class AppState {
       store: services.bringStore,
       clock: services.clock,
     );
+    autoBackup = AutoBackupController(
+      backup: services.backup,
+      folders: services.folders,
+      store: services.autoBackupStore,
+      clock: services.clock,
+    );
   }
 
   final AppServices services;
@@ -66,6 +73,7 @@ class AppState {
   late final ShoppingController shopping;
   late final CookingController cooking;
   late final BringController bring;
+  late final AutoBackupController autoBackup;
 
   /// Standardname des Haushalts in der Sprache des Geräts.
   static String defaultHouseholdName() =>
@@ -85,6 +93,9 @@ class AppState {
     // Der Schlüsselspeicher darf den Start nicht aufhalten; das Konto erscheint,
     // sobald es gelesen ist.
     unawaited(bring.load());
+    await autoBackup.load();
+    // Eine fällige Sicherung läuft nebenher.
+    unawaited(autoBackup.runIfDue());
   }
 
   /// Liest nach einer Wiederherstellung alles neu aus dem Speicher.
@@ -99,6 +110,7 @@ class AppState {
   }
 
   Future<void> dispose() async {
+    autoBackup.dispose();
     bring.dispose();
     cooking.dispose();
     shopping.dispose();

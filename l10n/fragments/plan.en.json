@@ -434,5 +434,62 @@
         "type": "String"
       }
     }
+  },
+  "planMenuShareWeek": "Share week",
+  "planMenuImportWeek": "Add a shared week",
+  "weekShareNothing": "Nothing is planned this week.",
+  "weekShareSubject": "Week plan {week}",
+  "@weekShareSubject": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTitle": "Shared week",
+  "weekImportFrom": "Shared: {week}",
+  "@weekImportFrom": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTarget": "Into which week?",
+  "weekImportReplace": "Replace occupied meals",
+  "weekImportReplaceHint": "Otherwise the shared dishes are added.",
+  "weekImportNew": "new recipe",
+  "weekImportAlready": "{count, plural, =1{1 meal is already planned like this.} other{{count} meals are already planned like this.}}",
+  "@weekImportAlready": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportUnreadable": "{count, plural, =1{1 meal cannot be read.} other{{count} meals cannot be read.}}",
+  "@weekImportUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportEmpty": "There is nothing new to add.",
+  "weekImportApply": "{count, plural, =0{Nothing to add} =1{Add 1 meal} other{Add {count} meals}}",
+  "@weekImportApply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportDone": "{count, plural, =1{1 meal added.} other{{count} meals added.}}",
+  "@weekImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

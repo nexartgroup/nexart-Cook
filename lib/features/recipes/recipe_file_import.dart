@@ -1,27 +1,51 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/app_services.dart';
+import '../../domain/backup/backup_codec.dart';
 import '../../domain/exchange/recipe_exchange.dart';
+import '../../domain/exchange/week_exchange.dart';
 import '../../shared/error_messages.dart';
 import '../../shared/formatting.dart';
 import '../../shared/widgets/common_widgets.dart';
 import '../../state/recipe_controller.dart';
+import '../plan/week_share.dart';
 import 'editor/issue_texts.dart';
 
-/// Importiert eine Rezeptdatei (`.json` oder `.gz`): Datei wählen, Vorschau
-/// (importierbar/abgelehnt mit Grund) bestätigen, übernehmen. Fehler werden
-/// verständlich gemeldet, nie roh.
+/// Importiert eine Datei aus neXart cook (`.json` oder `.gz`): Datei wählen,
+/// dann [importSharedFile].
 Future<void> importRecipeFile(BuildContext context) async {
-  final controller = context.read<RecipeController>();
   final services = context.read<AppServices>();
-  final l10n = context.l10n;
   try {
     final picked = await services.files.pickFile(
       extensions: const <String>['json', 'gz'],
     );
     if (picked == null || !context.mounted) return;
-    final result = controller.parseExchange(picked.bytes);
+    await importSharedFile(context, picked.bytes);
+  } on Object catch (e) {
+    if (context.mounted) showSnack(context, errorMessage(context, e));
+  }
+}
+
+/// Übernimmt eine geteilte Datei: eine Woche oder Rezepte, jeweils mit
+/// Vorschau (importierbar/abgelehnt mit Grund). Fehler werden verständlich
+/// gemeldet, nie roh.
+Future<void> importSharedFile(BuildContext context, Uint8List bytes) async {
+  final controller = context.read<RecipeController>();
+  final l10n = context.l10n;
+  try {
+    final format = RecipeExchange.formatOf(bytes);
+    if (format == WeekExchange.formatName) {
+      await openSharedWeek(context, bytes);
+      return;
+    }
+    if (format == BackupCodec.formatName) {
+      showSnack(context, l10n.incomingIsBackup);
+      return;
+    }
+    final result = controller.parseExchange(bytes);
     if (result.recipes.isEmpty && result.rejected.isEmpty) {
       showSnack(context, l10n.recipesImportEmptyFile);
       return;

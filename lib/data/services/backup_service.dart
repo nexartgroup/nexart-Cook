@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:typed_data';
+
+import 'package:cryptography/cryptography.dart';
 
 import '../../core/app_info.dart';
 import '../../core/background.dart';
@@ -165,6 +168,16 @@ class BackupService {
       container: result.container,
       summary: includeImages ? data.summary : data.withoutImages().summary,
     );
+  }
+
+  /// Kennzeichen des Bestands: gleich, solange sich nichts geändert hat.
+  /// Bilder zählen über ihre ID (ein neues Bild bekommt eine neue).
+  Future<String> fingerprint() async {
+    final data = await _store.exportAll();
+    final hash = await Sha256().hash(
+      utf8.encode(jsonEncode(data.toDataJson(includeImages: true))),
+    );
+    return base64Encode(hash.bytes);
   }
 
   /// Erkennt den Behälter (JSON, GZip, verschlüsselt) anhand des Inhalts.

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -5,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../features/home/home_shell.dart';
 import '../l10n/app_localizations.dart';
 import '../shared/theme/app_theme.dart';
+import '../state/auto_backup_controller.dart';
 import '../state/bring_controller.dart';
 import '../state/catalog_controller.dart';
 import '../state/cooking_controller.dart';
@@ -60,8 +63,16 @@ class _NexartCookAppState extends State<NexartCookApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState lifecycle) {
+    final state = _state;
+    if (state == null) return;
     if (lifecycle == AppLifecycleState.resumed) {
-      _state?.cooking.onAppResumed();
+      state.cooking.onAppResumed();
+    }
+    // Beim Öffnen und beim Verlassen: nach dem Verlassen sind die Änderungen
+    // gerade frisch.
+    if (lifecycle == AppLifecycleState.resumed ||
+        lifecycle == AppLifecycleState.paused) {
+      unawaited(state.autoBackup.runIfDue());
     }
   }
 
@@ -98,6 +109,9 @@ class _NexartCookAppState extends State<NexartCookApp>
         ChangeNotifierProvider<ShoppingController>.value(value: state.shopping),
         ChangeNotifierProvider<CookingController>.value(value: state.cooking),
         ChangeNotifierProvider<BringController>.value(value: state.bring),
+        ChangeNotifierProvider<AutoBackupController>.value(
+          value: state.autoBackup,
+        ),
       ],
       child: const _MainApp(),
     );

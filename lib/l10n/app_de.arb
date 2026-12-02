@@ -1,7 +1,7 @@
 {
   "@@locale": "de",
   "backupTitle": "Backup",
-  "backupIntro": "Ein Backup ist eine Datei mit all deinen Daten. Über das Teilen-Menü entscheidest du selbst, wo sie gespeichert wird. neXart cook lädt nichts hoch.",
+  "backupIntro": "Ein Backup ist eine Datei mit all deinen Daten. Wo sie liegt, entscheidest du: automatisch in einem Ordner oder über das Teilen-Menü. neXart cook lädt nichts hoch.",
   "backupCreateTitle": "Backup erstellen",
   "backupIncludeImages": "Bilder einschließen",
   "backupIncludeImagesHint": "Rezept- und Personenfotos. Ohne Bilder wird die Datei deutlich kleiner.",
@@ -140,6 +140,41 @@
   "backupReadFailedTitle": "Das Backup konnte nicht gelesen werden",
   "backupCreateFailedTitle": "Das Backup konnte nicht erstellt werden",
   "backupRestoreFailedTitle": "Wiederherstellung fehlgeschlagen",
+  "autoBackupTitle": "Automatische Sicherung",
+  "autoBackupIntro": "Beim Öffnen und Verlassen sichert die App in einen Ordner auf diesem Handy, wenn sich etwas geändert hat. Die letzten 7 Sicherungen bleiben. Sie sind nicht verschlüsselt.",
+  "autoBackupEnable": "Automatisch sichern",
+  "autoBackupDaily": "Täglich",
+  "autoBackupWeekly": "Wöchentlich",
+  "autoBackupFolder": "Ordner für die Sicherungen",
+  "autoBackupNoFolder": "Noch kein Ordner",
+  "autoBackupChangeFolder": "Ändern",
+  "autoBackupNow": "Jetzt sichern",
+  "autoBackupNever": "Noch nichts gesichert.",
+  "autoBackupLast": "Zuletzt gesichert: {time}",
+  "@autoBackupLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupSaved": "Gesichert.",
+  "autoBackupUnchanged": "Seit der letzten Sicherung hat sich nichts geändert.",
+  "autoBackupFolderGone": "Der Ordner ist nicht mehr erreichbar. Wähle ihn neu.",
+  "autoBackupFailed": "Die letzte Sicherung hat nicht geklappt. Prüfe den Speicherplatz und den Ordner.",
+  "autoBackupPickFailed": "Die Ordnerauswahl ist nicht verfügbar.",
+  "autoBackupExisting": "Sicherungen im Ordner",
+  "autoBackupRestore": "Zurückholen",
+  "autoBackupRestoreTitle": "Stand vom {time} zurückholen?",
+  "@autoBackupRestoreTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupRestoreNote": "Alle Daten in der App werden durch diesen Stand ersetzt. Der jetzige Stand wird vorher gesichert, du kannst also zurück.",
+  "autoBackupSafetyFailed": "Der jetzige Stand ließ sich nicht sichern. Es wurde nichts geändert.",
   "bringSendButton": "An Bring! senden",
   "bringConnectTitle": "Mit Bring! verbinden",
   "bringConnectIntro": "Melde dich mit deinem Bring!-Konto an. E-Mail und Passwort gehen nur an Bring! (api.getbring.com).",
@@ -1260,7 +1295,9 @@
   "importPhotoErrorTip": "Tipp: Mache ein schärferes Foto bei guter Beleuchtung und halte die Seite gerade.",
   "importPhotoUnavailableBody": "Auf diesem Gerät steht keine Texterkennung bereit. Du kannst das Rezept stattdessen als Text einfügen oder manuell erfassen.",
   "importFileTitle": "Rezeptdatei",
-  "importFileSubtitle": "Rezepte aus einer neXart-cook-Datei übernehmen (nexartcook-recipes.json).",
+  "importFileSubtitle": "Rezepte oder eine geteilte Woche aus einer neXart-cook-Datei übernehmen.",
+  "incomingFailed": "Die Datei ließ sich nicht öffnen.",
+  "incomingIsBackup": "Das ist eine Sicherung. Stelle sie unter „Mehr“ › „Backup und Wiederherstellung“ wieder her.",
   "onlineSearchTitle": "Produkt online suchen",
   "onlineSearchLabel": "Produktname",
   "onlineSearchHint": "z. B. La Mia Familia Vier Käse",
@@ -1765,6 +1802,63 @@
     "placeholders": {
       "names": {
         "type": "String"
+      }
+    }
+  },
+  "planMenuShareWeek": "Woche teilen",
+  "planMenuImportWeek": "Geteilte Woche übernehmen",
+  "weekShareNothing": "In dieser Woche ist nichts geplant.",
+  "weekShareSubject": "Wochenplan {week}",
+  "@weekShareSubject": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTitle": "Geteilte Woche",
+  "weekImportFrom": "Geteilt: {week}",
+  "@weekImportFrom": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "weekImportTarget": "In welche Woche?",
+  "weekImportReplace": "Belegte Mahlzeiten ersetzen",
+  "weekImportReplaceHint": "Sonst kommen die geteilten Gerichte dazu.",
+  "weekImportNew": "neues Rezept",
+  "weekImportAlready": "{count, plural, =1{1 Mahlzeit ist schon genauso geplant.} other{{count} Mahlzeiten sind schon genauso geplant.}}",
+  "@weekImportAlready": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportUnreadable": "{count, plural, =1{1 Mahlzeit lässt sich nicht lesen.} other{{count} Mahlzeiten lassen sich nicht lesen.}}",
+  "@weekImportUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportEmpty": "Hier gibt es nichts Neues zu übernehmen.",
+  "weekImportApply": "{count, plural, =0{Nichts zu übernehmen} =1{1 Mahlzeit übernehmen} other{{count} Mahlzeiten übernehmen}}",
+  "@weekImportApply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekImportDone": "{count, plural, =1{1 Mahlzeit übernommen.} other{{count} Mahlzeiten übernommen.}}",
+  "@weekImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

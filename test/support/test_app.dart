@@ -8,6 +8,7 @@ import 'package:nexart_cook/core/background.dart';
 import 'package:nexart_cook/core/clock.dart';
 import 'package:nexart_cook/data/images/image_store.dart';
 import 'package:nexart_cook/data/memory/in_memory_store.dart';
+import 'package:nexart_cook/data/services/auto_backup_store.dart';
 import 'package:nexart_cook/data/services/backup_service.dart';
 import 'package:nexart_cook/data/services/product_import_service.dart';
 import 'package:nexart_cook/data/services/recipe_import_service.dart';
@@ -37,6 +38,9 @@ class TestEnv {
     required this.productSearch,
     required this.commons,
     required this.photos,
+    required this.folders,
+    required this.autoBackupStore,
+    required this.incoming,
     required this.services,
   });
 
@@ -53,6 +57,9 @@ class TestEnv {
   final FakeProductSearch productSearch;
   final FakeCommonsSearch commons;
   final FakeImageFetcher photos;
+  final FakeFolderService folders;
+  final MemoryAutoBackupStore autoBackupStore;
+  final FakeIncomingFiles incoming;
   final AppServices services;
 
   /// Wird bei [pumpScreen]/[pumpApp] erzeugt.
@@ -72,6 +79,9 @@ class TestEnv {
     final productSearch = FakeProductSearch();
     final commons = FakeCommonsSearch();
     final photos = FakeImageFetcher();
+    final folders = FakeFolderService();
+    final autoBackupStore = MemoryAutoBackupStore();
+    final incoming = FakeIncomingFiles();
     if (seed != null) {
       await store.data.replaceAll(seed);
       for (final image in seed.images) {
@@ -104,6 +114,9 @@ class TestEnv {
       productSearch: productSearch,
       commonsSearch: commons,
       imageFetcher: photos,
+      folders: folders,
+      autoBackupStore: autoBackupStore,
+      incoming: incoming,
     );
     return TestEnv._(
       store: store,
@@ -119,6 +132,9 @@ class TestEnv {
       productSearch: productSearch,
       commons: commons,
       photos: photos,
+      folders: folders,
+      autoBackupStore: autoBackupStore,
+      incoming: incoming,
       services: services,
     );
   }
@@ -180,6 +196,7 @@ Future<AppState> pumpScreen(
         ChangeNotifierProvider.value(value: state.shopping),
         ChangeNotifierProvider.value(value: state.cooking),
         ChangeNotifierProvider.value(value: state.bring),
+        ChangeNotifierProvider.value(value: state.autoBackup),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

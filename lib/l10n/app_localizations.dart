@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupIntro.
   ///
   /// In de, this message translates to:
-  /// **'Ein Backup ist eine Datei mit all deinen Daten. Über das Teilen-Menü entscheidest du selbst, wo sie gespeichert wird. neXart cook lädt nichts hoch.'**
+  /// **'Ein Backup ist eine Datei mit all deinen Daten. Wo sie liegt, entscheidest du: automatisch in einem Ordner oder über das Teilen-Menü. neXart cook lädt nichts hoch.'**
   String get backupIntro;
 
   /// No description provided for @backupCreateTitle.
@@ -475,6 +475,132 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Wiederherstellung fehlgeschlagen'**
   String get backupRestoreFailedTitle;
+
+  /// No description provided for @autoBackupTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Automatische Sicherung'**
+  String get autoBackupTitle;
+
+  /// No description provided for @autoBackupIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Öffnen und Verlassen sichert die App in einen Ordner auf diesem Handy, wenn sich etwas geändert hat. Die letzten 7 Sicherungen bleiben. Sie sind nicht verschlüsselt.'**
+  String get autoBackupIntro;
+
+  /// No description provided for @autoBackupEnable.
+  ///
+  /// In de, this message translates to:
+  /// **'Automatisch sichern'**
+  String get autoBackupEnable;
+
+  /// No description provided for @autoBackupDaily.
+  ///
+  /// In de, this message translates to:
+  /// **'Täglich'**
+  String get autoBackupDaily;
+
+  /// No description provided for @autoBackupWeekly.
+  ///
+  /// In de, this message translates to:
+  /// **'Wöchentlich'**
+  String get autoBackupWeekly;
+
+  /// No description provided for @autoBackupFolder.
+  ///
+  /// In de, this message translates to:
+  /// **'Ordner für die Sicherungen'**
+  String get autoBackupFolder;
+
+  /// No description provided for @autoBackupNoFolder.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch kein Ordner'**
+  String get autoBackupNoFolder;
+
+  /// No description provided for @autoBackupChangeFolder.
+  ///
+  /// In de, this message translates to:
+  /// **'Ändern'**
+  String get autoBackupChangeFolder;
+
+  /// No description provided for @autoBackupNow.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt sichern'**
+  String get autoBackupNow;
+
+  /// No description provided for @autoBackupNever.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nichts gesichert.'**
+  String get autoBackupNever;
+
+  /// No description provided for @autoBackupLast.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuletzt gesichert: {time}'**
+  String autoBackupLast(String time);
+
+  /// No description provided for @autoBackupSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesichert.'**
+  String get autoBackupSaved;
+
+  /// No description provided for @autoBackupUnchanged.
+  ///
+  /// In de, this message translates to:
+  /// **'Seit der letzten Sicherung hat sich nichts geändert.'**
+  String get autoBackupUnchanged;
+
+  /// No description provided for @autoBackupFolderGone.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ordner ist nicht mehr erreichbar. Wähle ihn neu.'**
+  String get autoBackupFolderGone;
+
+  /// No description provided for @autoBackupFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Die letzte Sicherung hat nicht geklappt. Prüfe den Speicherplatz und den Ordner.'**
+  String get autoBackupFailed;
+
+  /// No description provided for @autoBackupPickFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Ordnerauswahl ist nicht verfügbar.'**
+  String get autoBackupPickFailed;
+
+  /// No description provided for @autoBackupExisting.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherungen im Ordner'**
+  String get autoBackupExisting;
+
+  /// No description provided for @autoBackupRestore.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückholen'**
+  String get autoBackupRestore;
+
+  /// No description provided for @autoBackupRestoreTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Stand vom {time} zurückholen?'**
+  String autoBackupRestoreTitle(String time);
+
+  /// No description provided for @autoBackupRestoreNote.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Daten in der App werden durch diesen Stand ersetzt. Der jetzige Stand wird vorher gesichert, du kannst also zurück.'**
+  String get autoBackupRestoreNote;
+
+  /// No description provided for @autoBackupSafetyFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Der jetzige Stand ließ sich nicht sichern. Es wurde nichts geändert.'**
+  String get autoBackupSafetyFailed;
 
   /// No description provided for @bringSendButton.
   ///
@@ -3495,8 +3621,20 @@ abstract class AppLocalizations {
   /// No description provided for @importFileSubtitle.
   ///
   /// In de, this message translates to:
-  /// **'Rezepte aus einer neXart-cook-Datei übernehmen (nexartcook-recipes.json).'**
+  /// **'Rezepte oder eine geteilte Woche aus einer neXart-cook-Datei übernehmen.'**
   String get importFileSubtitle;
+
+  /// No description provided for @incomingFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Datei ließ sich nicht öffnen.'**
+  String get incomingFailed;
+
+  /// No description provided for @incomingIsBackup.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist eine Sicherung. Stelle sie unter „Mehr“ › „Backup und Wiederherstellung“ wieder her.'**
+  String get incomingIsBackup;
 
   /// No description provided for @onlineSearchTitle.
   ///
@@ -4426,6 +4564,96 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Bald fällig: {names}. Passende Gerichte haben Vorrang.'**
   String planSuggestLeftovers(String names);
+
+  /// No description provided for @planMenuShareWeek.
+  ///
+  /// In de, this message translates to:
+  /// **'Woche teilen'**
+  String get planMenuShareWeek;
+
+  /// No description provided for @planMenuImportWeek.
+  ///
+  /// In de, this message translates to:
+  /// **'Geteilte Woche übernehmen'**
+  String get planMenuImportWeek;
+
+  /// No description provided for @weekShareNothing.
+  ///
+  /// In de, this message translates to:
+  /// **'In dieser Woche ist nichts geplant.'**
+  String get weekShareNothing;
+
+  /// No description provided for @weekShareSubject.
+  ///
+  /// In de, this message translates to:
+  /// **'Wochenplan {week}'**
+  String weekShareSubject(String week);
+
+  /// No description provided for @weekImportTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Geteilte Woche'**
+  String get weekImportTitle;
+
+  /// No description provided for @weekImportFrom.
+  ///
+  /// In de, this message translates to:
+  /// **'Geteilt: {week}'**
+  String weekImportFrom(String week);
+
+  /// No description provided for @weekImportTarget.
+  ///
+  /// In de, this message translates to:
+  /// **'In welche Woche?'**
+  String get weekImportTarget;
+
+  /// No description provided for @weekImportReplace.
+  ///
+  /// In de, this message translates to:
+  /// **'Belegte Mahlzeiten ersetzen'**
+  String get weekImportReplace;
+
+  /// No description provided for @weekImportReplaceHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonst kommen die geteilten Gerichte dazu.'**
+  String get weekImportReplaceHint;
+
+  /// No description provided for @weekImportNew.
+  ///
+  /// In de, this message translates to:
+  /// **'neues Rezept'**
+  String get weekImportNew;
+
+  /// No description provided for @weekImportAlready.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Mahlzeit ist schon genauso geplant.} other{{count} Mahlzeiten sind schon genauso geplant.}}'**
+  String weekImportAlready(int count);
+
+  /// No description provided for @weekImportUnreadable.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Mahlzeit lässt sich nicht lesen.} other{{count} Mahlzeiten lassen sich nicht lesen.}}'**
+  String weekImportUnreadable(int count);
+
+  /// No description provided for @weekImportEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier gibt es nichts Neues zu übernehmen.'**
+  String get weekImportEmpty;
+
+  /// No description provided for @weekImportApply.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Nichts zu übernehmen} =1{1 Mahlzeit übernehmen} other{{count} Mahlzeiten übernehmen}}'**
+  String weekImportApply(int count);
+
+  /// No description provided for @weekImportDone.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =1{1 Mahlzeit übernommen.} other{{count} Mahlzeiten übernommen.}}'**
+  String weekImportDone(int count);
 
   /// No description provided for @productHubTitle.
   ///

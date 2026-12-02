@@ -75,5 +75,7 @@
   "importPhotoErrorTip": "Tipp: Mache ein schärferes Foto bei guter Beleuchtung und halte die Seite gerade.",
   "importPhotoUnavailableBody": "Auf diesem Gerät steht keine Texterkennung bereit. Du kannst das Rezept stattdessen als Text einfügen oder manuell erfassen.",
   "importFileTitle": "Rezeptdatei",
-  "importFileSubtitle": "Rezepte aus einer neXart-cook-Datei übernehmen (nexartcook-recipes.json)."
+  "importFileSubtitle": "Rezepte oder eine geteilte Woche aus einer neXart-cook-Datei übernehmen.",
+  "incomingFailed": "Die Datei ließ sich nicht öffnen.",
+  "incomingIsBackup": "Das ist eine Sicherung. Stelle sie unter „Mehr“ › „Backup und Wiederherstellung“ wieder her."
 }

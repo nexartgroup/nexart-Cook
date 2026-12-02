@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../shared/formatting.dart';
 import '../../shared/widgets/common_widgets.dart';
+import 'auto_backup_card.dart';
 import 'backup_create_card.dart';
 import 'backup_restore_card.dart';
 
@@ -44,6 +45,7 @@ class _BackupScreenState extends State<BackupScreen> {
                 icon: Icons.info_outline,
               ),
             ),
+            AutoBackupCard(busy: _busy),
             CreateBackupCard(busy: _busy),
             RestoreBackupCard(busy: _busy),
           ],

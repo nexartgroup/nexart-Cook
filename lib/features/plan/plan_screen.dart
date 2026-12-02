@@ -1,19 +1,24 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/week.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/error_messages.dart';
 import '../../shared/formatting.dart';
 import '../../shared/widgets/common_widgets.dart';
 import '../../shared/widgets/panel_card.dart';
 import '../../state/catalog_controller.dart';
 import '../../state/plan_controller.dart';
+import '../recipes/recipe_file_import.dart';
 import '../recipes/recipe_picker.dart';
 import 'drag_auto_scroller.dart';
 import 'plan_actions.dart';
 import 'plan_day_card.dart';
 import 'plan_formatting.dart';
 import 'week_picker_sheet.dart';
+import 'week_share.dart';
 import 'week_suggestion_screen.dart';
 
 /// Wochenplan (Montag bis Sonntag): Wochenwechsel, sieben Tageskarten mit je
@@ -95,7 +100,11 @@ class _PlanScreenState extends State<PlanScreen> {
         title: Text(l10n.navPlan),
         actions: <Widget>[
           const _TodayAction(),
-          _PlanMenu(onCopy: () => _copyWeek(context)),
+          _PlanMenu(
+            onCopy: () => _copyWeek(context),
+            onShare: () => unawaited(shareWeek(context)),
+            onImport: () => unawaited(importRecipeFile(context)),
+          ),
         ],
       ),
       body: Column(
@@ -194,9 +203,33 @@ class _TodayAction extends StatelessWidget {
 }
 
 class _PlanMenu extends StatelessWidget {
-  const _PlanMenu({required this.onCopy});
+  const _PlanMenu({
+    required this.onCopy,
+    required this.onShare,
+    required this.onImport,
+  });
 
   final VoidCallback onCopy;
+  final VoidCallback onShare;
+  final VoidCallback onImport;
+
+  static PopupMenuItem<VoidCallback> _item(
+    String key,
+    IconData icon,
+    VoidCallback value,
+    String Function(AppLocalizations) label,
+    BuildContext context,
+  ) => PopupMenuItem<VoidCallback>(
+    key: ValueKey<String>(key),
+    value: value,
+    child: Row(
+      children: <Widget>[
+        Icon(icon),
+        const SizedBox(width: 12),
+        Flexible(child: Text(label(context.l10n))),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -205,17 +238,15 @@ class _PlanMenu extends StatelessWidget {
       tooltip: context.l10n.actionMore,
       onSelected: (action) => action(),
       itemBuilder: (context) => <PopupMenuEntry<VoidCallback>>[
-        PopupMenuItem<VoidCallback>(
-          key: const ValueKey<String>('plan-menu-copy'),
-          value: onCopy,
-          child: Row(
-            children: <Widget>[
-              const Icon(Icons.copy_all_outlined),
-              const SizedBox(width: 12),
-              Flexible(child: Text(context.l10n.planMenuCopyWeek)),
-            ],
-          ),
-        ),
+        _item('plan-menu-copy', Icons.copy_all_outlined, onCopy, (l) {
+          return l.planMenuCopyWeek;
+        }, context),
+        _item('plan-menu-share', Icons.ios_share, onShare, (l) {
+          return l.planMenuShareWeek;
+        }, context),
+        _item('plan-menu-import', Icons.file_open_outlined, onImport, (l) {
+          return l.planMenuImportWeek;
+        }, context),
       ],
     );
   }

@@ -133,12 +133,8 @@ class RecipeExchange {
     return json;
   }
 
-  /// Liest eine Austauschdatei (JSON oder GZip-JSON) und validiert jedes Rezept.
-  ExchangeParseResult parse(
-    List<int> bytes, {
-    Set<String> knownCategoryIds = const <String>{},
-    DateTime? now,
-  }) {
+  /// Entpackt eine Austauschdatei (JSON oder GZip-JSON) zum JSON-Dokument.
+  static Map<Object?, Object?> decodeDocument(List<int> bytes) {
     if (BackupCrypto.isEncrypted(bytes)) {
       throw const ExchangeException(ExchangeErrorCode.encrypted);
     }
@@ -156,32 +152,88 @@ class RecipeExchange {
         content[2] == 0xBF) {
       content = content.sublist(3);
     }
-
     final Object? decoded;
     try {
       decoded = jsonDecode(utf8.decode(content));
     } on FormatException catch (e) {
       throw ExchangeException(ExchangeErrorCode.unreadable, e.message);
     }
-    if (decoded is! Map || decoded['format'] != formatName) {
+    if (decoded is! Map) {
       throw const ExchangeException(ExchangeErrorCode.notARecipeFile);
     }
-    final version = decoded['version'];
-    if (version is! int || version < 1 || version > currentVersion) {
+    return decoded;
+  }
+
+  /// Das Feld `format` der Datei, `null` wenn sie nicht lesbar ist.
+  static String? formatOf(List<int> bytes) {
+    try {
+      final format = decodeDocument(bytes)['format'];
+      return format is String ? format : null;
+    } on ExchangeException {
+      return null;
+    }
+  }
+
+  /// Prüft Format und Version eines Dokuments.
+  static void checkVersion(
+    Map<Object?, Object?> document,
+    String format,
+    int newest,
+  ) {
+    if (document['format'] != format) {
+      throw const ExchangeException(ExchangeErrorCode.notARecipeFile);
+    }
+    final version = document['version'];
+    if (version is! int || version < 1 || version > newest) {
       throw ExchangeException(ExchangeErrorCode.unsupportedVersion, '$version');
     }
-    final variant = decoded['variant'] == 'complete'
+  }
+
+  /// Liest eine Austauschdatei (JSON oder GZip-JSON) und validiert jedes Rezept.
+  ExchangeParseResult parse(
+    List<int> bytes, {
+    Set<String> knownCategoryIds = const <String>{},
+    DateTime? now,
+  }) {
+    final document = decodeDocument(bytes);
+    checkVersion(document, formatName, currentVersion);
+    final variant = document['variant'] == 'complete'
         ? ExchangeVariant.complete
         : ExchangeVariant.minimal;
+    final read = readRecipes(
+      document,
+      knownCategoryIds: knownCategoryIds,
+      now: now,
+    );
+    return ExchangeParseResult(
+      recipes: read.recipes,
+      rejected: read.rejected,
+      images: read.images,
+      variant: variant,
+    );
+  }
 
+  /// Liest die Rezepte und Bilder eines Dokuments (Felder `recipes` und
+  /// `images`). [byFileId] ordnet die IDs der Datei den gelesenen Rezepten zu.
+  ({
+    List<ImportedRecipe> recipes,
+    List<RejectedRecipe> rejected,
+    List<BackupImage> images,
+    Map<String, ImportedRecipe> byFileId,
+  })
+  readRecipes(
+    Map<Object?, Object?> document, {
+    Set<String> knownCategoryIds = const <String>{},
+    DateTime? now,
+  }) {
     final List<BackupImage> sourceImages;
     try {
-      sourceImages = BackupData.imagesFromJson(decoded['images'], 'images');
+      sourceImages = BackupData.imagesFromJson(document['images'], 'images');
     } on DataFormatException catch (e) {
       throw ExchangeException(ExchangeErrorCode.unreadable, e.toString());
     }
 
-    final rawRecipes = decoded['recipes'];
+    final rawRecipes = document['recipes'];
     if (rawRecipes is! List) {
       throw const ExchangeException(ExchangeErrorCode.notARecipeFile);
     }
@@ -193,6 +245,7 @@ class RecipeExchange {
     final recipes = <ImportedRecipe>[];
     final rejected = <RejectedRecipe>[];
     final images = <BackupImage>[];
+    final byFileId = <String, ImportedRecipe>{};
 
     for (var i = 0; i < rawRecipes.length; i++) {
       final raw = rawRecipes[i];
@@ -207,20 +260,23 @@ class RecipeExchange {
           sourceImages,
           images,
         );
-        recipes.add(
-          ImportedRecipe(recipe: fresh, validation: _validator.validate(fresh)),
+        final imported = ImportedRecipe(
+          recipe: fresh,
+          validation: _validator.validate(fresh),
         );
+        recipes.add(imported);
+        byFileId[parsed.id] = imported;
       } on DataFormatException catch (e) {
         rejected.add(
           RejectedRecipe(index: i, name: name, reason: e.toString()),
         );
       }
     }
-    return ExchangeParseResult(
+    return (
       recipes: recipes,
       rejected: rejected,
       images: images,
-      variant: variant,
+      byFileId: byFileId,
     );
   }
 

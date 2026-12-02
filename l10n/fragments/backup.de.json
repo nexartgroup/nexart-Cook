@@ -1,6 +1,6 @@
 {
   "backupTitle": "Backup",
-  "backupIntro": "Ein Backup ist eine Datei mit all deinen Daten. Über das Teilen-Menü entscheidest du selbst, wo sie gespeichert wird. neXart cook lädt nichts hoch.",
+  "backupIntro": "Ein Backup ist eine Datei mit all deinen Daten. Wo sie liegt, entscheidest du: automatisch in einem Ordner oder über das Teilen-Menü. neXart cook lädt nichts hoch.",
   "backupCreateTitle": "Backup erstellen",
   "backupIncludeImages": "Bilder einschließen",
   "backupIncludeImagesHint": "Rezept- und Personenfotos. Ohne Bilder wird die Datei deutlich kleiner.",
@@ -138,5 +138,40 @@
   "backupReloadFailed": "Die Daten wurden wiederhergestellt, konnten aber nicht neu geladen werden. Bitte starte die App neu.",
   "backupReadFailedTitle": "Das Backup konnte nicht gelesen werden",
   "backupCreateFailedTitle": "Das Backup konnte nicht erstellt werden",
-  "backupRestoreFailedTitle": "Wiederherstellung fehlgeschlagen"
+  "backupRestoreFailedTitle": "Wiederherstellung fehlgeschlagen",
+  "autoBackupTitle": "Automatische Sicherung",
+  "autoBackupIntro": "Beim Öffnen und Verlassen sichert die App in einen Ordner auf diesem Handy, wenn sich etwas geändert hat. Die letzten 7 Sicherungen bleiben. Sie sind nicht verschlüsselt.",
+  "autoBackupEnable": "Automatisch sichern",
+  "autoBackupDaily": "Täglich",
+  "autoBackupWeekly": "Wöchentlich",
+  "autoBackupFolder": "Ordner für die Sicherungen",
+  "autoBackupNoFolder": "Noch kein Ordner",
+  "autoBackupChangeFolder": "Ändern",
+  "autoBackupNow": "Jetzt sichern",
+  "autoBackupNever": "Noch nichts gesichert.",
+  "autoBackupLast": "Zuletzt gesichert: {time}",
+  "@autoBackupLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupSaved": "Gesichert.",
+  "autoBackupUnchanged": "Seit der letzten Sicherung hat sich nichts geändert.",
+  "autoBackupFolderGone": "Der Ordner ist nicht mehr erreichbar. Wähle ihn neu.",
+  "autoBackupFailed": "Die letzte Sicherung hat nicht geklappt. Prüfe den Speicherplatz und den Ordner.",
+  "autoBackupPickFailed": "Die Ordnerauswahl ist nicht verfügbar.",
+  "autoBackupExisting": "Sicherungen im Ordner",
+  "autoBackupRestore": "Zurückholen",
+  "autoBackupRestoreTitle": "Stand vom {time} zurückholen?",
+  "@autoBackupRestoreTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupRestoreNote": "Alle Daten in der App werden durch diesen Stand ersetzt. Der jetzige Stand wird vorher gesichert, du kannst also zurück.",
+  "autoBackupSafetyFailed": "Der jetzige Stand ließ sich nicht sichern. Es wurde nichts geändert."
 }

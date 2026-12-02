@@ -1,11 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../app/app_services.dart';
 import '../../shared/formatting.dart';
 import '../../shared/theme/app_colors.dart';
+import '../../shared/widgets/common_widgets.dart';
 import '../../state/cooking_controller.dart';
 import '../cooking/cooking_screen.dart';
 import '../plan/plan_screen.dart';
+import '../recipes/recipe_file_import.dart';
 import '../recipes/recipes_screen.dart';
 import '../shopping/shopping_screen.dart';
 import 'home_screen.dart';
@@ -22,18 +27,50 @@ class HomeShell extends StatefulWidget {
   State<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends State<HomeShell> {
+class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   int _index = 0;
+  bool _receiving = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (context.read<CookingController>().isActive) {
         openCookingScreen(context);
       }
+      unawaited(_receiveFile());
     });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_receiveFile());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Zeigt eine Datei, die eine andere App mit neXart cook geöffnet hat.
+  Future<void> _receiveFile() async {
+    if (_receiving) return;
+    _receiving = true;
+    try {
+      final file = await context.read<AppServices>().incoming.take();
+      if (file == null || !mounted) return;
+      final bytes = file.bytes;
+      if (bytes == null) {
+        showSnack(context, context.l10n.incomingFailed);
+        return;
+      }
+      await importSharedFile(context, bytes);
+    } finally {
+      _receiving = false;
+    }
   }
 
   static const List<Widget> _pages = <Widget>[

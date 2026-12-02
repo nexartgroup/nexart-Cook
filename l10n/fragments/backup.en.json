@@ -1,6 +1,6 @@
 {
   "backupTitle": "Backup",
-  "backupIntro": "A backup is a file with all your data. You decide in the share menu where it is saved. neXart cook uploads nothing.",
+  "backupIntro": "A backup is a file with all your data. You decide where it goes: automatically into a folder or through the share menu. neXart cook uploads nothing.",
   "backupCreateTitle": "Create backup",
   "backupIncludeImages": "Include images",
   "backupIncludeImagesHint": "Recipe and person photos. Without images the file is much smaller.",
@@ -138,5 +138,40 @@
   "backupReloadFailed": "The data was restored but could not be reloaded. Please restart the app.",
   "backupReadFailedTitle": "The backup could not be read",
   "backupCreateFailedTitle": "The backup could not be created",
-  "backupRestoreFailedTitle": "Restore failed"
+  "backupRestoreFailedTitle": "Restore failed",
+  "autoBackupTitle": "Automatic backup",
+  "autoBackupIntro": "When you open or leave the app, it saves a backup into a folder on this phone if something changed. The last 7 backups are kept. They are not encrypted.",
+  "autoBackupEnable": "Back up automatically",
+  "autoBackupDaily": "Daily",
+  "autoBackupWeekly": "Weekly",
+  "autoBackupFolder": "Folder for backups",
+  "autoBackupNoFolder": "No folder yet",
+  "autoBackupChangeFolder": "Change",
+  "autoBackupNow": "Back up now",
+  "autoBackupNever": "Nothing saved yet.",
+  "autoBackupLast": "Last saved: {time}",
+  "@autoBackupLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupSaved": "Backup saved.",
+  "autoBackupUnchanged": "Nothing changed since the last backup.",
+  "autoBackupFolderGone": "The folder is no longer accessible. Choose it again.",
+  "autoBackupFailed": "The last backup failed. Check free space and the folder.",
+  "autoBackupPickFailed": "The folder picker is not available.",
+  "autoBackupExisting": "Backups in the folder",
+  "autoBackupRestore": "Restore",
+  "autoBackupRestoreTitle": "Restore the state from {time}?",
+  "@autoBackupRestoreTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBackupRestoreNote": "All data in the app is replaced by this state. The current state is saved first, so you can go back.",
+  "autoBackupSafetyFailed": "The current state could not be saved. Nothing was changed."
 }

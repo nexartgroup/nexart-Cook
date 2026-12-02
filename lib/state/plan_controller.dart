@@ -168,6 +168,19 @@ class PlanController extends ChangeNotifier {
     return entry;
   }
 
+  /// Übernimmt eine geteilte Woche: [remove] weicht, [add] kommt dazu.
+  Future<void> applyShared({
+    required List<PlannedMealEntry> add,
+    List<String> remove = const <String>[],
+  }) async {
+    for (final id in remove) {
+      await _repository.delete(id);
+    }
+    await _repository.saveAll(add);
+    _entries = await _repository.loadAll();
+    _invalidate();
+  }
+
   Future<void> updateEntry(PlannedMealEntry entry) async {
     await _repository.save(entry);
     _entries = await _repository.loadAll();

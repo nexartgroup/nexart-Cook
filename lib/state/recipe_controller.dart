@@ -304,19 +304,9 @@ class RecipeController extends ChangeNotifier {
       for (final id in ids)
         if (_byId[id] != null) _byId[id]!,
     ];
-    final images = <BackupImage>[];
-    if (variant == ExchangeVariant.complete) {
-      for (final r in selected) {
-        final imageId = r.imageId;
-        if (imageId == null) continue;
-        final bytes = await _images.readBytes(imageId);
-        if (bytes != null) {
-          images.add(
-            BackupImage(id: imageId, mimeType: 'image/jpeg', bytes: bytes),
-          );
-        }
-      }
-    }
+    final images = variant == ExchangeVariant.complete
+        ? await imagesOf(selected)
+        : const <BackupImage>[];
     final bytes = _exchange.export(
       selected,
       variant: variant,
@@ -328,6 +318,22 @@ class RecipeController extends ChangeNotifier {
       bytes: bytes,
       recipeCount: selected.length,
     );
+  }
+
+  /// Die Bilder der [recipes] zum Mitgeben in Austauschdateien.
+  Future<List<BackupImage>> imagesOf(Iterable<Recipe> recipes) async {
+    final images = <BackupImage>[];
+    for (final r in recipes) {
+      final imageId = r.imageId;
+      if (imageId == null) continue;
+      final bytes = await _images.readBytes(imageId);
+      if (bytes != null) {
+        images.add(
+          BackupImage(id: imageId, mimeType: 'image/jpeg', bytes: bytes),
+        );
+      }
+    }
+    return images;
   }
 
   /// Liest eine Austauschdatei, ohne etwas zu speichern (Vorschau).

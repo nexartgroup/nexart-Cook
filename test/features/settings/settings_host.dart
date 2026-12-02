@@ -7,6 +7,7 @@ import 'package:nexart_cook/data/services/backup_service.dart';
 import 'package:nexart_cook/data/services/platform_services.dart';
 import 'package:nexart_cook/l10n/app_localizations.dart';
 import 'package:nexart_cook/shared/theme/app_theme.dart';
+import 'package:nexart_cook/state/auto_backup_controller.dart';
 import 'package:nexart_cook/state/bring_controller.dart';
 import 'package:nexart_cook/state/catalog_controller.dart';
 import 'package:nexart_cook/state/cooking_controller.dart';
@@ -66,6 +67,9 @@ Future<AppState> pumpReactiveApp(
         ChangeNotifierProvider<ShoppingController>.value(value: state.shopping),
         ChangeNotifierProvider<CookingController>.value(value: state.cooking),
         ChangeNotifierProvider<BringController>.value(value: state.bring),
+        ChangeNotifierProvider<AutoBackupController>.value(
+          value: state.autoBackup,
+        ),
       ],
       child: Consumer<SettingsController>(
         builder: (context, settings, _) => MaterialApp(

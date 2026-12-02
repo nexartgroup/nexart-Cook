@@ -23,7 +23,8 @@ im Kochmodus kochen, mit Timern, die nicht verloren gehen.
 | Haushalt | Haushalt, Personen mit Tags, Ernährungsformen und Einschränkungen, aktiv/inaktiv |
 | Einkauf und Vorrat | automatisch aus dem Plan, Vorrat wird abgezogen, Warengruppen in der Reihenfolge des eigenen Ladens, Schnelleingabe ("2 l Milch, Brot"), Einkaufsmodus (große Zeilen, Bildschirm bleibt an), Abgleich mit der Bring!-Liste, eigene Artikel, Abhaken (Gekauftes landet im Vorrat), Teilen (Android-Share), Senden an eine Bring!-Liste über das Bring!-Konto (ein Tipp, Verbindung bleibt bestehen); Vorrat mit Namensvorschlägen aus Rezepten und früheren Einträgen, Kochen zieht die Zutaten ab (zuerst, was zuerst abläuft); Haltbarkeitsdatum mit einem Tipp (auch gleich nach dem Einkauf), "Bald fällig" im Vorrat und auf der Startseite, Rezepte zum Verwerten der Reste, die auch der Wochenvorschlag bevorzugt |
 | Kochmodus | Vollbild, dunkel, Schrittnavigation, mehrere unabhängige Timer, visueller Alarm, Haptik, Schnell-Tipp, Fortschritt bleibt erhalten |
-| Backup | `nexartcook-backup.json` oder `.json.gz`, optional AES-256-GCM-verschlüsselt, Wiederherstellung mit Erkennung am Inhalt; Rezept-Export/-Import |
+| Backup | `nexartcook-backup.json` oder `.json.gz`, optional AES-256-GCM-verschlüsselt, Wiederherstellung mit Erkennung am Inhalt; **automatische Sicherung** täglich oder wöchentlich in einen selbst gewählten Ordner auf dem Handy (die letzten 7 bleiben, mit Zurückholen); Rezept-Export/-Import |
+| Teilen | Rezepte als Datei; die **Woche samt Rezepten und Fotos** als Datei (z. B. über den Messenger), beim Übernehmen Zielwoche wählen, dazulegen oder ersetzen; Rezept- und Wochendateien aus anderen Apps direkt mit neXart cook öffnen |
 | Einstellungen | Theme (hell/dunkel/System), Sprache, visueller Alarm, Bewegung reduzieren, Haptik, Bildschirm anlassen |
 
 ## Fachliche Regeln (höchste Priorität)
@@ -63,14 +64,14 @@ lib/
     planning/   StockPlanner, ShoppingCalculator, NextMealFinder
     cooking/    CookingSession, StepTimer (zeitstempelbasiert)
     backup/     BackupData, Codec, Kryptografie, Migrationen, Validator
-    exchange/   Rezept-Austauschformat
+    exchange/   Austauschformate für Rezepte und geteilte Wochen
     importing/  Zutatenzeilen-, Text-, HTML/JSON-LD- und PDF-Parser, RecipeDraft
   data/       Persistenz und Plattformdienste
     database/   Schema-Migrationen, AppDatabase
     sqlite/     Repositories auf SQLite;  memory/  InMemoryStore für Tests
     images/     Bilder als Dateien (JPEG, EXIF-korrigiert, max. 1600 px)
-    services/   Backup, Teilen, Dateien, OCR (Kotlin-Kanal), Web-Abruf, Bildschirm-Wachhalten, Import
-  state/      ChangeNotifier-Controller (settings, catalog, household, recipes, plan, shopping, cooking)
+    services/   Backup, Teilen, Dateien, OCR, Ordnerzugriff und geöffnete Dateien (Kotlin-Kanäle), Web-Abruf, Bildschirm-Wachhalten, Import
+  state/      ChangeNotifier-Controller (settings, catalog, household, recipes, plan, shopping, cooking, bring, auto backup)
   app/        AppServices (Dienste), AppState (Verdrahtung/Composition Root), NexartCookApp
   shared/     Theme (nexart.de: Marineblau, Haarlinien, Monospace), gemeinsame Widgets, Formatierung, Fehlertexte
   features/   Oberfläche je Bereich (home, recipes, import, plan, household, shopping, settings, cooking)
@@ -78,7 +79,7 @@ l10n/fragments/  Übersetzungstexte je Bereich (de/en), werden zu lib/l10n/app_{
 ```
 
 Abhängigkeitsrichtung: `features → state → data/domain`, `domain` kennt weder Flutter noch Plattform. Plattformzugriffe laufen über
-Schnittstellen (`ShareService`, `FileService`, `OcrEngine`, `WebFetcher`, `ImageStore`, `ScreenAwake`), die in Tests durch Attrappen ersetzt werden.
+Schnittstellen (`ShareService`, `FileService`, `FolderService`, `IncomingFiles`, `OcrEngine`, `WebFetcher`, `ImageStore`, `ScreenAwake`), die in Tests durch Attrappen ersetzt werden.
 
 ### State Management
 
@@ -204,6 +205,12 @@ Datei `nexartcook-backup.json` (UTF-8, lesbar) oder `nexartcook-backup.json.gz` 
 * `version` wird über `BackupMigrator` schrittweise auf die aktuelle Version gehoben; neuere Versionen werden abgelehnt.
 * Rezept-Export/-Import (`nexartcook-recipes.json`, Format `nexartcook-recipes`) kennt die Varianten *minimal* (Zutaten, Schritte, Tags) und *vollständig* (mit Bildern und Metadaten).
   Beim Import erhalten Rezepte, Zutaten und Schritte neue IDs.
+* Geteilte Woche (`nexartcook-woche-<Jahr>-KW<nn>.json`, Format `nexartcook-week`): Mahlzeiten (Wochentag, Mahlzeit, Menge, Namen der Mitessenden), Rezepte und Fotos.
+  Beim Übernehmen wird ein vorhandenes Rezept mit gleichem Namen, gleicher Ergiebigkeit und gleichen Zutaten genutzt (`WeekImporter`), Personen werden über den Namen zugeordnet.
+  Andere Apps öffnen solche Dateien über `ShareReceiverActivity` (nur `content://`, `application/json`); es wird immer erst eine Vorschau gezeigt.
+* Automatische Sicherung (`AutoBackupController`): ohne Hintergrunddienst und ohne Speicherberechtigung. Beim Öffnen und Verlassen der App wird, wenn der Zeitraum erreicht ist
+  und sich der Bestand geändert hat, `nexartcook-auto-<Datum>_<Zeit>.json.gz` in den per Storage Access Framework gewählten Ordner geschrieben (`FolderChannel.kt`).
+  Die Einstellungen dazu liegen in `auto_backup.json` außerhalb der Datenbank, also weder in Backups noch beim Wiederherstellen überschrieben.
 
 ## Verschlüsselung
 
@@ -297,6 +304,9 @@ flutter test integration_test -d <gerät>   # derselbe Ablauf als Integrationste
 * Läuft ein Timer ab, während die App geschlossen ist, gibt es keine Benachrichtigung (keine Hintergrunddienste/Benachrichtigungsrechte, bewusst offline und
   rechtefrei). Beim nächsten Öffnen erscheint der abgelaufene Timer sofort mit Alarm.
 * **Wochenvorschlag.** Zum Frühstück werden nur Rezepte mit dem Tag "frühstück" vorgeschlagen; Nachtisch, Kuchen und Snacks nicht als Hauptmahlzeit.
+* **Automatische Sicherung** läuft nur, wenn die App geöffnet oder verlassen wird, und ist unverschlüsselt. Nach einer Neuinstallation muss der Ordner neu gewählt werden.
+* **Teilen** geht über Dateien; Links bräuchten einen Server, den die App bewusst nicht hat. Manche Apps reichen `.json`-Dateien mit anderem Typ weiter; dann über
+  "Plan" › Menü › "Geteilte Woche übernehmen" die Datei wählen.
 * **Haltbarkeit.** Die App schätzt keine Daten, man tippt sie an. Ablaufendes wird in der App angezeigt (Vorrat, Startseite), eine Benachrichtigung
   gibt es nicht. Vorrat und Zutat finden sich über den Namen ("Milch"), ein langer Produktname wie "Frische Vollmilch 3,5 %" passt nicht dazu.
 * **Bring!-Abgleich** liest die Liste über dieselbe inoffizielle Schnittstelle wie das Senden und lädt Bring!s öffentliche Artikelnamen (Katalogartikel heißen
