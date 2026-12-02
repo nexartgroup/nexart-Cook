@@ -21,8 +21,9 @@ jobs:
       NEXART_KEY_PASSWORD: ${{ secrets.NEXART_KEY_PASSWORD }}
       NEXART_KEYSTORE_BASE64: ${{ secrets.NEXART_KEYSTORE_BASE64 }}
     steps:
+      # v7: ältere Fassungen kommen mit dem SHA-256-Format dieses Repositorys nicht zurecht.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
